@@ -587,6 +587,27 @@ img.emb.lock{filter:grayscale(1) contrast(.9);opacity:.4}
 .cbox.lvc{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff,#eef2ff)}
 .lvburst{font-size:12px;font-weight:800;letter-spacing:.2em;color:#fff;background:linear-gradient(90deg,#f59e0b,#ef4444);padding:4px 14px;border-radius:99px}
 .lvbig{font-size:64px;font-weight:800;line-height:1;background:linear-gradient(135deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== Bubble notifikasi per Editor (Buka / tanda silang) ===== */
+#bubbles{position:fixed;right:16px;bottom:16px;z-index:95;display:grid;gap:10px;width:min(370px,calc(100vw - 32px));pointer-events:none}
+.bub{pointer-events:auto;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid #2563eb;border-radius:18px;padding:12px;box-shadow:0 24px 50px -16px rgba(30,64,175,.45),0 6px 16px -8px rgba(15,23,42,.25);animation:bubin .35s cubic-bezier(.2,1.2,.4,1);cursor:pointer}
+@keyframes bubin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+.bub .bav{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#e8f0fe}
+.bub .bav.plan{background:#fdf3e0}
+.bub .bbd{min-width:0;display:grid;gap:5px}
+.bub .bbd b{font-size:13.5px;font-weight:700;color:var(--ink);overflow-wrap:anywhere;line-height:1.3}
+.bub .bmt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--mute)}
+.bub .bmt em{font-style:normal;font-weight:700;background:var(--pri-soft);color:var(--pri);padding:2px 9px;border-radius:99px}
+.bub .bmt i{font-style:normal;font-weight:600}
+.bub .bact{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.bub .bact .bclose{order:-1}
+.bellp .bi{cursor:pointer}
+.bellp .bi .bact{display:flex;align-items:center;gap:6px}
+.bopen{border:0;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font:inherit;font-weight:700;font-size:12.5px;padding:7px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.bopen:hover{filter:brightness(1.1)}
+.bclose{border:0;background:var(--field);color:var(--mute);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex:none}
+.bclose:hover{background:var(--bad-soft);color:var(--bad)}
 </style>
 </head>
 <body>
@@ -1605,6 +1626,7 @@ function setCert(o,pool){
 const clearCert=()=>setCert({},[]);
 function certSections(d){
   const c=d.cert||{}, out=[], rs=Array.isArray(c.rows)?c.rows:[];
+  if(d.event&&d.event!==NO_EVENT) out.push({t:"Kompetisi",rows:[["Nama Kompetisi",d.event]]});
   if(rs.length) out.push({t:"Sertifikat / Piagam",rows:rs.map((r,i)=>[r.u||"Penerima "+(i+1),[r.j&&"Jenis: "+r.j,r.n&&"Nomor: "+r.n,r.jj&&"Jenjang: "+r.jj].filter(Boolean).join("\n")||"-"])});
   const ex=[]; if(c.lok) ex.push(["Lokasi Pelaksanaan",c.lok]);
   const lt=[c.kota,c.tgl?fmtDN(c.tgl):""].filter(Boolean).join(", "); if(lt) ex.push(["Tempat, Tanggal",lt]);
@@ -1779,16 +1801,32 @@ function getPlan(){
 }
 const planStatusBar=p=>`<div class="stbar"><span>Ubah status:</span><div class="seg wrap" role="group" aria-label="Status ${esc(p.judul)}">${EDITOR_ST.map(k=>`<button type="button" class="${SEGCLS[skey(k)]} ${p.status===k?"on":""}" data-a="pst" data-v="${esc(k)}" aria-pressed="${p.status===k}">${esc(k)}</button>`).join("")}</div></div>`;
 function renderDP(){ if(view==="draf") renderDraf(); if(view==="plan") renderPlan(); refreshBell(); }
-/* ---- notifikasi draf untuk PIC Desain (Editor) ---- */
-const SEEN_KEY="ck_notif_seen", NPIC_KEY="ck_notif_pic";
+/* ---- notifikasi draf untuk PIC Desain: per akun Editor, bubble, hilang setelah dibuka / ditutup ---- */
 const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } };
 const lsSet=(k,v)=>{ try{ localStorage.setItem(k,String(v)); }catch(e){} };
 const ago=t=>{ const m=Math.max(1,Math.round((Date.now()-t)/60000)); return m<60?m+" mnt lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"; };
-function seenAt(){ let v=Number(lsGet(SEEN_KEY,0)); if(!v){ v=Date.now(); lsSet(SEEN_KEY,v); } return v; }
+// notifikasi hanya untuk PIC Desain yang namanya cocok dengan akun yang sedang masuk (username atau nama depan)
+function isMine(pic){
+  const k=nkey(pic); if(!k) return false;
+  const me=new Set([nkey(user),nkey(String(myNama||"").split(" ")[0])]); me.delete("");
+  return me.has(k)||me.has(k.split(" ")[0]);
+}
+const SEEN_KEY=()=>"ck_notif_seen_"+user, READ_KEY=()=>"ck_notif_read_"+user;
+function seenAt(){ let v=Number(lsGet(SEEN_KEY(),0)); if(!v){ v=Date.now(); lsSet(SEEN_KEY(),v); } return v; }
+const readSet=()=>{ try{ return new Set(JSON.parse(lsGet(READ_KEY(),"[]"))); }catch(e){ return new Set(); } };
+function markRead(keys){ const s=readSet(); keys.forEach(k=>s.add(k)); lsSet(READ_KEY(),JSON.stringify([...s].slice(-400))); }
 function notifItems(){
-  const seen=seenAt(), pf=lsGet(NPIC_KEY,""), out=[];
-  plans.forEach(p=>{ if(p.picDs&&p.upd>seen&&(!pf||p.picDs===pf)) out.push({k:"plan",id:p.id,t:p.upd,pic:p.picDs,title:p.judul,sub:(isFeed(p)?"Feed \u00b7 ":"")+(p.instruksi?"ada instruksi":"konten baru/diperbarui")}); });
-  drafs.forEach(d=>{ if(d.pic&&d.t>seen&&(!pf||d.pic===pf)) out.push({k:"draf",id:d.id,t:d.t,pic:d.pic,title:d.event+" \u00b7 "+d.jenis,sub:"draf desain"+(d.note?" \u00b7 ada instruksi":"")}); });
+  const seen=seenAt(), rd=readSet(), out=[];
+  plans.forEach(p=>{
+    if(!isMine(p.picDs)||!(p.upd>seen)||!planActive(p)) return;
+    const key="plan:"+p.id+":"+p.upd; if(rd.has(key)) return;
+    out.push({key,k:"plan",id:p.id,t:p.upd,pic:p.picDs,title:p.judul,sub:(isFeed(p)?"Feed · ":"")+(p.instruksi?"ada instruksi":"konten baru/diperbarui")});
+  });
+  drafs.forEach(d=>{
+    if(!isMine(d.pic)||!(d.t>seen)||d.status!=="proses") return;
+    const key="draf:"+d.id+":"+d.t; if(rd.has(key)) return;
+    out.push({key,k:"draf",id:d.id,t:d.t,pic:d.pic,title:d.event+" · "+d.jenis,sub:(/^(sertifikat|piagam)/.test(nkey(d.jenis))?nkey(d.jenis):"draf desain")+(d.note?" · ada instruksi":"")});
+  });
   return out.sort((a,b)=>b.t-a.t);
 }
 /* ---- suara notifikasi (Web Audio, tanpa file) ---- */
@@ -1814,43 +1852,57 @@ function playChime(){
     o.connect(g); g.connect(c.destination); o.start(t0+d); o.stop(t0+d+.55);
   });
 }
+const bellIcon=k=>k==="plan"?"\u{1F4E3}":"\u{1F3A8}";
+const bellBody=i=>`<span class="bav ${i.k}">${bellIcon(i.k)}</span><span class="bbd"><b>${esc(i.title)}</b><span class="bmt"><em>${esc(i.pic)}</em><i>${esc(i.sub)}</i><i>· ${ago(i.t)}</i></span></span>`;
+const bellAct=`<span class="bact"><button type="button" class="bopen">Buka</button><button type="button" class="bclose" aria-label="Tutup notifikasi" title="Tutup">✕</button></span>`;
 function renderBellPanel(items){
-  const pics=uniqNames([...PICS,...OPT.picDs]);
   const n=items.length;
-  const list=n?items.slice(0,20).map(i=>`<button type="button" class="bi" data-k="${i.k}" data-id="${i.id}"><span class="bav ${i.k}">${i.k==="plan"?"\u{1F4E3}":"\u{1F3A8}"}</span><span class="bbd"><b>${esc(i.title)}</b><span class="bmt"><em>${esc(i.pic)}</em><i>${esc(i.sub)}</i></span></span><span class="btm">${ago(i.t)}</span></button>`).join(""):'<div class="bpe"><div class="bpem">\u{1F514}</div><b>Semua sudah terbaca</b><span>Belum ada draf baru.</span></div>';
+  const list=n?items.slice(0,20).map(i=>`<div class="bi" data-key="${esc(i.key)}" data-k="${i.k}" data-id="${i.id}">${bellBody(i)}${bellAct}</div>`).join(""):'<div class="bpe"><div class="bpem">\u{1F514}</div><b>Semua sudah terbaca</b><span>Belum ada draf baru untuk kamu.</span></div>';
   const perm=("Notification" in window&&Notification.permission==="default")?'<button type="button" class="ladd" id="bellPerm">\u{1F514} Aktifkan notifikasi browser</button>':"";
-  $("bellP").innerHTML=`<div class="bph"><div class="bpt"><span class="bpi">\u{1F514}</span><div><b>Notifikasi draf</b><small>${n?n+" baru untuk PIC Desain":"Tidak ada yang baru"}</small></div></div><button type="button" id="bellRead">\u2713 Tandai dibaca</button></div>
-    <div class="bpb"><label class="bpl"><span>Tampilkan untuk</span><select id="bellPic"><option value="">Semua PIC</option>${pics.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></label>
-    <div class="bsnd"><button type="button" id="bellSnd">${soundOn()?"\u{1F50A} Suara: Nyala":"\u{1F507} Suara: Mati"}</button><button type="button" id="bellTest">\u25B6 Tes suara</button></div><div class="bpli">${list}</div>${perm}</div>`;
-  $("bellPic").value=lsGet(NPIC_KEY,"");
+  $("bellP").innerHTML=`<div class="bph"><div class="bpt"><span class="bpi">\u{1F514}</span><div><b>Notifikasi draf</b><small>${n?n+" baru untuk kamu":"Tidak ada yang baru"}</small></div></div><button type="button" id="bellRead">✓ Tandai dibaca</button></div>
+    <div class="bpb"><div class="bsnd"><button type="button" id="bellSnd">${soundOn()?"\u{1F50A} Suara: Nyala":"\u{1F507} Suara: Mati"}</button><button type="button" id="bellTest">▶ Tes suara</button></div><div class="bpli">${list}</div>${perm}</div>`;
 }
-
+let shown=new Set();
+function bubbleBox(){ let b=$("bubbles"); if(!b){ b=document.createElement("div"); b.id="bubbles"; b.setAttribute("aria-live","polite"); document.body.appendChild(b); } return b; }
+function showBubble(i){
+  const el=document.createElement("div"); el.className="bub"; el.dataset.key=i.key; el.dataset.k=i.k; el.dataset.id=i.id;
+  el.innerHTML=bellBody(i)+bellAct; bubbleBox().appendChild(el);
+}
 function refreshBell(){
   if(!$("bell")||role!=="admin") return;
-  const items=notifItems();
+  const items=notifItems(), keys=new Set(items.map(i=>i.key)), box=bubbleBox();
   $("bellN").textContent=items.length; $("bellN").hidden=!items.length;
-  if(bellPrev>=0&&items.length>bellPrev){
-    playChime();
-    toast("\u{1F514} "+(items.length-bellPrev)+" draf baru untuk PIC Desain",5000);
-    try{ if("Notification" in window&&Notification.permission==="granted") new Notification("Checklist Desain",{body:items[0].title+" \u2014 "+items[0].sub,icon:"favicon.png"}); }catch(e){}
+  [...box.children].forEach(el=>{ if(!keys.has(el.dataset.key)) el.remove(); }); // sudah dibuka / ditutup / sudah tidak aktif
+  const fresh=items.filter(i=>!shown.has(i.key));
+  if(fresh.length){
+    fresh.slice().reverse().forEach(i=>{ shown.add(i.key); showBubble(i); });
+    while(box.children.length>4) box.firstElementChild.remove(); // maksimal 4 bubble sekaligus, sisanya tetap ada di lonceng
+    playChime(); // bunyi hanya di browser Editor yang menjadi PIC-nya
+    try{ if("Notification" in window&&Notification.permission==="granted"&&document.hidden) new Notification("Checklist Desain",{body:fresh[0].title+" — "+fresh[0].sub,icon:"favicon.png"}); }catch(e){}
   }
-  bellPrev=items.length;
   if(bellOpen) renderBellPanel(items);
+}
+function openNotif(k,id){
+  if(k==="plan"){ openPlan(id); return; }
+  planOpen.add(id); setView("draf");
+  setTimeout(()=>{ const el=document.querySelector('#dList .dc[data-id="'+id+'"]'); if(el){ el.classList.add("open"); el.scrollIntoView({behavior:"smooth",block:"center"}); } },300);
 }
 document.addEventListener("click",e=>{
   if(e.target.closest("#bell")){ bellOpen=!bellOpen; $("bellP").hidden=!bellOpen; if(bellOpen) renderBellPanel(notifItems()); return; }
+  const row=e.target.closest("#bubbles .bub,#bellP .bi");
+  if(row){
+    markRead([row.dataset.key]); row.remove();
+    if(e.target.closest(".bclose")){ refreshBell(); return; }   // tanda silang: tidak dibuka, notifikasi hilang
+    bellOpen=false; $("bellP").hidden=true; refreshBell();
+    openNotif(row.dataset.k,+row.dataset.id); return;           // Buka: notifikasi hilang
+  }
   const pan=e.target.closest("#bellP");
   if(!pan){ if(bellOpen&&$("bellP")){ bellOpen=false; $("bellP").hidden=true; } return; }
-  if(e.target.closest("#bellSnd")){ lsSet(SND_KEY,soundOn()?"0":"1"); renderBellPanel(notifItems()); if(soundOn()) playChime(); return; }
-  if(e.target.closest("#bellTest")){ const was=soundOn(); lsSet(SND_KEY,"1"); playChime(); lsSet(SND_KEY,was?"1":"0"); return; }
-  if(e.target.closest("#bellRead")){ lsSet(SEEN_KEY,Date.now()); refreshBell(); return; }
+  if(e.target.closest("#bellSnd")){ lsSet("ck_notif_sound",soundOn()?"0":"1"); renderBellPanel(notifItems()); if(soundOn()) playChime(); return; }
+  if(e.target.closest("#bellTest")){ const was=soundOn(); lsSet("ck_notif_sound","1"); playChime(); lsSet("ck_notif_sound",was?"1":"0"); return; }
+  if(e.target.closest("#bellRead")){ markRead(notifItems().map(i=>i.key)); refreshBell(); return; }
   if(e.target.closest("#bellPerm")){ try{ Notification.requestPermission().then(()=>renderBellPanel(notifItems())); }catch(x){} return; }
-  const it=e.target.closest(".bi"); if(!it) return;
-  bellOpen=false; $("bellP").hidden=true;
-  if(it.dataset.k==="plan") openPlan(+it.dataset.id);
-  else { planOpen.add(+it.dataset.id); setView("draf"); setTimeout(()=>{ const el=document.querySelector('#dList .dc[data-id="'+it.dataset.id+'"]'); if(el){ el.classList.add("open"); el.scrollIntoView({behavior:"smooth",block:"center"}); } },300); }
 });
-document.addEventListener("change",e=>{ if(e.target.id==="bellPic"){ lsSet(NPIC_KEY,e.target.value); refreshBell(); } });
 function openPlan(id){
   planOpen.add(id); setView("plan");
   setTimeout(()=>{ const el=document.querySelector('#pList .dc[data-id="'+id+'"]'); if(el){ el.classList.add("open"); el.scrollIntoView({behavior:"smooth",block:"center"}); } },300);
@@ -2056,10 +2108,10 @@ function applyRole(){
     ? `<span>Mode: <b>User Biasa</b></span>${sw}`
     : `<span>Masuk sebagai <b>${NAMES[role]} · ${esc(myNama||cap(user))}</b></span><button type="button" class="mebadge" id="meBadge" title="Lihat lencana"></button>${role==="admin"?'<span class="bellw"><button type="button" id="bell" aria-label="Notifikasi">\u{1F514}<span class="bn" id="bellN" hidden>0</span></button><div class="bellp" id="bellP" hidden></div></span>':""}${sw}<button type="button" id="logout">Keluar</button>`;
   const lo=$("logout"); if(lo) lo.addEventListener("click",logout);
-  bellPrev=-1; bellOpen=false; refreshBell(); loadStats();
+  shown=new Set(); { const bb=$("bubbles"); if(bb) bb.innerHTML=""; } bellOpen=false; refreshBell(); loadStats();
   if(role==="admin"&&view!=="draf"&&view!=="plan"){ getDraf(); getPlan(); }
   $("who").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ location.href=b.dataset.go; }));
-  clearInterval(poller); if(role) poller=setInterval(()=>{ loadStats(true); if(role==="viewer") pull(); if(role==="admin"||view==="draf"||view==="plan"){ getDraf(); getPlan(); } },30000);
+  clearInterval(poller); if(role) poller=setInterval(()=>{ loadStats(true); if(role==="viewer") pull(); if(role==="admin"||view==="draf"||view==="plan"){ getDraf(); getPlan(); } },role==="admin"?15000:30000);
   renderAll();
 }
 function logout(){
