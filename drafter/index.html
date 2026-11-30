@@ -436,6 +436,29 @@ body{padding:16px 16px 70px}
 .cbox b{font-size:20px;color:var(--pri);margin-bottom:8px}
 @keyframes cpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cbox{animation:none}}
+
+/* ===== Level Drafter ===== */
+.lvbox{margin-top:12px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#eef4ff,#f6f1ff)}
+@media(prefers-color-scheme:dark){.lvbox{background:linear-gradient(135deg,#172554,#2a1f5c)}.cbox.lvc{background:linear-gradient(160deg,#151a2f,#1d2350)}}
+.lvtop{display:flex;gap:16px;align-items:center}
+.lvn{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 10px 20px -10px rgba(79,70,229,.7)}
+.lvn span{font-size:10px;font-weight:800;letter-spacing:.14em;opacity:.85;line-height:1}
+.lvn b{font-size:30px;font-weight:800;line-height:1.05}
+.lvin{flex:1;min-width:0}
+.lvx{font-size:18px;font-weight:800;color:var(--pri)}
+.lvhow{margin-top:12px;font-size:12.5px;color:var(--mute)}
+.lvhow summary{cursor:pointer;font-weight:700;color:var(--pri)}
+.lvhow p{margin-top:6px;line-height:1.55}
+.lvlist{display:grid;gap:6px;margin-top:12px}
+.lvrow{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.lvrow>b{flex:none;min-width:46px;text-align:center;font-size:13px;color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316);border-radius:99px;padding:3px 8px}
+.lvrow div{display:grid;min-width:0}
+.lvrow span{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.lvrow small{font-size:11.5px;color:var(--mute);font-weight:600}
+.cbox.lvc{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff,#eef2ff)}
+.lvburst{font-size:12px;font-weight:800;letter-spacing:.2em;color:#fff;background:linear-gradient(90deg,#f59e0b,#ef4444);padding:4px 14px;border-radius:99px}
+.lvbig{font-size:64px;font-weight:800;line-height:1;background:linear-gradient(135deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvchip{font-weight:800;color:var(--pri)}
 </style>
 </head>
 <body>
@@ -1097,8 +1120,8 @@ $("dLinks").addEventListener("click",e=>{
   b.parentElement.remove(); if(!$("dLinks").children.length) addLinkRow("");
 });
 /* ---- type desain: pilihan bawaan + yang pernah ditambah sendiri ---- */
-const JENIS_DEF=["FLYER","COVER JUKNIS","TWIBBON","KARTU PESERTA","RUNDOWN","TATA TERTIB","LOKASI PELAKSANAAN","LINK CONTOH SOAL","DENAH","SERTIFIKAT & PIAGAM","PLAKAT","UCAPAN TERIMA KASIH","BACKDROP","SPANDUK","PHOTOBOOTH","KATA SAUMBUTAN BG OJI","REKAP DATA PESERTA","COVER SOAL","COVER LIVE YOUTUBE","STIKER PIALA","STIKER MEDALI","COVER MC","COVER PPT","UANG PEMBINAAN","MERCHENDISE"];
-const jenisOpts=()=>[...JENIS_DEF,...uniqNames(drafs.map(d=>d.jenis)).filter(n=>!JENIS_DEF.some(x=>nkey(x)===nkey(n))).sort(cmp)];
+const JENIS_DEF=["FLYER","COVER JUKNIS","TWIBBON","KARTU PESERTA","RUNDOWN","TATA TERTIB","LOKASI PELAKSANAAN","LINK CONTOH SOAL","DENAH","SERTIFIKAT","PIAGAM","PLAKAT","UCAPAN TERIMA KASIH","BACKDROP","SPANDUK","PHOTOBOOTH","KATA SAUMBUTAN BG OJI","REKAP DATA PESERTA","COVER SOAL","COVER LIVE YOUTUBE","STIKER PIALA","STIKER MEDALI","COVER MC","COVER PPT","UANG PEMBINAAN","MERCHENDISE"];
+const jenisOpts=()=>[...JENIS_DEF,...uniqNames(drafs.map(d=>d.jenis)).filter(n=>!JENIS_DEF.some(x=>nkey(x)===nkey(n))&&nkey(n)!=="sertifikat & piagam").sort(cmp)];
 const NEW_JENIS="__new__";
 function renderJChips(){
   const sel=$("dJenis"), cur=sel.value, opts=jenisOpts();
@@ -1125,7 +1148,8 @@ const LEGACY_B=[["b_sd","SD/MI"],["b_smp","SMP/MTs"],["b_sma","SMA/MA/SMK"],["b_
 const LEGACY_KEEP=[["a_org","Logo Penyelenggara (data lama)"],["a_prov","Logo Pemerintah Provinsi (data lama)"],["a_dinas","Logo Dinas Pendidikan (data lama)"],["a_tokoh","Foto Tokoh (data lama)"],["tokoh","Nama dan Jabatan Tokoh (data lama)"],["qr_daftar","QR Code Pendaftaran (pilihan lama)"],["qr_info","QR Code Informasi (pilihan lama)"]];
 const blankJb=()=>({j:"",b:""}), blankLogo=()=>({img:"",ket:""}), blankTokoh=()=>({img:"",n:"",jab:""});
 const isFly=()=>nkey($("dJenis").value)==="flyer";
-const isCert=()=>nkey($("dJenis").value)==="sertifikat & piagam";
+const isCertName=n=>["sertifikat","piagam","sertifikat & piagam"].includes(nkey(n));
+const isCert=()=>isCertName($("dJenis").value);
 let certRows=[],ttdRows=[],certInfoImg="";
 const fotoUsed=()=>formFotos.length+(isFly()?temaImgs.length+logoRows.filter(r=>r.img).length+tokohRows.filter(r=>r.img).length+(qrImgs.qrd?1:0)+(qrImgs.qri?1:0):0)+(isCert()?ttdRows.filter(r=>r.img).length+(certInfoImg?1:0):0);
 const fotoRoom=()=>MAX_FOTO_DRAF-fotoUsed();
@@ -1400,7 +1424,8 @@ const blankCert=()=>({jenis:"",untuk:"",no:"",jj:""}), blankTtd=()=>({img:"",n:"
 const fmtDN=s=>{ const d=dayOf(s); return d?d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""; };
 function buildCertForm(){
   $("certForm").innerHTML=`<h4 class="fh">Sertifikat / Piagam</h4><div class="fgrid">
-    <div class="dfield full"><label>Jenis, untuk siapa, nomor sertifikat, dan jenjang</label><div class="xblk" id="blk_cert"></div></div>
+    <div class="dfield full"><label for="cf_nama">Nama Kompetisi</label><input type="text" id="cf_nama" placeholder="mis. Olimpiade Matematika 2026" maxlength="120" autocomplete="off"></div>
+    <div class="dfield full"><label>Untuk siapa, nomor sertifikat, dan jenjang</label><div class="xblk" id="blk_cert"></div></div>
     <div class="dfield full"><label for="cf_lok">Lokasi Pelaksanaan</label><input type="text" id="cf_lok" placeholder="mis. Aula Bupati Tapanuli Selatan" maxlength="200"></div>
     <div class="fs">Lokasi dan Tanggal (contoh hasil: Medan, 15 Maret 2026)</div>
     <div class="dfield"><label for="cf_kota">Lokasi</label><input type="text" id="cf_kota" placeholder="mis. Medan" maxlength="80"></div>
@@ -1414,7 +1439,7 @@ function renderCertBlocks(){
   if(!$("blk_cert")) return;
   const rm=(k,i)=>`<button type="button" class="xrm" data-c="rm" data-k="${k}" data-i="${i}" title="Hapus" aria-label="Hapus">×</button>`;
   const at=(k,i,f)=>`data-c="in" data-k="${k}" data-i="${i}" data-f="${f}"`;
-  $("blk_cert").innerHTML=`<div class="xlist">`+certRows.map((r,i)=>`<div class="jbrow"><div class="crin"><select ${at("cert",i,"jenis")} aria-label="Jenis ${i+1}">${cOpts(CERT_JENIS,r.jenis,"Jenis (Sertifikat / Piagam Penghargaan)")}</select><select ${at("cert",i,"untuk")} aria-label="Untuk siapa ${i+1}">${cOpts(CERT_UNTUK,r.untuk,"Untuk siapa")}</select><input type="text" ${at("cert",i,"no")} value="${esc(r.no)}" placeholder="Nomor Sertifikat" maxlength="120" aria-label="Nomor sertifikat ${i+1}"><input type="text" ${at("cert",i,"jj")} value="${esc(r.jj)}" placeholder="Jenjang, mis. SD/MI" maxlength="80" aria-label="Jenjang ${i+1}"></div>${rm("cert",i)}</div>`).join("")+`</div><button type="button" class="ladd" data-c="add" data-k="cert">+ Tambah</button>`;
+  $("blk_cert").innerHTML=`<div class="xlist">`+certRows.map((r,i)=>`<div class="jbrow"><div class="crin"><select ${at("cert",i,"untuk")} aria-label="Untuk siapa ${i+1}">${cOpts(CERT_UNTUK,r.untuk,"Untuk siapa")}</select><input type="text" ${at("cert",i,"no")} value="${esc(r.no)}" placeholder="Nomor Sertifikat" maxlength="120" aria-label="Nomor sertifikat ${i+1}"><input type="text" ${at("cert",i,"jj")} value="${esc(r.jj)}" placeholder="Jenjang, mis. SD/MI" maxlength="80" aria-label="Jenjang ${i+1}"></div>${rm("cert",i)}</div>`).join("")+`</div><button type="button" class="ladd" data-c="add" data-k="cert">+ Tambah</button>`;
   $("blk_ttd").innerHTML=`<div class="xgrid">`+ttdRows.map((r,i)=>`<div class="xcard">${rm("ttd",i)}${cImg("ttd",i,r.img)}<input type="text" ${at("ttd",i,"n")} value="${esc(r.n)}" placeholder="Nama penandatangan" maxlength="120" aria-label="Nama penandatangan ${i+1}"><input type="text" ${at("ttd",i,"jab")} value="${esc(r.jab)}" placeholder="Jabatan" maxlength="160" aria-label="Jabatan penandatangan ${i+1}"></div>`).join("")+`</div><button type="button" class="ladd" data-c="add" data-k="ttd">+ Tambah penandatangan</button>`;
   $("blk_cji").innerHTML=cImg("cji",0,certInfoImg);
 }
@@ -1429,7 +1454,8 @@ $("certForm").addEventListener("click",e=>{
 ["input","change"].forEach(ev=>$("certForm").addEventListener(ev,e=>{ const t=e.target; if(!t.dataset||t.dataset.c!=="in") return; const r=(t.dataset.k==="ttd"?ttdRows:certRows)[+t.dataset.i]; if(r) r[t.dataset.f]=t.value; }));
 function collectCert(){
   const pool=[], ref=img=>{ if(!img) return -1; pool.push(img); return pool.length-1; }, o={};
-  const rows=certRows.map(r=>({j:r.jenis,u:r.untuk,n:r.no.trim(),jj:r.jj.trim()})).filter(r=>r.j||r.u||r.n||r.jj); if(rows.length) o.rows=rows;
+  const lab=nkey($("dJenis").value)==="piagam"?"Piagam Penghargaan":"Sertifikat";
+  const rows=certRows.map(r=>({j:r.jenis||lab,u:r.untuk,n:r.no.trim(),jj:r.jj.trim()})).filter(r=>r.u||r.n||r.jj); if(rows.length) o.rows=rows;
   const lok=$("cf_lok").value.trim(), kota=$("cf_kota").value.trim(), tgl=$("cf_tgl").value;
   if(lok) o.lok=lok; if(kota) o.kota=kota; if(tgl) o.tgl=tgl;
   const tt=ttdRows.map(r=>({i:ref(r.img),n:r.n.trim(),j:r.jab.trim()})).filter(r=>r.i>=0||r.n||r.j); if(tt.length) o.ttd=tt;
@@ -1443,12 +1469,13 @@ function setCert(o,pool){
   ttdRows=(Array.isArray(o.ttd)?o.ttd:[]).map(r=>({img:pick(r.i),n:String(r.n||""),jab:String(r.j||"")}));
   if(!certRows.length) certRows=[blankCert()]; if(!ttdRows.length) ttdRows=[blankTtd()];
   certInfoImg=pick(o.cji);
-  $("cf_lok").value=o.lok||""; $("cf_kota").value=o.kota||""; $("cf_tgl").value=o.tgl||"";
+  $("cf_nama").value=""; $("cf_lok").value=o.lok||""; $("cf_kota").value=o.kota||""; $("cf_tgl").value=o.tgl||"";
   renderCertBlocks(); renderFotoThumbs();
 }
 const clearCert=()=>setCert({},[]);
 function certSections(d){
   const c=d.cert||{}, out=[], rs=Array.isArray(c.rows)?c.rows:[];
+  if(d.event&&d.event!==NO_EVENT) out.push({t:"Kompetisi",rows:[["Nama Kompetisi",d.event]]});
   if(rs.length) out.push({t:"Sertifikat / Piagam",rows:rs.map((r,i)=>[r.u||"Penerima "+(i+1),[r.j&&"Jenis: "+r.j,r.n&&"Nomor: "+r.n,r.jj&&"Jenjang: "+r.jj].filter(Boolean).join("\n")||"-"])});
   const ex=[]; if(c.lok) ex.push(["Lokasi Pelaksanaan",c.lok]);
   const lt=[c.kota,c.tgl?fmtDN(c.tgl):""].filter(Boolean).join(", "); if(lt) ex.push(["Tempat, Tanggal",lt]);
@@ -1487,8 +1514,9 @@ $("dStat").addEventListener("change",renderDraf);
 $("dPic").addEventListener("change",renderDraf);
 $("dCancel").addEventListener("click",resetDForm);
 $("dSave").addEventListener("click",()=>{
-  const old0=drafs.find(x=>x.id===editId), fn=$("ff_nama"), ev0=((fn&&fn.value.trim())||(old0&&old0.event)||NO_EVENT).trim(), jn=$("dJenis").value.trim().replace(/\s+/g," ").toUpperCase(); const fly=nkey(jn)==="flyer", cert=nkey(jn)==="sertifikat & piagam", nop=fly||cert;
+  const old0=drafs.find(x=>x.id===editId), fn=(isCertName($("dJenis").value)?$("cf_nama"):$("ff_nama")), ev0=((fn&&fn.value.trim())||(old0&&old0.event)||NO_EVENT).trim(), jn=$("dJenis").value.trim().replace(/\s+/g," ").toUpperCase(); const fly=nkey(jn)==="flyer", cert=isCertName(jn), nop=fly||cert;
   const links=nop?[]:getLinkRows(), link=nop?((old0&&old0.link)||""):links.join("\n"), dl=nop?((old0&&old0.deadline)||""):$("dDl").value, pic=$("dPicIn").value;
+  if(cert&&!$("cf_nama").value.trim()){ toast("Nama kompetisi wajib diisi"); $("cf_nama").focus(); return; }
   if(!jn||jn===NEW_JENIS||!pic||(!nop&&(!link||!dl))){ toast(nop?"Type desain dan PIC desain wajib diisi":"Type desain, PIC, link draf, dan deadline wajib diisi"); return; }
   const pk=fly?collectFlyer(canonEvent(ev0)):null, ck=cert?collectCert():null;
   if(links.some(x=>!isUrl(x))){ toast("Semua link draf harus diawali https://",4000); return; }
@@ -1498,7 +1526,7 @@ $("dSave").addEventListener("click",()=>{
   drafs=drafs.filter(d=>d.id!==item.id); drafs.push(item); resetDForm(); renderDraf();
   saveDraf(item).then(r=>{
     if(r&&r.item&&Array.isArray(r.item.fotos)){ const x=drafs.find(z=>z.id===item.id); if(x){ x.fotos=r.item.fotos; renderDraf(); } }
-    toast("Draf tersimpan ✓"); if(role==="drafter") loadStats(true);
+    toast("Draf tersimpan ✓"); if(!old) awardExp(cert?"s":"d",item); if(role==="drafter") loadStats(true);
   }).catch(e=>{ console.error("draf_save",e); toast("Gagal menyimpan draf: "+errMsg(e),6000); getDraf(); });
 });
 function setStatus(d,s){
@@ -1532,12 +1560,12 @@ $("dList").addEventListener("click",e=>{
     return;
   }
   if(a==="copyr"){ const v=b.dataset.v||"", t0=b.textContent; copyText(v).then(()=>{ toast("Disalin ✓"); b.textContent="✓ Tersalin"; setTimeout(()=>{ b.textContent=t0; },1300); }); return; }
-  if(a==="copyb"){ copyText(d.cert?certText(d):flyerText(d)).then(()=>toast("Brief flyer disalin")); return; }
+  if(a==="copyb"){ copyText(d.cert?certText(d):flyerText(d)).then(()=>toast("Brief disalin")); return; }
   if(a==="copy"){ const ls=draftLinks(d); copyText(ls.length?ls.join("\n"):d.link).then(()=>toast(ls.length>1?"Semua link draf disalin":"Link draf disalin")); return; }
   if(a==="status"){ if(role==="admin"){ if(d.fromPlan){ const pp=plans.find(x=>x.id===d.id); if(pp) setPlanStatus(pp,{proses:"In Progress",siap:"Done",batal:"Cancel"}[b.dataset.v]); } else setStatus(d,b.dataset.v); } return; }
   if(role!=="drafter") return;
   if(a==="edit"){
-    editId=d.id; setJenis(d.jenis); { const ls=draftLinks(d); setLinkRows(ls.length?ls:(d.link?[d.link]:[])); } setFormOpen(true); setFlyer(d.flyer,d.cert?[]:d.fotos); setCert(d.cert,d.cert?d.fotos:[]); renderJChips(); $("dDl").value=String(d.deadline||"").slice(0,10); $("dPicIn").value=d.pic||"";
+    editId=d.id; setJenis(d.jenis); { const ls=draftLinks(d); setLinkRows(ls.length?ls:(d.link?[d.link]:[])); } setFormOpen(true); setFlyer(d.flyer,d.cert?[]:d.fotos); setCert(d.cert,d.cert?d.fotos:[]); $("cf_nama").value=(d.cert&&d.event!==NO_EVENT)?d.event:""; renderJChips(); $("dDl").value=String(d.deadline||"").slice(0,10); $("dPicIn").value=d.pic||"";
     renderFotoThumbs(); $("dNote").value=d.note||""; $("dCancel").hidden=false; $("dSave").textContent="Perbarui draf"; window.scrollTo({top:0,behavior:"smooth"}); $("dLinks").querySelector("input").focus();
   }else if(a==="del"){
     drafs=drafs.filter(x=>x.id!==d.id); renderDraf();
@@ -1815,7 +1843,7 @@ $("pSave").addEventListener("click",()=>{
     link:links.join("\n"),desain:$("pDes").value?Number($("pDes").value):0,fotos:[...planFotos],video:videos.join("\n"),instruksi:$("pInstr").value.trim(),upd:Date.now()};
   if(plans.some(x=>x.id!==item.id&&planKey(x)===planKey(item))){ toast("Konten itu sudah ada (judul, brand, platform, dan type sama), tidak boleh double. Gunakan Edit.",5000); return; }
   plans=plans.filter(x=>x.id!==item.id); plans.push(item); resetPForm(); renderPlan();
-  api({action:"cp_save",item}).then(r=>{ if(r&&r.item&&Array.isArray(r.item.fotos)){ const x=plans.find(z=>z.id===item.id); if(x){ x.fotos=r.item.fotos; renderPlan(); } } toast("Konten tersimpan ✓"); if(role==="drafter") loadStats(true); }).catch(e=>{ console.error("cp_save",e); toast("Gagal menyimpan konten: "+(/Unexpected token|JSON/i.test(String(e.message))?"Apps Script belum di-deploy versi baru":errMsg(e)),6000); getPlan(); });
+  api({action:"cp_save",item}).then(r=>{ if(r&&r.item&&Array.isArray(r.item.fotos)){ const x=plans.find(z=>z.id===item.id); if(x){ x.fotos=r.item.fotos; renderPlan(); } } toast("Konten tersimpan ✓"); if(!old) awardExp("p",item); if(role==="drafter") loadStats(true); }).catch(e=>{ console.error("cp_save",e); toast("Gagal menyimpan konten: "+(/Unexpected token|JSON/i.test(String(e.message))?"Apps Script belum di-deploy versi baru":errMsg(e)),6000); getPlan(); });
 });
 function setPlanStatus(p,s){
   if(role!=="admin"||p.status===s||!EDITOR_ST.includes(s)) return;
@@ -1928,8 +1956,75 @@ function emblem(t,s){
 function renderMeChip(){
   const el=$("meBadge"); if(!el) return;
   const m=meStat(); if(!m){ el.innerHTML=""; return; }
-  const t=tierOf(m.count);
-  el.innerHTML=emblem(t,24)+`<span>${esc(badgeName(role,t))} · ${m.count}</span>`;
+  const t=tierOf(m.count), lv=hasExp()?" · Lv "+expInfo().lv:"";
+  el.innerHTML=emblem(t,24)+`<span>${esc(badgeName(role,t))}${lv} · ${m.count}</span>`;
+}
+/* ---------- Level & EXP: makin lengkap brief yang dibuat, makin besar EXP ---------- */
+const hasExp=()=>role==="admin"||role==="drafter";
+const BASE_EXP=10, EXPK="ck_exp_";
+const expFor=L=>25*L*(L-1);                       // total EXP minimal untuk mencapai level L
+const lvlOf=x=>Math.max(1,Math.floor((1+Math.sqrt(1+4*x/25))/2));
+const EXP_CAP=150; // sama dengan di Apps Script; riwayat lebih lama dilipat ke "carry" agar total EXP tidak berkurang
+function expLoad(){ try{ const o=JSON.parse(lsGet(EXPK+user,"")||"null"); if(o&&Array.isArray(o.ev)) return Object.assign({carry:0},o); }catch(e){} return {base:null,carry:0,ev:[]}; }
+const expSave=L=>lsSet(EXPK+user,JSON.stringify(L));
+const expTotal=L=>(L.base||0)*BASE_EXP+(L.carry||0)+L.ev.reduce((a,e)=>a+e.x,0);
+function expTrim(L){ if(L.ev.length>EXP_CAP){ L.ev.slice(EXP_CAP).forEach(e=>{ L.carry=(L.carry||0)+e.x; }); L.ev.length=EXP_CAP; } return L; }
+// gabungkan EXP di perangkat ini (a) dengan yang ada di Spreadsheet (b): event digabung per kunci, base dari Spreadsheet diutamakan
+function expMerge(a,b){
+  const seen=new Set(), ev=[];
+  [...(b.ev||[]),...(a.ev||[])].forEach(e=>{ if(e&&e.k&&!seen.has(e.k)){ seen.add(e.k); ev.push(e); } });
+  ev.sort((p,q)=>q.t-p.t);
+  return expTrim({base:b.base!=null?b.base:a.base,carry:Math.max(a.carry||0,b.carry||0),ev});
+}
+let expSynced=false;
+function expPush(L){
+  if(!hasExp()||!user) return Promise.resolve();
+  return api({action:"exp_save",exp:{base:L.base,carry:L.carry||0,ev:L.ev}}).then(r=>{
+    if(r.exp){ expSave(expMerge(expLoad(),r.exp)); if(view==="badge") renderBadge(); renderMeChip(); }
+  }).catch(e=>console.error("exp_save",e));
+}
+// sekali per sesi: ambil EXP dari Spreadsheet, gabungkan dengan data di browser ini, lalu simpan balik bila ada yang beda
+function expSyncDown(){
+  if(!hasExp()||!user||expSynced) return;
+  expSynced=true;
+  api({action:"exp_get"}).then(r=>{
+    const srv=r.exp||{base:null,carry:0,ev:[]}, loc=expLoad();
+    if(loc.base===null&&srv.base===null&&bst) loc.base=(meStat()||{count:0}).count;
+    const M=expMerge(loc,srv);
+    expSave(M); renderMeChip(); if(view==="badge") renderBadge();
+    if(!r.exp||M.ev.length!==srv.ev.length||M.base!==srv.base||(M.carry||0)!==(srv.carry||0)) expPush(M);
+  }).catch(e=>{ expSynced=false; console.error("exp_get",e); });
+}
+function expInfo(){
+  const L=expLoad(); if(L.base===null&&bst){ L.base=(meStat()||{count:0}).count; expSave(L); }
+  const x=expTotal(L), lv=lvlOf(x), a=expFor(lv), b=expFor(lv+1);
+  return {L,x,lv,a,b,pct:Math.round((x-a)/(b-a)*100)};
+}
+// Bonus kelengkapan brief: +5 untuk tiap poin yang terisi (maks. +15)
+function briefScore(it,kind){
+  const has=v=>String(v==null?"":v).trim().length>0, arr=v=>Array.isArray(v)&&v.length>0, f=it.flyer||null, k=it.cert||null;
+  let c;
+  if(kind==="s") c=[arr(k&&k.rows),!!(k&&(has(k.lok)||has(k.kota)||has(k.tgl))),!!(k&&(arr(k.ttd)||Number.isInteger(k.cji)))];
+  else if(kind==="p") c=[has(it.deadline),has(it.instruksi)||has(it.concept),arr(it.fotos)||has(it.link)];
+  else if(f) c=[has(f.laksana)||has(f.daftar),arr(f.jb)||has(f.tema),arr(it.fotos)||has(f.l_daftar)];
+  else c=[has(it.deadline),has(it.note),arr(it.fotos)||has(it.link)];
+  const n=c.filter(Boolean).length;
+  return {b:n*5,l:n===3?"Brief lengkap ✨ (3/3)":"Kelengkapan brief "+n+"/3"};
+}
+// dipanggil sekali per item saat Drafter membuat draf desain / sertifikat / konten baru
+function awardExp(kind,it){
+  if(!hasExp()||!user||!it) return;
+  const L=expLoad(), key=kind+":"+it.id;
+  if(L.ev.some(e=>e.k===key)) return;                       // tidak bisa dapat EXP dua kali untuk item yang sama
+  if(L.base===null) L.base=bst?(meStat()||{count:0}).count:0;
+  const before=lvlOf(expTotal(L)), r=briefScore(it,kind), x=BASE_EXP+r.b;
+  L.ev.unshift({k:key,t:Date.now(),x,s:r.l,n:kind==="d"?(it.jenis+" · "+it.event):kind==="s"?(it.jenis+" · "+it.event):it.judul});
+  expTrim(L);
+  expSave(L); expPush(L);
+  const after=lvlOf(expTotal(L));
+  setTimeout(()=>toast("⭐ +"+x+" EXP · "+r.l,4500),1800);
+  if(after>before) pushCele(levelCard(after,expTotal(L)));
+  renderMeChip(); if(view==="badge") renderBadge();
 }
 function renderBadge(){
   const me=$("bMe"), tiers=$("bTiers"), team=$("bTeam");
@@ -1938,16 +2033,30 @@ function renderBadge(){
   const m=meStat()||{count:0,by:{}}, n=m.count, t=tierOf(n), nx=BADGE_T[t+1], pv=t>=0?BADGE_T[t]:0;
   const pct=nx?Math.round((n-pv)/(nx-pv)*100):100;
   const by=BADGE_BY[role].map(([k,l])=>`<span class="tag ok">${esc(l)}: ${(m.by&&m.by[k])||0}</span>`).join("");
-  me.innerHTML=`<div class="bhero"><div class="bem">${emblem(t,120)}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div><p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`;
+  let lvl="";
+  if(hasExp()){
+    const e=expInfo(), rec=e.L.ev.slice(0,6);
+    lvl=`<div class="lvbox"><div class="lvtop"><div class="lvn"><span>LEVEL</span><b>${e.lv}</b></div><div class="lvin"><div class="lvx">${e.x} EXP</div><div class="bar"><i style="width:${e.pct}%"></i></div><div class="bsm">${e.b-e.x} EXP lagi untuk naik ke Level ${e.lv+1}</div></div></div>
+      <details class="lvhow"><summary>Cara dapat EXP</summary><p>Tiap draf desain, sertifikat / piagam, atau konten (Feed maupun Reel) baru yang kamu buat memberi <b>${BASE_EXP} EXP</b> ditambah bonus kelengkapan brief: <b>+5</b> untuk tiap poin yang terpenuhi, maksimal <b>+15</b>. Poinnya: (1) deadline atau tanggal pelaksanaan terisi, (2) instruksi atau isi brief terisi, (3) ada lampiran foto atau link. Satu item hanya dihitung sekali, jadi mengedit tidak menambah EXP.</p></details>
+      ${rec.length?`<div class="lvlist">`+rec.map(x=>`<div class="lvrow"><b>+${x.x}</b><div><span>${esc(x.n)}</span><small>${esc(x.s)} · ${ago(x.t)}</small></div></div>`).join("")+`</div>`:`<p class="dhint" style="margin:10px 0 0">Belum ada EXP baru. Buat draf atau konten untuk mulai mengumpulkan EXP.</p>`}
+      <p class="dhint" style="margin:8px 0 0">EXP dan level tersimpan di Spreadsheet (tab EXP), jadi sama di semua perangkat. Pencapaian yang sudah ada sebelum fitur ini dihitung ${BASE_EXP} EXP per item.</p></div>`;
+  }
+  me.innerHTML=`<div class="bhero"><div class="bem">${emblem(t,120)}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div>${lvl}<p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`;
   tiers.innerHTML=`<h3 class="mh">Semua lencana ${esc(ROLE_LABEL[role])}</h3><div class="btiers">`+BADGE_T.map((v,i)=>`<div class="bt${n>=v?" got":""}${i===t?" cur":""}">${emblem(n>=v?i:-1,60)}<b>${esc(BADGE_N[role][i])}</b><span>${BADGE_METAL[i]} · ${v} pencapaian</span></div>`).join("")+`</div>`;
   const list=bst.filter(x=>x.role===role).sort((a,b)=>b.count-a.count||cmp(a.nama,b.nama));
-  team.innerHTML=`<h3 class="mh">Peringkat ${esc(ROLE_LABEL[role])}</h3><div class="blist">`+list.map((x,i)=>{ const tt=tierOf(x.count); return `<div class="brow${x.user===user?" me":""}"><span class="rk">${i+1}</span>${emblem(tt,34)}<div><b>${esc(x.nama)}</b><span>${esc(badgeName(x.role,tt))}</span></div><em>${x.count}</em></div>`; }).join("")+`</div>`;
+  team.innerHTML=`<h3 class="mh">Peringkat ${esc(ROLE_LABEL[role])}</h3><div class="blist">`+list.map((x,i)=>{ const tt=tierOf(x.count); return `<div class="brow${x.user===user?" me":""}"><span class="rk">${i+1}</span>${emblem(tt,34)}<div><b>${esc(x.nama)}</b><span>${esc(badgeName(x.role,tt))}${(x.role==="admin"||x.role==="drafter")&&x.lv?" · Lv "+x.lv+" · "+x.x+" EXP":""}</span></div><em>${x.count}</em></div>`; }).join("")+`</div>`;
 }
 const cele=document.createElement("div"); cele.id="cele"; document.body.appendChild(cele);
-cele.addEventListener("click",e=>{ const go=!!e.target.closest("button"); cele.classList.remove("on"); if(go) setView("badge"); });
+const celeQ=[];
+function nextCele(){ const c=celeQ.shift(); if(!c){ cele.classList.remove("on"); return; } cele.innerHTML=c; cele.classList.add("on"); }
+function pushCele(html){ celeQ.push(html); if(!cele.classList.contains("on")) nextCele(); }
+cele.addEventListener("click",e=>{ if(e.target.closest("button")){ celeQ.length=0; cele.classList.remove("on"); setView("badge"); } else nextCele(); });
 function celebrate(t){
-  cele.innerHTML=`<div class="cbox">${emblem(t,150)}<h3>Selamat, ${esc(myNama||cap(user))}!</h3><p>Kamu mendapat lencana baru</p><b>${esc(badgeName(role,t))}</b><button type="button" class="btn pri">Lihat lencana</button></div>`;
-  cele.classList.add("on");
+  pushCele(`<div class="cbox">${emblem(t,150)}<h3>Selamat, ${esc(myNama||cap(user))}!</h3><p>Kamu mendapat lencana baru</p><b>${esc(badgeName(role,t))}</b><button type="button" class="btn pri">Lihat lencana</button></div>`);
+}
+function levelCard(lv,x){
+  const t=tierOf((meStat()||{count:0}).count);
+  return `<div class="cbox lvc"><div class="lvburst">LEVEL UP!</div><div class="lvbig">${lv}</div>${t>=0?emblem(t,110):""}<h3>Naik ke Level ${lv}</h3><p>${esc(myNama||cap(user))}, brief rapimu terbayar!</p><b>${x} EXP</b><button type="button" class="btn pri">Lihat lencana</button></div>`;
 }
 // quiet=true: dipanggil setelah aksi yang menambah pencapaian, tampilkan perayaan kalau naik lencana
 function loadStats(quiet){
@@ -1957,6 +2066,7 @@ function loadStats(quiet){
     bst=Array.isArray(r.stats)?r.stats:[];
     const now=tierOf((meStat()||{count:0}).count);
     renderMeChip(); if(view==="badge") renderBadge();
+    expSyncDown();
     if(quiet&&before!==null&&now>before) setTimeout(()=>celebrate(now),500);
   }).catch(e=>{
     console.error("stats",e);
