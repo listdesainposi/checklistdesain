@@ -608,6 +608,8 @@ img.emb.lock{filter:grayscale(1) contrast(.9);opacity:.4}
 .bopen:hover{filter:brightness(1.1)}
 .bclose{border:0;background:var(--field);color:var(--mute);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex:none}
 .bclose:hover{background:var(--bad-soft);color:var(--bad)}
+.dsub{margin:14px 4px 8px;font-size:13px;font-weight:800;letter-spacing:.02em;color:#64748b}
+.dsub.siap{color:#15803d}.dsub.proses{color:#b45309}.dsub.batal{color:#b91c1c}
 </style>
 </head>
 <body>
@@ -1218,11 +1220,14 @@ function renderDraf(){
   if(!role) return;
   $("dtitle").textContent=role==="drafter"?"Draf Desain":"List Desain";
   fillEvList(); fillJenis();
-  const all=[...drafs,...feedDrafs()];
+  // Editor hanya melihat desain milik akunnya sendiri (PIC cocok dengan username / nama akun yang masuk)
+  const myPic=role==="admin"?(PICS.find(isMine)||""):"";
+  $("dPic").style.display=myPic?"none":"";
+  const all=[...drafs,...feedDrafs()].filter(d=>!myPic||nkey(d.pic)===nkey(myPic));
   const sel=$("dFilter"), f=sel.value, evs=uniqNames(all.map(d=>d.event)).sort(cmp);
   sel.innerHTML='<option value="">Semua event</option>'+evs.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
   sel.value=evs.includes(f)?f:"";
-  const pf=$("dPic").value, sf=$("dStat").value, q=$("dq").value.trim().toLowerCase();
+  const pf=myPic||$("dPic").value, sf=$("dStat").value, q=$("dq").value.trim().toLowerCase();
   const byEv=all.filter(d=>!sel.value||nkey(d.event)===nkey(sel.value));
   $("dSum").innerHTML=byEv.length?picSumHtml(byEv,pf,"siap"):"";
   const base=byEv.filter(d=>(!pf||d.pic===pf)&&(!sf||d.status===sf)&&(!q||(d.event+" "+d.jenis+" "+d.link+" "+d.pic+" "+STATUS[d.status]).toLowerCase().includes(q)));
@@ -1232,12 +1237,15 @@ function renderDraf(){
   $("dTypeBar").innerHTML=(tk.length>1||typeFilter)?`<button type="button" class="jchip${!typeFilter?" on":""}" data-t="">Semua (${base.length})</button>`+tk.map(k=>`<button type="button" class="jchip${nkey(k)===nkey(typeFilter)?" on":""}" data-t="${esc(k)}">${esc(k)} (${tc[k]})</button>`).join(""):"";
   const list=typeFilter?base.filter(d=>nkey(tkey(d))===nkey(typeFilter)):base;
   $("dcount").textContent=list.length;
-  if(!list.length){ $("dList").innerHTML=`<div class="empty"><b>✏️</b>${role==="admin"?"Belum ada draf dari Drafter.":role==="drafter"?"Belum ada draf. Tekan tombol “Buat draf” untuk menambah.":"Belum ada desain."}</div>`; return; }
+  if(!list.length){ $("dList").innerHTML=`<div class="empty"><b>✏️</b>${role==="admin"?(myPic?"Belum ada desain untuk "+esc(myPic)+".":"Belum ada draf dari Drafter."):role==="drafter"?"Belum ada draf. Tekan tombol “Buat draf” untuk menambah.":"Belum ada desain."}</div>`; return; }
   let out="";
   const newest=ev=>Math.max(...list.filter(d=>nkey(d.event)===nkey(ev)).map(d=>Number(d.id)||0));
   uniqNames(list.map(d=>d.event)).sort((a,b)=>newest(b)-newest(a)||cmp(a,b)).forEach(ev=>{ // event dengan draf terbaru di atas
     out+=`<h3 class="mh">${esc(ev)}</h3>`;
-    list.filter(d=>nkey(d.event)===nkey(ev)).sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0)||cmp(a.jenis,b.jenis)).forEach(d=>{ // draf terbaru di atas
+    const evl=list.filter(d=>nkey(d.event)===nkey(ev)).sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0)||cmp(a.jenis,b.jenis)); // draf terbaru di atas
+    [["proses","\u23F3 Belum siap"],["siap","\u2705 Siap"],["batal","\u{1F6AB} Cancel"]].forEach(g=>{ const part=evl.filter(d=>d.status===g[0]); if(!part.length) return; // Siap dan belum siap dipisah
+    out+=`<div class="dsub ${g[0]}">${g[1]} \u00b7 ${part.length}</div>`;
+    part.forEach(d=>{
       if(d.fromPlan){ out+=feedCard(d); return; }
       out+=`<div class="dc pcx ${d.status}${planOpen.has(d.id)?" open":""}" data-id="${d.id}"><div class="top"><span class="jn">${esc(d.jenis)}</span><span><span class="dst ${d.status}">${STATUS[d.status]}</span><span class="pchev" aria-hidden="true">\u25BE</span></span></div>
         <div class="dmeta"><span>👤 PIC: <b>${esc(d.pic||"Belum ada PIC")}</b></span><span>📤 Upload: <b>${esc(fmtD(d.uploaded)||d.savedAt||"-")}</b></span><span>⏰ Deadline: <b>${d.deadline?esc(fmtD(d.deadline)):"Belum diatur"}</b> ${dueChip(d.deadline,d.status==="proses")}</span><span>Diperbarui ${esc(d.savedAt||"")}</span></div>
@@ -1245,6 +1253,7 @@ function renderDraf(){
         ${relHtml(d)}
         ${role==="admin"?statusBar(d):""}
         <div class="acts">${d.link?'<button data-a="copy">Salin link</button>':""}${(d.flyer||d.cert)?'<button data-a="copyb">Salin brief</button>':""}<span class="dronly" style="display:contents"><button data-a="edit">Edit</button><button class="del" data-a="del">Hapus</button></span></div></div></div>`;
+    });
     });
   });
   $("dList").innerHTML=out;
@@ -1825,7 +1834,7 @@ function notifItems(){
   drafs.forEach(d=>{
     if(!isMine(d.pic)||!(d.t>seen)||d.status!=="proses") return;
     const key="draf:"+d.id+":"+d.t; if(rd.has(key)) return;
-    out.push({key,k:"draf",id:d.id,t:d.t,pic:d.pic,title:d.event+" · "+d.jenis,sub:(/^(sertifikat|piagam)/.test(nkey(d.jenis))?nkey(d.jenis):"draf desain")+(d.note?" · ada instruksi":"")});
+    out.push({key,k:"draf",id:d.id,t:d.t,pic:d.pic,title:d.event+" · "+d.jenis,sub:(nkey(d.jenis)==="sertifikat & piagam"?"sertifikat & piagam":"draf desain")+(d.note?" · ada instruksi":"")});
   });
   return out.sort((a,b)=>b.t-a.t);
 }
