@@ -2123,9 +2123,38 @@ function renderMeChip(){
 const BASE_EXP=10, EXPK="ck_exp_";
 const expFor=L=>25*L*(L-1);                       // total EXP minimal untuk mencapai level L
 const lvlOf=x=>Math.max(1,Math.floor((1+Math.sqrt(1+4*x/25))/2));
-function expLoad(){ try{ const o=JSON.parse(lsGet(EXPK+user,"")||"null"); if(o&&Array.isArray(o.ev)) return o; }catch(e){} return {base:null,ev:[]}; }
+const EXP_CAP=150; // sama dengan di Apps Script; riwayat lebih lama dilipat ke "carry" agar total EXP tidak berkurang
+function expLoad(){ try{ const o=JSON.parse(lsGet(EXPK+user,"")||"null"); if(o&&Array.isArray(o.ev)) return Object.assign({carry:0},o); }catch(e){} return {base:null,carry:0,ev:[]}; }
 const expSave=L=>lsSet(EXPK+user,JSON.stringify(L));
-const expTotal=L=>(L.base||0)*BASE_EXP+L.ev.reduce((a,e)=>a+e.x,0);
+const expTotal=L=>(L.base||0)*BASE_EXP+(L.carry||0)+L.ev.reduce((a,e)=>a+e.x,0);
+function expTrim(L){ if(L.ev.length>EXP_CAP){ L.ev.slice(EXP_CAP).forEach(e=>{ L.carry=(L.carry||0)+e.x; }); L.ev.length=EXP_CAP; } return L; }
+// gabungkan EXP di perangkat ini (a) dengan yang ada di Spreadsheet (b): event digabung per kunci, base dari Spreadsheet diutamakan
+function expMerge(a,b){
+  const seen=new Set(), ev=[];
+  [...(b.ev||[]),...(a.ev||[])].forEach(e=>{ if(e&&e.k&&!seen.has(e.k)){ seen.add(e.k); ev.push(e); } });
+  ev.sort((p,q)=>q.t-p.t);
+  return expTrim({base:b.base!=null?b.base:a.base,carry:Math.max(a.carry||0,b.carry||0),ev});
+}
+let expSynced=false;
+// kirim EXP ke Spreadsheet (server menggabungkan dengan yang sudah ada, lalu mengembalikan hasilnya)
+function expPush(L){
+  if(!isEd()||!user) return Promise.resolve();
+  return api({action:"exp_save",exp:{base:L.base,carry:L.carry||0,ev:L.ev}}).then(r=>{
+    if(r.exp){ expSave(expMerge(expLoad(),r.exp)); if(view==="badge") renderBadge(); renderMeChip(); }
+  }).catch(e=>console.error("exp_save",e));
+}
+// sekali per sesi: ambil EXP dari Spreadsheet, gabungkan dengan data di browser ini, lalu simpan balik bila ada yang beda
+function expSyncDown(){
+  if(!isEd()||!user||expSynced) return;
+  expSynced=true;
+  api({action:"exp_get"}).then(r=>{
+    const srv=r.exp||{base:null,carry:0,ev:[]}, loc=expLoad();
+    if(loc.base===null&&srv.base===null&&bst) loc.base=(meStat()||{count:0}).count;
+    const M=expMerge(loc,srv);
+    expSave(M); renderMeChip(); if(view==="badge") renderBadge();
+    if(!r.exp||M.ev.length!==srv.ev.length||M.base!==srv.base||(M.carry||0)!==(srv.carry||0)) expPush(M);
+  }).catch(e=>{ expSynced=false; console.error("exp_get",e); });
+}
 function expInfo(){
   const L=expLoad(); if(L.base===null&&bst){ L.base=(meStat()||{count:0}).count; expSave(L); }
   const x=expTotal(L), lv=lvlOf(x), a=expFor(lv), b=expFor(lv+1);
@@ -2156,8 +2185,8 @@ function awardExp(kind,it){
   if(L.base===null) L.base=bst?(meStat()||{count:0}).count:0;
   const before=lvlOf(expTotal(L)), r=speedScore(it), x=BASE_EXP+r.b;
   L.ev.unshift({k:key,t:Date.now(),x,s:r.l,n:kind==="d"?(it.jenis+" · "+it.event):it.judul});
-  if(L.ev.length>300) L.ev.length=300;
-  expSave(L);
+  expTrim(L);
+  expSave(L); expPush(L);
   const after=lvlOf(expTotal(L));
   setTimeout(()=>toast("⭐ +"+x+" EXP · "+r.l,4500),1800);
   if(after>before) pushCele(levelCard(after,expTotal(L)));
@@ -2176,12 +2205,12 @@ function renderBadge(){
     lvl=`<div class="lvbox"><div class="lvtop"><div class="lvn"><span>LEVEL</span><b>${e.lv}</b></div><div class="lvin"><div class="lvx">${e.x} EXP</div><div class="bar"><i style="width:${e.pct}%"></i></div><div class="bsm">${e.b-e.x} EXP lagi untuk naik ke Level ${e.lv+1}</div></div></div>
       <details class="lvhow"><summary>Cara dapat EXP</summary><p>Tiap desain / konten yang kamu tandai Siap atau Done memberi <b>${BASE_EXP} EXP</b> ditambah bonus kecepatan: <b>+20</b> jika 3 hari atau lebih sebelum deadline, <b>+15</b> jika 1–2 hari sebelumnya, <b>+10</b> jika tepat di hari deadline, <b>+5</b> jika telat 1–2 hari. Item tanpa deadline dinilai dari lama pengerjaan sejak dibuat. Satu item hanya dihitung sekali.</p></details>
       ${rec.length?`<div class="lvlist">`+rec.map(x=>`<div class="lvrow"><b>+${x.x}</b><div><span>${esc(x.n)}</span><small>${esc(x.s)} · ${ago(x.t)}</small></div></div>`).join("")+`</div>`:`<p class="dhint" style="margin:10px 0 0">Belum ada EXP baru. Tandai desain Siap untuk mulai mengumpulkan EXP.</p>`}
-      <p class="dhint" style="margin:8px 0 0">EXP tersimpan di browser ini. EXP dari desain yang sudah selesai sebelum fitur ini dihitung ${BASE_EXP} EXP per item.</p></div>`;
+      <p class="dhint" style="margin:8px 0 0">EXP dan level tersimpan di Spreadsheet (tab EXP), jadi sama di semua perangkat. EXP dari desain yang sudah selesai sebelum fitur ini dihitung ${BASE_EXP} EXP per item.</p></div>`;
   }
   me.innerHTML=`<div class="bhero"><div class="bem">${emblem(t,isEd()?130:120)}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div>${lvl}<p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`;
   tiers.innerHTML=`<h3 class="mh">Semua lencana ${esc(ROLE_LABEL[role])}</h3><div class="btiers">`+BADGE_T.map((v,i)=>`<div class="bt${n>=v?" got":""}${i===t?" cur":""}">${isEd()?tierImg(i,66,n<v):emblem(n>=v?i:-1,60)}<b>${esc(BADGE_N[role][i])}</b><span>${BADGE_METAL[i]} · ${v} pencapaian</span></div>`).join("")+`</div>`;
   const list=bst.filter(x=>x.role===role).sort((a,b)=>b.count-a.count||cmp(a.nama,b.nama));
-  team.innerHTML=`<h3 class="mh">Peringkat ${esc(ROLE_LABEL[role])}</h3><div class="blist">`+list.map((x,i)=>{ const tt=tierOf(x.count); return `<div class="brow${x.user===user?" me":""}"><span class="rk">${i+1}</span>${emblem(tt,34)}<div><b>${esc(x.nama)}</b><span>${esc(badgeName(x.role,tt))}</span></div><em>${x.count}</em></div>`; }).join("")+`</div>`;
+  team.innerHTML=`<h3 class="mh">Peringkat ${esc(ROLE_LABEL[role])}</h3><div class="blist">`+list.map((x,i)=>{ const tt=tierOf(x.count); return `<div class="brow${x.user===user?" me":""}"><span class="rk">${i+1}</span>${emblem(tt,34)}<div><b>${esc(x.nama)}</b><span>${esc(badgeName(x.role,tt))}${x.role==="admin"&&x.lv?" · Lv "+x.lv+" · "+x.x+" EXP":""}</span></div><em>${x.count}</em></div>`; }).join("")+`</div>`;
 }
 const cele=document.createElement("div"); cele.id="cele"; document.body.appendChild(cele);
 const celeQ=[];
@@ -2203,6 +2232,7 @@ function loadStats(quiet){
     bst=Array.isArray(r.stats)?r.stats:[];
     const now=tierOf((meStat()||{count:0}).count);
     renderMeChip(); if(view==="badge") renderBadge();
+    expSyncDown();
     if(quiet&&before!==null&&now>before) setTimeout(()=>celebrate(now),500);
   }).catch(e=>{
     console.error("stats",e);
