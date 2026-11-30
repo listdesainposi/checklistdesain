@@ -561,6 +561,32 @@ body{background:#fff}
 .bpem{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;margin-bottom:6px;background:radial-gradient(circle at 30% 25%,#fff,#dbe8ff);box-shadow:0 10px 20px -12px rgba(37,99,235,.6)}
 .bellp .ladd{justify-self:stretch;text-align:center}
 .bellw .bn[hidden]{display:none}
+
+.bsnd{display:flex;gap:8px;flex-wrap:wrap}
+.bsnd button{flex:1;min-width:120px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:99px;cursor:pointer;transition:border-color .15s,color .15s}
+.bsnd button:hover{border-color:var(--pri);color:var(--pri)}
+
+img.emb{display:block;flex:none;height:auto;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(30,64,175,.25))}
+img.emb.lock{filter:grayscale(1) contrast(.9);opacity:.4}
+.lvbox{margin-top:12px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#eef4ff,#f6f1ff)}
+.lvtop{display:flex;gap:16px;align-items:center}
+.lvn{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 10px 20px -10px rgba(79,70,229,.7)}
+.lvn span{font-size:10px;font-weight:800;letter-spacing:.14em;opacity:.85;line-height:1}
+.lvn b{font-size:30px;font-weight:800;line-height:1.05}
+.lvin{flex:1;min-width:0}
+.lvx{font-size:18px;font-weight:800;color:var(--pri)}
+.lvhow{margin-top:12px;font-size:12.5px;color:var(--mute)}
+.lvhow summary{cursor:pointer;font-weight:700;color:var(--pri)}
+.lvhow p{margin-top:6px;line-height:1.55}
+.lvlist{display:grid;gap:6px;margin-top:12px}
+.lvrow{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.lvrow>b{flex:none;min-width:46px;text-align:center;font-size:13px;color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316);border-radius:99px;padding:3px 8px}
+.lvrow div{display:grid;min-width:0}
+.lvrow span{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.lvrow small{font-size:11.5px;color:var(--mute);font-weight:600}
+.cbox.lvc{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff,#eef2ff)}
+.lvburst{font-size:12px;font-weight:800;letter-spacing:.2em;color:#fff;background:linear-gradient(90deg,#f59e0b,#ef4444);padding:4px 14px;border-radius:99px}
+.lvbig{font-size:64px;font-weight:800;line-height:1;background:linear-gradient(135deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -1635,7 +1661,7 @@ function setStatus(d,s){
   if(d.status===s) return;
   const old={status:d.status,savedAt:d.savedAt};
   d.status=s; d.savedAt=nowStr(); renderDraf();
-  api({action:"draf_status",id:d.id,status:s,savedAt:d.savedAt}).then(()=>{ toast("Status diubah: "+STATUS[s]+" ✓"); if(s==="siap") loadStats(true); }).catch(e=>{
+  api({action:"draf_status",id:d.id,status:s,savedAt:d.savedAt}).then(()=>{ toast("Status diubah: "+STATUS[s]+" ✓"); if(s==="siap"){ awardExp("d",d); loadStats(true); } }).catch(e=>{
     console.error("draf_status",e); d.status=old.status; d.savedAt=old.savedAt; renderDraf();
     toast("Gagal mengubah status: "+(/Unexpected token|JSON/i.test(String(e.message))?"Apps Script belum di-deploy versi baru":errMsg(e)),6000);
   });
@@ -1765,6 +1791,29 @@ function notifItems(){
   drafs.forEach(d=>{ if(d.pic&&d.t>seen&&(!pf||d.pic===pf)) out.push({k:"draf",id:d.id,t:d.t,pic:d.pic,title:d.event+" \u00b7 "+d.jenis,sub:"draf desain"+(d.note?" \u00b7 ada instruksi":"")}); });
   return out.sort((a,b)=>b.t-a.t);
 }
+/* ---- suara notifikasi (Web Audio, tanpa file) ---- */
+const SND_KEY="ck_notif_sound";
+const soundOn=()=>lsGet(SND_KEY,"1")==="1";
+let audioCtx=null;
+function ensureAudio(){
+  try{
+    if(!audioCtx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; audioCtx=new AC(); }
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,ensureAudio,{passive:true})); // browser baru mengizinkan suara setelah ada interaksi
+function playChime(){
+  if(!soundOn()) return;
+  const c=ensureAudio(); if(!c||c.state!=="running") return;
+  const t0=c.currentTime;
+  [[880,0],[1318.5,.16],[1760,.32]].forEach(([f,d])=>{
+    const o=c.createOscillator(), g=c.createGain();
+    o.type="sine"; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t0+d); g.gain.exponentialRampToValueAtTime(0.22,t0+d+.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+d+.5);
+    o.connect(g); g.connect(c.destination); o.start(t0+d); o.stop(t0+d+.55);
+  });
+}
 function renderBellPanel(items){
   const pics=uniqNames([...PICS,...OPT.picDs]);
   const n=items.length;
@@ -1772,7 +1821,7 @@ function renderBellPanel(items){
   const perm=("Notification" in window&&Notification.permission==="default")?'<button type="button" class="ladd" id="bellPerm">\u{1F514} Aktifkan notifikasi browser</button>':"";
   $("bellP").innerHTML=`<div class="bph"><div class="bpt"><span class="bpi">\u{1F514}</span><div><b>Notifikasi draf</b><small>${n?n+" baru untuk PIC Desain":"Tidak ada yang baru"}</small></div></div><button type="button" id="bellRead">\u2713 Tandai dibaca</button></div>
     <div class="bpb"><label class="bpl"><span>Tampilkan untuk</span><select id="bellPic"><option value="">Semua PIC</option>${pics.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></label>
-    <div class="bpli">${list}</div>${perm}</div>`;
+    <div class="bsnd"><button type="button" id="bellSnd">${soundOn()?"\u{1F50A} Suara: Nyala":"\u{1F507} Suara: Mati"}</button><button type="button" id="bellTest">\u25B6 Tes suara</button></div><div class="bpli">${list}</div>${perm}</div>`;
   $("bellPic").value=lsGet(NPIC_KEY,"");
 }
 
@@ -1781,6 +1830,7 @@ function refreshBell(){
   const items=notifItems();
   $("bellN").textContent=items.length; $("bellN").hidden=!items.length;
   if(bellPrev>=0&&items.length>bellPrev){
+    playChime();
     toast("\u{1F514} "+(items.length-bellPrev)+" draf baru untuk PIC Desain",5000);
     try{ if("Notification" in window&&Notification.permission==="granted") new Notification("Checklist Desain",{body:items[0].title+" \u2014 "+items[0].sub,icon:"favicon.png"}); }catch(e){}
   }
@@ -1791,6 +1841,8 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#bell")){ bellOpen=!bellOpen; $("bellP").hidden=!bellOpen; if(bellOpen) renderBellPanel(notifItems()); return; }
   const pan=e.target.closest("#bellP");
   if(!pan){ if(bellOpen&&$("bellP")){ bellOpen=false; $("bellP").hidden=true; } return; }
+  if(e.target.closest("#bellSnd")){ lsSet(SND_KEY,soundOn()?"0":"1"); renderBellPanel(notifItems()); if(soundOn()) playChime(); return; }
+  if(e.target.closest("#bellTest")){ const was=soundOn(); lsSet(SND_KEY,"1"); playChime(); lsSet(SND_KEY,was?"1":"0"); return; }
   if(e.target.closest("#bellRead")){ lsSet(SEEN_KEY,Date.now()); refreshBell(); return; }
   if(e.target.closest("#bellPerm")){ try{ Notification.requestPermission().then(()=>renderBellPanel(notifItems())); }catch(x){} return; }
   const it=e.target.closest(".bi"); if(!it) return;
@@ -1956,7 +2008,7 @@ function setPlanStatus(p,s){
   p.status=s; p.done=DONE_KEYS.includes(skey(s))?(p.done||todayIso()):""; renderDP();
   api({action:"cp_status",id:p.id,status:s}).then(r=>{
     if(typeof r.done!=="string") throw new Error("Unexpected token");
-    p.done=r.done; renderDP(); toast("Status diubah: "+s+(r.done?" · tanggal selesai "+fmtD(r.done):"")+" ✓"); if(r.done) loadStats(true);
+    p.done=r.done; renderDP(); toast("Status diubah: "+s+(r.done?" · tanggal selesai "+fmtD(r.done):"")+" ✓"); if(r.done){ awardExp("p",p); loadStats(true); }
   }).catch(e=>{
     console.error("cp_status",e); p.status=old.status; p.done=old.done; renderDP();
     toast("Gagal mengubah status: "+(/Unexpected token|JSON/i.test(String(e.message))?"Apps Script belum di-deploy versi baru":errMsg(e)),6000);
@@ -2052,7 +2104,10 @@ const tierOf=n=>BADGE_T.reduce((t,v,i)=>n>=v?i:t,-1);
 const badgeName=(r,t)=>t<0||!BADGE_N[r]?"Belum ada lencana":BADGE_N[r][t];
 let bst=null;
 const meStat=()=>(bst||[]).find(x=>x.user===user);
-function emblem(t,s){
+const isEd=()=>role==="admin";
+const tierImg=(i,s,lock)=>`<img class="emb${lock?" lock":""}" src="badge-editor-${i+1}.webp" width="${Math.round(s*1.2)}" alt="${esc(BADGE_N.admin[i])}" loading="lazy">`;
+function emblem(t,s){ return isEd()?tierImg(Math.max(t,0),s,t<0):emblemSvg(t,s); }
+function emblemSvg(t,s){
   const on=t>=0, c=on?BADGE_C[t]:["#f1f5f9","#cbd5e1"], g="gm"+Math.random().toString(36).slice(2,8), pts=[];
   for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?5.2:12; pts.push((32+r*Math.cos(a)).toFixed(1)+","+(28+r*Math.sin(a)).toFixed(1)); }
   const dots=on?Array.from({length:t+1},(_,i)=>`<circle cx="${(32+(i-t/2)*5).toFixed(1)}" cy="43" r="1.6" fill="#fff"/>`).join(""):"";
@@ -2061,8 +2116,52 @@ function emblem(t,s){
 function renderMeChip(){
   const el=$("meBadge"); if(!el) return;
   const m=meStat(); if(!m){ el.innerHTML=""; return; }
-  const t=tierOf(m.count);
-  el.innerHTML=emblem(t,24)+`<span>${esc(badgeName(role,t))} · ${m.count}</span>`;
+  const t=tierOf(m.count), lv=isEd()?" · Lv "+expInfo().lv:"";
+  el.innerHTML=emblem(t,24)+`<span>${esc(badgeName(role,t))}${lv} · ${m.count}</span>`;
+}
+/* ---------- Level & EXP (khusus Editor): makin cepat desain siap, makin besar EXP ---------- */
+const BASE_EXP=10, EXPK="ck_exp_";
+const expFor=L=>25*L*(L-1);                       // total EXP minimal untuk mencapai level L
+const lvlOf=x=>Math.max(1,Math.floor((1+Math.sqrt(1+4*x/25))/2));
+function expLoad(){ try{ const o=JSON.parse(lsGet(EXPK+user,"")||"null"); if(o&&Array.isArray(o.ev)) return o; }catch(e){} return {base:null,ev:[]}; }
+const expSave=L=>lsSet(EXPK+user,JSON.stringify(L));
+const expTotal=L=>(L.base||0)*BASE_EXP+L.ev.reduce((a,e)=>a+e.x,0);
+function expInfo(){
+  const L=expLoad(); if(L.base===null&&bst){ L.base=(meStat()||{count:0}).count; expSave(L); }
+  const x=expTotal(L), lv=lvlOf(x), a=expFor(lv), b=expFor(lv+1);
+  return {L,x,lv,a,b,pct:Math.round((x-a)/(b-a)*100)};
+}
+function speedScore(it){
+  const dl=dayOf(it.deadline), t0=new Date(); t0.setHours(0,0,0,0);
+  if(dl){
+    const df=Math.round((dl-t0)/864e5);
+    if(df>=3) return {b:20,l:"Kilat ⚡ (3+ hari sebelum deadline)"};
+    if(df>=1) return {b:15,l:"Cepat (1–2 hari sebelum deadline)"};
+    if(df===0) return {b:10,l:"Tepat waktu"};
+    if(df>=-2) return {b:5,l:"Telat 1–2 hari"};
+    return {b:0,l:"Terlambat"};
+  }
+  const d=(Date.now()-(Number(it.t)||Number(it.id)||Date.now()))/864e5;
+  if(d<=1) return {b:20,l:"Kilat ⚡ (selesai ≤ 1 hari)"};
+  if(d<=3) return {b:15,l:"Cepat (selesai ≤ 3 hari)"};
+  if(d<=7) return {b:10,l:"Selesai ≤ 7 hari"};
+  if(d<=14) return {b:5,l:"Selesai ≤ 14 hari"};
+  return {b:0,l:"Selesai > 14 hari"};
+}
+// dipanggil sekali per item saat Editor menandainya Siap / Done
+function awardExp(kind,it){
+  if(!isEd()||!user||!it) return;
+  const L=expLoad(), key=kind+":"+it.id;
+  if(L.ev.some(e=>e.k===key)) return;                       // tidak bisa dapat EXP dua kali untuk item yang sama
+  if(L.base===null) L.base=bst?(meStat()||{count:0}).count:0;
+  const before=lvlOf(expTotal(L)), r=speedScore(it), x=BASE_EXP+r.b;
+  L.ev.unshift({k:key,t:Date.now(),x,s:r.l,n:kind==="d"?(it.jenis+" · "+it.event):it.judul});
+  if(L.ev.length>300) L.ev.length=300;
+  expSave(L);
+  const after=lvlOf(expTotal(L));
+  setTimeout(()=>toast("⭐ +"+x+" EXP · "+r.l,4500),1800);
+  if(after>before) pushCele(levelCard(after,expTotal(L)));
+  renderMeChip(); if(view==="badge") renderBadge();
 }
 function renderBadge(){
   const me=$("bMe"), tiers=$("bTiers"), team=$("bTeam");
@@ -2071,16 +2170,30 @@ function renderBadge(){
   const m=meStat()||{count:0,by:{}}, n=m.count, t=tierOf(n), nx=BADGE_T[t+1], pv=t>=0?BADGE_T[t]:0;
   const pct=nx?Math.round((n-pv)/(nx-pv)*100):100;
   const by=BADGE_BY[role].map(([k,l])=>`<span class="tag ok">${esc(l)}: ${(m.by&&m.by[k])||0}</span>`).join("");
-  me.innerHTML=`<div class="bhero"><div class="bem">${emblem(t,120)}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div><p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`;
-  tiers.innerHTML=`<h3 class="mh">Semua lencana ${esc(ROLE_LABEL[role])}</h3><div class="btiers">`+BADGE_T.map((v,i)=>`<div class="bt${n>=v?" got":""}${i===t?" cur":""}">${emblem(n>=v?i:-1,60)}<b>${esc(BADGE_N[role][i])}</b><span>${BADGE_METAL[i]} · ${v} pencapaian</span></div>`).join("")+`</div>`;
+  let lvl="";
+  if(isEd()){
+    const e=expInfo(), rec=e.L.ev.slice(0,6);
+    lvl=`<div class="lvbox"><div class="lvtop"><div class="lvn"><span>LEVEL</span><b>${e.lv}</b></div><div class="lvin"><div class="lvx">${e.x} EXP</div><div class="bar"><i style="width:${e.pct}%"></i></div><div class="bsm">${e.b-e.x} EXP lagi untuk naik ke Level ${e.lv+1}</div></div></div>
+      <details class="lvhow"><summary>Cara dapat EXP</summary><p>Tiap desain / konten yang kamu tandai Siap atau Done memberi <b>${BASE_EXP} EXP</b> ditambah bonus kecepatan: <b>+20</b> jika 3 hari atau lebih sebelum deadline, <b>+15</b> jika 1–2 hari sebelumnya, <b>+10</b> jika tepat di hari deadline, <b>+5</b> jika telat 1–2 hari. Item tanpa deadline dinilai dari lama pengerjaan sejak dibuat. Satu item hanya dihitung sekali.</p></details>
+      ${rec.length?`<div class="lvlist">`+rec.map(x=>`<div class="lvrow"><b>+${x.x}</b><div><span>${esc(x.n)}</span><small>${esc(x.s)} · ${ago(x.t)}</small></div></div>`).join("")+`</div>`:`<p class="dhint" style="margin:10px 0 0">Belum ada EXP baru. Tandai desain Siap untuk mulai mengumpulkan EXP.</p>`}
+      <p class="dhint" style="margin:8px 0 0">EXP tersimpan di browser ini. EXP dari desain yang sudah selesai sebelum fitur ini dihitung ${BASE_EXP} EXP per item.</p></div>`;
+  }
+  me.innerHTML=`<div class="bhero"><div class="bem">${emblem(t,isEd()?130:120)}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div>${lvl}<p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`;
+  tiers.innerHTML=`<h3 class="mh">Semua lencana ${esc(ROLE_LABEL[role])}</h3><div class="btiers">`+BADGE_T.map((v,i)=>`<div class="bt${n>=v?" got":""}${i===t?" cur":""}">${isEd()?tierImg(i,66,n<v):emblem(n>=v?i:-1,60)}<b>${esc(BADGE_N[role][i])}</b><span>${BADGE_METAL[i]} · ${v} pencapaian</span></div>`).join("")+`</div>`;
   const list=bst.filter(x=>x.role===role).sort((a,b)=>b.count-a.count||cmp(a.nama,b.nama));
   team.innerHTML=`<h3 class="mh">Peringkat ${esc(ROLE_LABEL[role])}</h3><div class="blist">`+list.map((x,i)=>{ const tt=tierOf(x.count); return `<div class="brow${x.user===user?" me":""}"><span class="rk">${i+1}</span>${emblem(tt,34)}<div><b>${esc(x.nama)}</b><span>${esc(badgeName(x.role,tt))}</span></div><em>${x.count}</em></div>`; }).join("")+`</div>`;
 }
 const cele=document.createElement("div"); cele.id="cele"; document.body.appendChild(cele);
-cele.addEventListener("click",e=>{ const go=!!e.target.closest("button"); cele.classList.remove("on"); if(go) setView("badge"); });
+const celeQ=[];
+function nextCele(){ const c=celeQ.shift(); if(!c){ cele.classList.remove("on"); return; } cele.innerHTML=c; cele.classList.add("on"); }
+function pushCele(html){ celeQ.push(html); if(!cele.classList.contains("on")) nextCele(); }
+cele.addEventListener("click",e=>{ if(e.target.closest("button")){ celeQ.length=0; cele.classList.remove("on"); setView("badge"); } else nextCele(); });
 function celebrate(t){
-  cele.innerHTML=`<div class="cbox">${emblem(t,150)}<h3>Selamat, ${esc(myNama||cap(user))}!</h3><p>Kamu mendapat lencana baru</p><b>${esc(badgeName(role,t))}</b><button type="button" class="btn pri">Lihat lencana</button></div>`;
-  cele.classList.add("on");
+  pushCele(`<div class="cbox">${emblem(t,150)}<h3>Selamat, ${esc(myNama||cap(user))}!</h3><p>Kamu mendapat lencana baru</p><b>${esc(badgeName(role,t))}</b><button type="button" class="btn pri">Lihat lencana</button></div>`);
+}
+function levelCard(lv,x){
+  const t=tierOf((meStat()||{count:0}).count);
+  return `<div class="cbox lvc"><div class="lvburst">LEVEL UP!</div><div class="lvbig">${lv}</div>${t>=0?emblem(t,110):""}<h3>Naik ke Level ${lv}</h3><p>${esc(myNama||cap(user))}, kerja cepatmu terbayar!</p><b>${x} EXP</b><button type="button" class="btn pri">Lihat lencana</button></div>`;
 }
 // quiet=true: dipanggil setelah aksi yang menambah pencapaian, tampilkan perayaan kalau naik lencana
 function loadStats(quiet){
