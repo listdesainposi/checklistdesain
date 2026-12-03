@@ -531,7 +531,7 @@ body{padding:16px 16px 70px}
     <div id="fList"></div>
   </div></section>
   <section id="certView"><div class="card">
-    <h2><span>Sertifikat &amp; Piagam</span><span class="dhd"><button type="button" class="btn pri dronly" id="cNew" style="padding:8px 14px;font-size:13px">+ Buat sertifikat</button><span class="pill" id="ccount">0</span></span></h2>
+    <h2><span>Draf Sertifikat &amp; Piagam</span><span class="dhd"><button type="button" class="btn pri dronly" id="cNew" style="padding:8px 14px;font-size:13px">+ Buat Draf sertifikat</button><span class="pill" id="ccount">0</span></span></h2>
     <div class="dronly dform" id="cForm">
       <div class="dfield"><label for="cNama">Nama Kompetisi</label><input id="cNama" type="text" placeholder="mis. Olimpiade Matematika 2026" maxlength="120" autocomplete="off"></div>
       <div class="dfield"><label for="cPic">PIC Desain</label><select id="cPic" aria-label="PIC desain"><option value="">Pilih PIC desain</option><option value="Aji">Aji</option><option value="Fahrizal">Fahrizal</option></select></div>
@@ -1544,9 +1544,9 @@ $("cSave").addEventListener("click",()=>{
 });
 /* ---------- Menu Flyer (terpisah dari List Desain) ---------- */
 const FLY_NAME="FLYER";
-function isFlyD(d){ return !d.fromPlan&&nkey(d.jenis)==="flyer"; }
+function isFlyD(d){ return !d.fromPlan&&nkey(d.jenis)==="Draf flyer"; }
 let fEditId=null;
-function setFFormOpen(o){ $("fForm").classList.toggle("open",o); $("fNew").textContent=o?"\u2715 Tutup":"+ Buat flyer"; if(o&&!fEditId) setTimeout(()=>{ const e=$("ff_nama"); if(e) e.focus(); },0); }
+function setFFormOpen(o){ $("fForm").classList.toggle("open",o); $("fNew").textContent=o?"\u2715 Tutup":"+ Buat Draf flyer"; if(o&&!fEditId) setTimeout(()=>{ const e=$("ff_nama"); if(e) e.focus(); },0); }
 function resetFForm(){ fEditId=null; $("fPicIn").value=""; clearFlyer(); $("fCancel").hidden=true; $("fSave").textContent="Simpan flyer"; setFFormOpen(false); }
 function editFlyer(d){
   fEditId=d.id; setFlyer(d.flyer,d.fotos);
