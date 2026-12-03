@@ -514,6 +514,108 @@ body{background:#fff}
 .dev .dd span,.dev small{font-size:12.5px;color:var(--mute);font-weight:600}
 .dev div{display:grid;min-width:0}.dev strong{overflow-wrap:anywhere}
 .dinfo{display:flex;gap:12px;align-items:center}.dinfo p{font-size:13.5px;color:var(--mute)}
+
+/* ===== User Biasa: tema MyDesain (marun + navy) ===== */
+body.ro{--bg:#f6f7fb;--card:#fff;--ink:#101a3a;--mute:#5d6785;--line:#e4e7f0;--field:#f5f6fa;--pri:#9b1b3b;--pri2:#1e3a6e;--pri-soft:#fbe9ee;--mar:#8f1838;--navy:#18274f;background:var(--bg)!important;color:var(--ink);padding:24px 24px 60px}
+.ro .wrap{max-width:1320px}
+.ro .who,.ro .nav .brand{display:none!important}
+.ro .nav{background:#fff!important;border-color:var(--line)!important}
+.ro .nav>button{display:flex!important;align-items:center;gap:14px;color:var(--ink)!important;font-size:16px;font-weight:600;padding:14px 18px;border-radius:12px}
+.ro .nav>button:before{content:none!important}
+.ro .nav>button svg{width:23px;height:23px;flex:none}
+.ro .nav>button:hover{background:var(--pri-soft)!important;color:var(--mar)!important}
+.ro .nav>button.on{background:var(--mar)!important;color:#fff!important;box-shadow:0 10px 20px -12px var(--mar)}
+.mlogo{display:flex;align-items:center;gap:10px;text-align:left}
+.mlogo svg{width:50px;height:40px;flex:none}
+.mlogo b{display:block;font-size:22px;font-weight:800;color:#101a3a;line-height:1.1}
+.mlogo small{display:block;font-size:10px;font-weight:600;color:#5d6785}
+.sidelogo,.team.side{display:none}
+.team{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;display:grid;gap:12px;color:var(--ink)}
+.team .th{display:flex;gap:12px;align-items:center}.team .th svg{width:28px;height:28px;flex:none}
+.team b{display:block;font-size:15px}.team small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4}
+.team button{font:inherit;font-weight:700;font-size:14px;padding:10px;border-radius:10px;border:1.5px solid var(--mar);background:#fff;color:var(--mar);cursor:pointer}
+.team .opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.team .opt[hidden],.team .go[hidden]{display:none}
+@media(min-width:900px){
+  body.ro{padding-left:284px}
+  .ro .nav{width:260px;padding:22px 16px;gap:8px;box-shadow:none!important;background:linear-gradient(#fff,#fff)!important;overflow:auto}
+  .ro .nav:after{content:"";display:block;flex:none;height:56px;margin:0 -16px -22px;background:linear-gradient(15deg,#18274f 38%,#8f1838 39% 62%,transparent 63%)}
+  .sidelogo{display:flex;margin:0 4px 28px}
+  .team.side{display:grid;margin-top:auto;flex:none}
+  .team.inline,.dtop .mlogo{display:none}
+}
+@media(max-width:899px){
+  body.ro{padding:14px 14px calc(94px + env(safe-area-inset-bottom))}
+  .ro .nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid!important;grid-template-columns:repeat(5,1fr);gap:2px;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(16,26,58,.35)!important;overflow:visible;z-index:30}
+  .ro .nav>button{flex-direction:column;justify-content:center;gap:4px;padding:8px 0;font-size:11px;text-align:center;min-width:0}
+  .ro .toast{bottom:100px}
+}
+.ro.v-dash #dashView{max-width:none;gap:18px;grid-template-columns:minmax(0,1fr)}
+.dtop{display:flex;justify-content:flex-end;align-items:center;gap:18px;font-size:15px;font-weight:600}
+.dtop .mlogo{margin-right:auto}
+.dtop span{display:flex;align-items:center;gap:8px;white-space:nowrap}.dtop span+span{border-left:1px solid var(--line);padding-left:18px}
+.dtop span svg{width:21px;height:21px}
+.ban{position:relative;overflow:hidden;border-radius:20px;color:#fff;min-height:220px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 44px;background:linear-gradient(165deg,transparent 72%,#8f1838 72.3%),linear-gradient(110deg,#1d2c5a,#101c40)}
+.ban .tx{position:relative;z-index:1;min-width:0}
+.ban small{font-size:15px;font-weight:700;letter-spacing:.06em}
+.ban h1{font-size:clamp(26px,3.2vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:6px 0}
+.ban h1 em{font-style:normal;background:var(--mar);border-radius:10px;padding:0 10px;display:inline-block}
+.ban p{font-size:16px;color:#e6eaf6}
+.ban .tx:after{content:"";display:block;width:60px;height:5px;border-radius:9px;background:#b4234a;margin-top:18px}
+.ban>svg{width:290px;flex:none}
+@media(max-width:1150px){.ban>svg{width:210px}}
+@media(max-width:700px){.ban>svg{display:none}}
+.sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sc{display:flex;align-items:center;gap:16px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;cursor:pointer;box-shadow:0 8px 20px -16px rgba(16,26,58,.3);min-width:0}
+.sc i{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;flex:none}
+.sc i svg{width:34px;height:34px}
+.sc span{display:block;font-size:14.5px;font-weight:600;line-height:1.3}.sc b{display:block;font-size:34px;font-weight:800;line-height:1.15}
+.c1 i{background:#fbe7ec;color:#9b1b3b}.c2 i{background:#e5efff;color:#1d4ed8}.c3 i{background:#fff3db;color:#d48a06}.c4 i{background:#e6f6e9;color:#218a43}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.ro .dbox{border-radius:18px;padding:22px;min-width:0;box-shadow:0 8px 20px -16px rgba(16,26,58,.3)}
+.ro .dbox h3{display:flex;align-items:center;gap:12px;font-size:19px;margin-bottom:18px}
+.ro .dbox h3 svg{width:26px;height:26px;color:var(--mar);flex:none}
+.ro .dbox h3 button{margin-left:auto;border:0;background:none;color:#1d4ed8;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ro .dquick{gap:14px}
+.ro .dq{background:var(--field);border-color:var(--line);border-radius:14px;padding:22px 6px;gap:12px;font-size:14.5px}
+.ro .dq svg{width:36px;height:36px;color:var(--mar)}
+.ro .dev{background:#fbeef2;border-radius:14px;padding:14px;gap:16px;margin-top:10px}
+.ro .dev:first-of-type{margin-top:0}
+.ro .dev .dd{background:var(--mar);color:#fff;border-radius:12px;min-width:76px;padding:12px 0}
+.ro .dev .dd b{font-size:30px}.ro .dev .dd span{color:#fff;font-size:13px}
+.ro .dev div{flex:1;gap:4px}.ro .dev strong{font-size:16px}
+.ro .dev:after{content:"›";font-size:28px;color:var(--mar)}
+.pbar{display:flex;align-items:center;gap:16px}.pbar>div{flex:1;height:28px;border-radius:8px;background:#dfe5f2;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#18274f,#1e4a99)}.pbar b{font-size:22px}
+.pcap{font-size:13.5px;color:var(--mute);margin:10px 0 16px}
+.leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--field);padding:12px 0}
+.leg div{padding:0 12px}.leg div+div{border-left:1px solid var(--line)}
+.leg span{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.leg span:before{content:"";width:15px;height:15px;border-radius:4px;background:var(--k);flex:none}
+.leg b{display:block;font-size:26px;padding-left:23px}
+.up{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:11px 0;cursor:pointer}
+.up+.up{border-top:1px solid var(--line)}
+.up i{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none}.up i svg{width:26px;height:26px}
+.up div{flex:1;min-width:0}.up strong{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up small{display:block;font-size:13px;color:var(--mute)}.up time{font-size:12px;color:var(--mute);white-space:nowrap}
+@media(max-width:1150px){.sts{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .ro.v-dash #dashView{gap:14px}
+  .dtop{flex-wrap:wrap;gap:6px 14px;font-size:12.5px;justify-content:flex-start}
+  .dtop .mlogo{width:100%;margin-bottom:6px}
+  .dtop span+span{padding-left:14px}.dtop span svg{width:17px;height:17px}
+  .ban{min-height:0;padding:24px 20px 44px}.ban small{font-size:12.5px}.ban p{font-size:14px}.ban .tx:after{margin-top:12px}
+  .sts{gap:10px}.sc{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+  .sc i{width:48px;height:48px;border-radius:13px}.sc i svg{width:26px;height:26px}.sc span{font-size:13px}.sc b{font-size:28px}
+  .ro .dbox{padding:16px}.ro .dbox h3{font-size:17px;margin-bottom:14px}
+  .ro .dquick{gap:8px}.ro .dq{padding:14px 2px;font-size:12px;gap:8px;align-content:start}.ro .dq svg{width:28px;height:28px}
+  .ro .dev .dd{min-width:60px;padding:9px 0}.ro .dev .dd b{font-size:24px}.ro .dev{gap:12px;padding:11px}.ro .dev strong{font-size:14px}
+  .leg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.leg div:nth-child(3){border-left:0}
+  .up i{width:42px;height:42px}.up strong{white-space:normal;font-size:14px}
+}
+.up i.c1{background:#fbe7ec;color:#9b1b3b}.up i.c2{background:#e5efff;color:#1d4ed8}.up i.c3{background:#fff3db;color:#b97705}
+.dtop span.mlogo{border:0;padding:0;gap:10px}.dtop span.mlogo svg{width:50px;height:40px}.dtop span.mlogo>span{display:block;border:0;padding:0}.dtop span.mlogo+span{border-left:0}
+@media(max-width:600px){.dtop span.mlogo+span{padding-left:0}}
+.ro .team button{text-align:center!important;color:var(--mar)!important}.ro .team button.go{display:block}.ro .team button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1944,7 +2046,7 @@ function applyRole(){
   const bc=document.body.classList;
   bc.toggle("ro",role==="viewer"); bc.toggle("r-admin",role==="admin"); bc.toggle("rd",role==="drafter");
   if(role==="admin") setView(view); else if(role==="drafter") setView(view==="plan"?"plan":"draf"); else if(role==="viewer") setView(["dash","home","draf","plan"].includes(view)?view:"dash"); else bc.remove("v-home","v-prep","v-draf","v-plan");
-  document.querySelector('#nav [data-v="home"]').textContent=role==="viewer"?"Daftar Event":"Riwayat";
+  if(role!=="viewer") document.querySelector('#nav [data-v="home"]').textContent="Riwayat";
   $("nama").disabled=$("tgl").disabled=!isAdmin();
   $("login").classList.remove("show");
   const others=Object.keys(PAGES).filter(k=>k!==PAGE_ROLE);
@@ -1987,24 +2089,70 @@ function tryLogin(){
 $("pwGo").addEventListener("click",tryLogin);
 $("pw").addEventListener("keydown",e=>{ if(e.key==="Enter") tryLogin(); });
 
-const DI={layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>',trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6"/></svg>',image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg>',pal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.500 0 2-1 1.500-2.200-.5-1.300.3-2.300 1.700-2.300H18a3 3 0 003-3C21 7.500 17 3 12 3z"/><path d="M7.500 11h.01M10 7.500h.01M14.500 7.500h.01"/></svg>',horn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l11 5V5L7 10zM7 14l1 6h3l-1-5"/></svg>'};
+const DI={bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg>',chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 3 3 5-7"/></svg>',layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>',trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6"/></svg>',image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg>',pal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.500 0 2-1 1.500-2.200-.5-1.300.3-2.300 1.700-2.300H18a3 3 0 003-3C21 7.500 17 3 12 3z"/><path d="M7.500 11h.01M10 7.500h.01M14.500 7.500h.01"/></svg>',horn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l11 5V5L7 10zM7 14l1 6h3l-1-5"/></svg>'};
 let drafOk=false, planOk=false;
 const longToday=()=>new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const dstat=(k,label,ic,val)=>`<button type="button" class="dstat" data-d="${k}"><span>${label}${DI[ic]}</span><b>${val}</b></button>`;
 /* ---------- Dashboard User Biasa ---------- */
+const LOGO='<span class="mlogo"><svg viewBox="0 0 50 40" aria-hidden="true"><path d="M2 38L15 3h10L13 38z" fill="#8f1838"/><path d="M15 3h10l9 22-6 11z" fill="#b4234a"/><path d="M28 36L38 3h6l5 35H39l-1-17-4 15z" fill="#1d3a78"/></svg><span><b>MyDesain</b><small>Digital Marketing &amp; Desain Grafis</small></span></span>';
+const ART='<svg viewBox="0 0 290 170" aria-hidden="true"><rect x="62" y="14" width="180" height="120" rx="10" fill="#0b1430" stroke="#aab8dd" stroke-width="3"/><rect x="74" y="26" width="156" height="96" rx="3" fill="#2c3f75"/><rect x="108" y="44" width="88" height="62" rx="6" fill="#e8eefc"/><circle cx="132" cy="62" r="7" fill="#7f9ad8"/><path d="M114 100l26-28 16 16 12-11 22 23z" fill="#4a6ab5"/><path d="M40 136h224l-12 14H52z" fill="#c8d2ec"/><path d="M18 96l6-40M32 96l4-48" stroke="#e0a24a" stroke-width="6" stroke-linecap="round"/><rect x="8" y="92" width="38" height="52" rx="6" fill="#e8eefc"/><g transform="rotate(28 246 150)"><rect x="236" y="76" width="20" height="78" rx="4" fill="#8f1838"/></g><g transform="rotate(52 246 150)"><rect x="236" y="76" width="20" height="78" rx="4" fill="#7a5cc0"/></g><g transform="rotate(76 246 150)"><rect x="236" y="84" width="20" height="70" rx="4" fill="#e09a3e"/></g></svg>';
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>';
+const HOME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>';
+const teamBox=c=>`<div class="team ${c}"><div class="th">${LOCK}<div><b>Area Tim</b><small>Akses khusus Editor dan Drafter</small></div></div><button type="button" class="go" data-t="open">Login</button><div class="opt" hidden><button type="button" data-t="admin">Editor</button><button type="button" data-t="drafter">Drafter</button></div></div>`;
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".team [data-t]"); if(!b) return;
+  if(b.dataset.t==="open"){ b.hidden=true; b.nextElementSibling.hidden=false; } else location.href=PAGES[b.dataset.t];
+});
+(function(){
+  const nav=$("nav");
+  [["dash","Dashboard",HOME],["home","Riwayat",DI.hist],["prep","Persiapan",DI.list],["draf","List Desain",DI.pal],["plan","Content Plan",DI.cal]].forEach(([v,l,i])=>{ nav.querySelector('[data-v="'+v+'"]').innerHTML=i+"<span>"+l+"</span>"; });
+  nav.querySelector(".brand").insertAdjacentHTML("afterend",'<div class="sidelogo">'+LOGO+'</div>');
+  nav.insertAdjacentHTML("beforeend",teamBox("side"));
+  // User Biasa: "Persiapan" membuka rincian persiapan kompetisi terdekat (hanya lihat)
+  nav.addEventListener("click",e=>{ if(role==="viewer"&&e.target.closest('[data-v="prep"]')){ e.stopImmediatePropagation(); openPrep(); } },true);
+})();
+function openPrep(){
+  const t=new Date(); t.setHours(0,0,0,0);
+  const x=state.history.filter(e=>evDate(e)&&evDate(e)>=t).sort((p,q)=>evDate(p)-evDate(q))[0];
+  showEvent(x?x.id:0);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==="prep"));
+}
+const wibDate=()=>new Date().toLocaleDateString("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const wibTime=()=>new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"})+" WIB";
+setInterval(()=>{ const c=$("dclock"); if(c) c.textContent=wibTime(); },10000);
+const whenTxt=t=>t>1e12?ago(t):"";
+function latest(){
+  const a=drafs.filter(d=>d.status!=="batal").map(d=>{ const neu=!d.t||Math.abs(d.t-Number(d.id))<60000; return {k:"draf",id:d.id,t:d.t||Number(d.id)||0,title:d.jenis+(d.event&&d.event!==NO_EVENT?" · "+d.event:""),sub:d.status==="siap"?"Desain telah tersedia.":neu?"Draf desain baru ditambahkan.":"Desain telah diperbarui.",ic:d.status==="siap"?"image":"hist",c:d.status==="siap"?"c2":"c3"}; });
+  const p=plans.filter(p=>!isRej(p)).map(p=>({k:"plan",id:p.id,t:p.upd||Number(p.id)||0,title:"Content Plan · "+p.judul,sub:"Jadwal konten ditambahkan atau diperbarui.",ic:"cal",c:"c1"}));
+  return [...a,...p].sort((x,y)=>y.t-x.t).slice(0,3);
+}
 function renderDash(){
   if(role!=="viewer") return;
   const t=new Date(); t.setHours(0,0,0,0);
   const h=state.history, aktif=h.filter(e=>{ const d=evDate(e); return !d||d>=t; });
   const next=h.filter(e=>{ const d=evDate(e); return d&&d>=t; }).sort((a,b)=>evDate(a)-evDate(b));
   const mendatang=next.filter(e=>evDate(e)>t);
-  const all=[...drafs,...feedDrafs()], ok=drafOk&&planOk, n=s=>ok?all.filter(d=>d.status===s).length:"…";
+  const ok=drafOk&&planOk, all=[...drafs,...feedDrafs()], n=v=>ok?v:"…", cnt=s=>all.filter(d=>d.status===s).length;
+  // progres: semua desain (List Desain) + semua konten Content Plan, tanpa yang cancel / rejected
+  const g={s:0,p:0,rv:0,rs:0};
+  drafs.forEach(d=>{ if(d.status==="siap") g.s++; else if(d.status==="proses") g.p++; });
+  plans.forEach(p=>{ if(isRej(p)) return; const k=skey(p.status); if(isSiap(p)) g.s++; else if(k==="revisi") g.rs++; else if(k==="draft") g.rv++; else g.p++; });
+  const tot=g.s+g.p+g.rv+g.rs, pct=tot?Math.round(g.s/tot*100):0;
+  const sc=(k,c,l,ic,v)=>`<button type="button" class="sc ${c}" data-d="${k}"><i>${DI[ic]}</i><div><span>${l}</span><b>${v}</b></div></button>`;
   const q=(k,l,ic)=>`<button type="button" class="dq" data-d="${k}">${DI[ic]}<span>${l}</span></button>`;
-  $("dashView").innerHTML=`<div class="dhero"><div><small>MYDESAIN WORKSPACE</small><h1>Selamat Datang di MyDesain! 👋</h1><p>Pusat informasi dan kebutuhan desain kompetisi dalam satu platform.</p><small>${esc(longToday())}</small></div></div>
-  <div class="dstats">${dstat("home","Kompetisi Aktif","trophy",aktif.length)}${dstat("siap","Desain Tersedia","image",n("siap"))}${dstat("proses","Dalam Pengerjaan","clock",n("proses"))}${dstat("home","Kompetisi Mendatang","cal",mendatang.length)}</div>
-  <div class="dbox"><h3>Akses Cepat</h3><div class="dquick">${q("home","Riwayat","hist")}${q("prep","Persiapan","list")}${q("draf","List Desain","pal")}${q("plan","Content Plan","cal")}</div></div>
-  <div class="dbox"><h3>Kompetisi Terdekat</h3>${next.slice(0,3).map(e=>{ const d=evDate(e); return `<button type="button" class="dev" data-d="ev" data-id="${e.id}"><span class="dd"><b>${String(d.getDate()).padStart(2,"0")}</b><span>${MON[d.getMonth()].slice(0,3).toUpperCase()}</span></span><div><strong>${esc(e.nama||"Tanpa nama")}</strong><small>${esc(fmtDate(d))}</small></div></button>`; }).join("")||'<p class="bsm">Belum ada kompetisi terdekat.</p>'}</div>
-  <div class="dbox dinfo">${DI.horn}<div><b>Informasi &amp; Pembaruan</b><p>Pantau informasi terbaru dari tim desain.</p></div></div>`;
+  const leg=(l,c,v)=>`<div style="--k:${c}"><span>${l}</span><b>${n(v)}</b></div>`;
+  const ups=latest();
+  const open=!!document.querySelector("#dashView .team .go[hidden]");
+  $("dashView").innerHTML=`<div class="dtop">${LOGO}<span>${DI.cal}${esc(wibDate())}</span><span>${DI.clock}<time id="dclock">${wibTime()}</time></span></div>
+  <div class="ban"><div class="tx"><small>MYDESAIN WORKSPACE</small><h1>Selamat Datang di <em>MyDesain!</em> 👋</h1><p>Pusat informasi dan kebutuhan desain kompetisi dalam satu platform.</p></div>${ART}</div>
+  <div class="sts">${sc("home","c1","Kompetisi Aktif","trophy",aktif.length)}${sc("siap","c2","Desain Tersedia","image",n(cnt("siap")))}${sc("proses","c3","Dalam Pengerjaan","clock",n(cnt("proses")))}${sc("home","c4","Kompetisi Mendatang","cal",mendatang.length)}</div>
+  <div class="cols"><div class="dbox"><h3>${DI.bolt}Akses Cepat</h3><div class="dquick">${q("home","Riwayat","hist")}${q("prep","Persiapan","list")}${q("draf","List Desain","pal")}${q("plan","Content Plan","cal")}</div></div>
+  <div class="dbox"><h3>${DI.cal}Kompetisi Terdekat</h3>${next.slice(0,2).map(e=>{ const d=evDate(e); return `<button type="button" class="dev" data-d="ev" data-id="${e.id}"><span class="dd"><b>${String(d.getDate()).padStart(2,"0")}</b><span>${MON[d.getMonth()].slice(0,3).toUpperCase()}</span></span><div><strong>${esc(e.nama||"Tanpa nama")}</strong><small>${esc(fmtDate(d))}</small></div></button>`; }).join("")||'<p class="pcap">Belum ada kompetisi terdekat.</p>'}</div>
+  <div class="dbox"><h3>${DI.chart}Progress Persiapan Desain</h3><div class="pbar"><div><i style="width:${ok?pct:0}%"></i></div><b>${ok?pct+"%":"…"}</b></div><p class="pcap">Total kebutuhan desain seluruh kompetisi</p><div class="leg">${leg("Selesai","#218a43",g.s)}${leg("Proses","#2f7de1",g.p)}${leg("Review","#eaa615",g.rv)}${leg("Revisi","#c0294a",g.rs)}</div></div>
+  <div class="dbox"><h3>${DI.horn}Pembaruan Terbaru<button type="button" data-d="draf">Lihat Semua →</button></h3>${ups.map(u=>`<button type="button" class="up" data-d="up" data-k="${u.k}" data-id="${u.id}"><i class="${u.c}" ></i><div><strong>${esc(u.title)}</strong><small>${u.sub}</small></div><time>${whenTxt(u.t)}</time></button>`).join("")||`<p class="pcap">${ok?"Belum ada pembaruan.":"Memuat pembaruan…"}</p>`}</div></div>
+  ${teamBox("inline")}`;
+  $("dashView").querySelectorAll(".up i").forEach((el,i)=>{ el.innerHTML=DI[ups[i].ic]; });
+  if(open){ const go=$("dashView").querySelector(".team .go"); go.hidden=true; go.nextElementSibling.hidden=false; }
 }
 function showEvent(id){
   const e=state.history.find(x=>x.id===id);
@@ -2018,7 +2166,8 @@ $("dashView").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-d]"); if(!b) return;
   const k=b.dataset.d;
   if(k==="ev") showEvent(+b.dataset.id);
-  else if(k==="prep"){ const t=new Date(); t.setHours(0,0,0,0); const x=state.history.filter(e=>evDate(e)&&evDate(e)>=t).sort((p,q)=>evDate(p)-evDate(q))[0]; showEvent(x?x.id:0); }
+  else if(k==="prep") openPrep();
+  else if(k==="up"){ const id=+b.dataset.id; if(b.dataset.k==="plan"){ const p=plans.find(z=>z.id===id); if(p) goPlan(p); } else { const d=drafs.find(z=>z.id===id); if(d) goDesain(d); } }
   else if(k==="siap"||k==="proses"){ $("dq").value=""; $("dFilter").value=""; typeFilter=""; $("dStat").value=k; setView("draf"); }
   else { if(k==="draf") $("dStat").value=""; setView(k); }
 });
