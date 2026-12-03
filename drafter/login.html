@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk – Drafter</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#141a33;--mute:#667090;--line:#e2e8f0;--field:#f5f6fc;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#151a2f;--ink:#eef1fb;--mute:#97a0bd;--line:#252c48;--field:#0f1325;--bad:#f87171}}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:grid;place-items:center;padding:16px}
+.lbox{background:var(--card);border-radius:24px;padding:26px;max-width:380px;width:100%;box-shadow:0 10px 30px -12px rgba(15,23,42,.25)}
+h2{font-size:20px;font-weight:800;margin-bottom:4px}
+p{color:var(--mute);font-size:13.5px;margin-bottom:18px}
+input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;margin-bottom:10px}
+button{width:100%;font:inherit;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;border:0;cursor:pointer;margin-top:10px}
+.pri{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;margin-top:0}
+.ghost{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.6;cursor:wait}
+.lerr{color:var(--bad);font-size:13px;font-weight:600;min-height:20px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="lbox">
+  <h2>Masuk Drafter</h2>
+  <p>Silakan masukkan username dan password Drafter.</p>
+  <form id="adminForm" autocomplete="on">
+    <input id="un" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="lerr" id="lerr"></div>
+    <button class="pri" id="pwGo" type="submit">Masuk</button>
+    <button class="ghost" id="pwBack" type="button">Kembali ke halaman User Biasa</button>
+  </form>
+</div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyFKA1erX9fM1jVxmTdYVE3OitvcIipLVyrtDFiTKMiTfpgw7aB-cYLdTOv324sfc7d/exec";
+const VIEWER = "https://mydesain.my.id";
+const HOME = "index.html";
+const PK="cek-pass-drafter", UK="cek-user-drafter", NK="cek-nama-drafter";
+const $ = id => document.getElementById(id);
+try{ if(localStorage.getItem(PK)&&localStorage.getItem(UK)) location.replace(HOME); }catch(e){}
+$("pwBack").addEventListener("click",()=>{ location.href=VIEWER; });
+$("adminForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const user=$("un").value.trim().toLowerCase(), pass=$("pw").value;
+  if(!user||!pass){ $("lerr").textContent="Username dan password wajib diisi."; return; }
+  $("lerr").textContent="Memeriksa…"; $("pwGo").disabled=true;
+  fetch(API_URL,{method:"POST",body:JSON.stringify({pass,user,action:"login"})}).then(r=>r.json()).then(r=>{
+    if(!r.ok) throw new Error(r.error||"gagal");
+    if(!r.role) throw new Error("old");
+    if(r.role!=="drafter") throw new Error("wrongrole");
+    const u=r.user||user;
+    try{ localStorage.setItem(PK,pass); localStorage.setItem(UK,u); localStorage.setItem(NK,r.nama||u.charAt(0).toUpperCase()+u.slice(1)); }
+    catch(x){ throw new Error("storage"); }
+    location.replace(HOME);
+  }).catch(e=>{
+    $("pwGo").disabled=false;
+    $("lerr").textContent = e.message==="unauthorized"?"Username atau password salah.":e.message==="wrongrole"?"Akun ini bukan akun Drafter. Silakan masuk lewat halaman Editor.":e.message==="old"?"Apps Script belum diperbarui ke versi terbaru.":e.message==="storage"?"Browser memblokir penyimpanan, login tidak bisa disimpan.":"Gagal terhubung ke server.";
+  });
+});
+</script>
+</body>
+</html>
