@@ -760,6 +760,25 @@ body.r-admin{--pri:#8a1030;--pri2:#b3173f;--pri-soft:#fbe9ee;--bg:#fafafc;--line
   .r-admin .card{padding:14px}
   .r-admin .toast{bottom:84px}.r-admin #bubbles{bottom:84px}
 }
+
+/* ===== Kartu profil di dasar sidebar ===== */
+.navprof{display:none}
+@media(min-width:900px){
+  .r-admin .who .edav,.r-admin .who .sw,.r-admin .who #logout{display:none}
+  .r-admin .navprof{display:block;position:relative;z-index:1;margin-top:auto;margin-bottom:84px;background:#fff;border:1px solid #e8eaf2;border-radius:16px;padding:14px;box-shadow:0 6px 18px -12px rgba(20,26,51,.25)}
+  .navprof .npt{display:flex;gap:10px;align-items:center}
+  .navprof .npt i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#8a1030;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+  .navprof .npt div{min-width:0;display:grid;line-height:1.3}
+  .navprof .npt b{font-size:14px;color:#141a33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .navprof .npt small{font-size:12px;color:#667090}
+  .navprof .nps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+  .navprof .nps span{font-size:11.5px;font-weight:600;color:#667090;width:100%}
+  .navprof .nps button{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;background:#8a1030;color:#fff;cursor:pointer}
+  .navprof .nps button:nth-of-type(2){background:#fbe9ee;color:#8a1030}
+  .navprof .npo{width:100%;margin-top:12px;padding:10px;border-radius:10px;border:1px solid #8a1030;background:#fff;color:#8a1030;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .navprof .npo:hover{background:#fbe9ee}
+}
+@media(prefers-color-scheme:dark){.r-admin .navprof{background:var(--card)}.navprof .npt b{color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -2519,6 +2538,13 @@ function decorateWho(){
   const bw=w.querySelector(".bellw"); const av=document.createElement("span"); av.className="edav"; av.innerHTML=`<i>${nm.charAt(0).toUpperCase()}</i>`; if(bw) bw.after(av); else w.appendChild(av);
   const tick=()=>{ const d=new Date(), e=w.querySelector(".edate"), c=w.querySelector(".eclk"); if(e) e.textContent="📅 "+d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); if(c) c.textContent="🕒 "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":")+" WIB"; };
   tick(); clearInterval(clkT); clkT=setInterval(tick,30000);
+  { const old=$("navProfile"); if(old) old.remove();
+    const sw=[...w.querySelectorAll(".sw [data-go]")], full=esc(myNama||cap(user));
+    const card=document.createElement("div"); card.id="navProfile"; card.className="navprof";
+    card.innerHTML=`<div class="npt"><i>${nm.charAt(0).toUpperCase()}</i><div><b>${full}</b><small>Editor • Digital Marketing</small></div></div>${sw.length?`<div class="nps"><span>Pindah ke</span>${sw.map(b=>`<button type="button" data-go="${esc(b.dataset.go)}">${esc(b.textContent)}</button>`).join("")}</div>`:""}<button type="button" class="npo">Keluar</button>`;
+    $("nav").appendChild(card);
+    card.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ location.href=b.dataset.go; }));
+    card.querySelector(".npo").addEventListener("click",logout); }
 }
 (function(){ const m={dash:"home",home:"hist",prep:"list",draf:"pal",plan:"cal",badge:"trophy"}; document.querySelectorAll("#nav button[data-v]").forEach(b=>{ if(!b.querySelector(".ni")) b.innerHTML=`<span class="ni">${msv(m[b.dataset.v])}</span><span class="nl">${b.textContent}</span>`; }); })();
 $("dashView").addEventListener("click",e=>{
