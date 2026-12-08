@@ -623,8 +623,8 @@ body.ro{--bg:#f6f7fb;--card:#fff;--ink:#101a3a;--mute:#5d6785;--line:#e4e7f0;--f
 @media(max-width:1150px){.ban .scn{opacity:.5}}
 @media(max-width:900px){.ban .scn{opacity:.3}}
 @media(max-width:700px){.ban .scn{display:none}}
-.cols>.cl{display:grid;gap:18px;align-content:start;min-width:0}
-@media(max-width:1150px){.cols>.cl{display:contents}.cols .a1{order:1}.cols .a2{order:2}.cols .a3{order:3}.cols .a4{order:4}}
+.cols>.cl{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media(max-width:1150px){.cols>.cl{display:contents}.cols .a1{order:1}.cols .a2{order:2}.cols .a3{order:3}.cols .a5{order:4}.cols .a4{order:5}}
 .ro .a1 h3{margin-bottom:14px}
 .ro .dquick{gap:8px}
 .ro .dq{padding:14px 6px;gap:8px}
@@ -632,6 +632,28 @@ body.ro{--bg:#f6f7fb;--card:#fff;--ink:#101a3a;--mute:#5d6785;--line:#e4e7f0;--f
 .plogo{display:block;width:100%;max-width:200px;height:auto}
 .dtop .plogo{max-width:130px}
 .sidelogo .mlogo{width:100%}
+
+.cols>.cl>.dbox:last-child{flex:1}
+.a4,.a5{display:flex;flex-direction:column}
+.upl{flex:1;display:flex;flex-direction:column}
+.upl .up{flex:1}
+.ro .a5 h3{margin-bottom:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-size:16px}
+.calh button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.calh button:hover{background:var(--pri-soft);color:var(--mar)}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calw span{text-align:center;font-size:12px;font-weight:700;color:var(--mute);padding:4px 0}
+.calg{grid-auto-rows:minmax(36px,1fr)}
+.a5 .calg{flex:1}
+.cd{display:grid;place-items:center;border-radius:10px;font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--ink)}
+.cd.td{box-shadow:inset 0 0 0 2px var(--navy)}
+.cd.cev{background:var(--mar);color:#fff;font-weight:800;cursor:pointer}
+.cd.cev:hover{filter:brightness(1.12)}
+.cles{display:grid;gap:6px;margin-top:12px}
+.cle{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fbeef2;color:var(--ink);font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;cursor:pointer}
+.cle b{color:var(--mar);min-width:52px;font-size:13px}
+.cle span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 </style>
 </head>
 <body>
@@ -2140,7 +2162,23 @@ const whenTxt=t=>t>1e12?ago(t):"";
 function latest(){
   const a=drafs.filter(d=>d.status!=="batal").map(d=>{ const neu=!d.t||Math.abs(d.t-Number(d.id))<60000; return {k:"draf",id:d.id,t:d.t||Number(d.id)||0,title:d.jenis+(d.event&&d.event!==NO_EVENT?" · "+d.event:""),sub:d.status==="siap"?"Desain telah tersedia.":neu?"Draf desain baru ditambahkan.":"Desain telah diperbarui.",ic:d.status==="siap"?"image":"hist",c:d.status==="siap"?"c2":"c3"}; });
   const p=plans.filter(p=>!isRej(p)).map(p=>({k:"plan",id:p.id,t:p.upd||Number(p.id)||0,title:"Content Plan · "+p.judul,sub:"Jadwal konten ditambahkan atau diperbarui.",ic:"cal",c:"c1"}));
-  return [...a,...p].sort((x,y)=>y.t-x.t).slice(0,3);
+  return [...a,...p].sort((x,y)=>y.t-x.t).slice(0,5);
+}
+
+/* ---------- Kalender Olimpiade (User Biasa) ---------- */
+let calY=new Date().getFullYear(), calM=new Date().getMonth();
+function calBox(){
+  const t=new Date(); t.setHours(0,0,0,0);
+  const first=new Date(calY,calM,1), days=new Date(calY,calM+1,0).getDate(), off=(first.getDay()+6)%7;
+  const evs=state.history.filter(e=>{ const d=evDate(e); return d&&d.getFullYear()===calY&&d.getMonth()===calM; }).sort((a,b)=>evDate(a)-evDate(b));
+  const by={}; evs.forEach(e=>{ const k=evDate(e).getDate(); (by[k]=by[k]||[]).push(e); });
+  let cells=""; for(let i=0;i<off;i++) cells+='<span class="cd"></span>';
+  for(let d=1;d<=days;d++){
+    const l=by[d], td=new Date(calY,calM,d).getTime()===t.getTime()?" td":"";
+    cells+=l?`<button type="button" class="cd cev${td}" data-d="ev" data-id="${l[0].id}" title="${esc(l.map(x=>x.nama||"").join(", "))}">${d}</button>`:`<span class="cd${td}">${d}</span>`;
+  }
+  const list=evs.length?`<div class="cles">${evs.map(e=>{ const d=evDate(e); return `<button type="button" class="cle" data-d="ev" data-id="${e.id}"><b>${d.getDate()} ${MON[d.getMonth()].slice(0,3).toUpperCase()}</b><span>${esc(e.nama||"Tanpa nama")}</span></button>`; }).join("")}</div>`:`<p class="pcap" style="margin:12px 0 0">Belum ada olimpiade di bulan ini.</p>`;
+  return `<div class="dbox a5"><h3>${DI.cal}Kalender Olimpiade</h3><div class="calh"><button type="button" data-d="calp" aria-label="Bulan sebelumnya">‹</button><b>${MON[calM]} ${calY}</b><button type="button" data-d="calx" aria-label="Bulan berikutnya">›</button></div><div class="calw">${["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<span>${x}</span>`).join("")}</div><div class="calg">${cells}</div>${list}</div>`;
 }
 function renderDash(){
   if(role!=="viewer") return;
@@ -2163,8 +2201,8 @@ function renderDash(){
   <div class="ban"><div class="tx"><small>MYDESAIN WORKSPACE</small><h1>Selamat Datang di <em>MyDesain!</em> 👋</h1><p>Pusat informasi dan kebutuhan desain kompetisi dalam satu platform.</p></div>${ART}</div>
   <div class="sts">${sc("home","c1","Kompetisi Aktif","trophy",aktif.length)}${sc("siap","c2","Desain Tersedia","image",n(cnt("siap")))}${sc("proses","c3","Dalam Pengerjaan","clock",n(cnt("proses")))}${sc("home","c4","Kompetisi Mendatang","cal",mendatang.length)}</div>
   <div class="cols"><div class="cl"><div class="dbox a1"><h3>${DI.bolt}Akses Cepat</h3><div class="dquick">${q("home","Riwayat","hist")}${q("prep","Persiapan","list")}${q("draf","List Desain","pal")}${q("plan","Content Plan","cal")}</div></div>
-  <div class="dbox a3"><h3>${DI.chart}Progress Persiapan Desain</h3><div class="pbar"><div><i style="width:${ok?pct:0}%"></i></div><b>${ok?pct+"%":"…"}</b></div><p class="pcap">Total kebutuhan desain seluruh kompetisi</p><div class="leg">${leg("Selesai","#218a43",g.s)}${leg("Proses","#2f7de1",g.p)}${leg("Review","#eaa615",g.rv)}${leg("Revisi","#c0294a",g.rs)}</div></div></div><div class="cl"><div class="dbox a2"><h3>${DI.cal}Kompetisi Terdekat</h3>${next.slice(0,2).map(e=>{ const d=evDate(e); return `<button type="button" class="dev" data-d="ev" data-id="${e.id}"><span class="dd"><b>${String(d.getDate()).padStart(2,"0")}</b><span>${MON[d.getMonth()].slice(0,3).toUpperCase()}</span></span><div><strong>${esc(e.nama||"Tanpa nama")}</strong><small>${esc(fmtDate(d))}</small></div></button>`; }).join("")||'<p class="pcap">Belum ada kompetisi terdekat.</p>'}</div>
-  <div class="dbox a4"><h3>${DI.horn}Pembaruan Terbaru<button type="button" data-d="draf">Lihat Semua →</button></h3>${ups.map(u=>`<button type="button" class="up" data-d="up" data-k="${u.k}" data-id="${u.id}"><i class="${u.c}" ></i><div><strong>${esc(u.title)}</strong><small>${u.sub}</small></div><time>${whenTxt(u.t)}</time></button>`).join("")||`<p class="pcap">${ok?"Belum ada pembaruan.":"Memuat pembaruan…"}</p>`}</div></div></div>
+  <div class="dbox a3"><h3>${DI.chart}Progress Persiapan Desain</h3><div class="pbar"><div><i style="width:${ok?pct:0}%"></i></div><b>${ok?pct+"%":"…"}</b></div><p class="pcap">Total kebutuhan desain seluruh kompetisi</p><div class="leg">${leg("Selesai","#218a43",g.s)}${leg("Proses","#2f7de1",g.p)}${leg("Review","#eaa615",g.rv)}${leg("Revisi","#c0294a",g.rs)}</div></div>
+  <div class="dbox a4"><h3>${DI.horn}Pembaruan Terbaru<button type="button" data-d="draf">Lihat Semua →</button></h3><div class="upl">${ups.map(u=>`<button type="button" class="up" data-d="up" data-k="${u.k}" data-id="${u.id}"><i class="${u.c}" ></i><div><strong>${esc(u.title)}</strong><small>${u.sub}</small></div><time>${whenTxt(u.t)}</time></button>`).join("")||`<p class="pcap">${ok?"Belum ada pembaruan.":"Memuat pembaruan…"}</p>`}</div></div></div><div class="cl"><div class="dbox a2"><h3>${DI.cal}Kompetisi Terdekat</h3>${next.slice(0,2).map(e=>{ const d=evDate(e); return `<button type="button" class="dev" data-d="ev" data-id="${e.id}"><span class="dd"><b>${String(d.getDate()).padStart(2,"0")}</b><span>${MON[d.getMonth()].slice(0,3).toUpperCase()}</span></span><div><strong>${esc(e.nama||"Tanpa nama")}</strong><small>${esc(fmtDate(d))}</small></div></button>`; }).join("")||'<p class="pcap">Belum ada kompetisi terdekat.</p>'}</div>${calBox()}</div></div>
   ${teamBox("inline")}`;
   $("dashView").querySelectorAll(".up i").forEach((el,i)=>{ el.innerHTML=DI[ups[i].ic]; });
   if(open){ const go=$("dashView").querySelector(".team .go"); go.hidden=true; go.nextElementSibling.hidden=false; }
@@ -2181,6 +2219,7 @@ $("dashView").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-d]"); if(!b) return;
   const k=b.dataset.d;
   if(k==="ev") showEvent(+b.dataset.id);
+  else if(k==="calp"||k==="calx"){ calM+=k==="calx"?1:-1; if(calM<0){ calM=11; calY--; } else if(calM>11){ calM=0; calY++; } renderDash(); }
   else if(k==="prep") openPrep();
   else if(k==="up"){ const id=+b.dataset.id; if(b.dataset.k==="plan"){ const p=plans.find(z=>z.id===id); if(p) goPlan(p); } else { const d=drafs.find(z=>z.id===id); if(d) goDesain(d); } }
   else if(k==="siap"||k==="proses"){ $("dq").value=""; $("dFilter").value=""; typeFilter=""; $("dStat").value=k; setView("draf"); }
