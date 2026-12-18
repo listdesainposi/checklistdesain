@@ -1473,7 +1473,7 @@ const apiReady = () => API_URL.startsWith("https://");
 function api(body){
   if(!apiReady()) return Promise.reject(new Error("API_URL belum diisi"));
   // string biasa = text/plain, tidak memicu preflight CORS (Apps Script tidak mendukung OPTIONS)
-  const payload=JSON.stringify(Object.assign({pass,user},body)); return fetch(API_URL,{method:"POST",body:payload,keepalive:payload.length<60000}).then(r=>r.json()).then(r=>{ if(!r.ok){ if(r.error==="unauthorized"&&(role==="admin"||role==="drafter")&&body.action!=="login"){ logout(); toast("Sesi admin tidak valid, silakan masuk lagi"); } throw new Error(r.error||"gagal"); } return r; });
+  const payload=JSON.stringify(Object.assign({pass,user,as:PAGE_ROLE},body)); return fetch(API_URL,{method:"POST",body:payload,keepalive:payload.length<60000}).then(r=>r.json()).then(r=>{ if(!r.ok){ if(r.error==="unauthorized"&&(role==="admin"||role==="drafter")&&body.action!=="login"){ logout(); toast("Sesi admin tidak valid, silakan masuk lagi"); } throw new Error(r.error||"gagal"); } return r; });
 }
 let syncTimer=null;
 function sendActive(){
@@ -2829,7 +2829,7 @@ const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):"";
 const tierOf=n=>BADGE_T.reduce((t,v,i)=>n>=v?i:t,-1);
 const badgeName=(r,t)=>t<0||!BADGE_N[r]?"Belum ada lencana":BADGE_N[r][t];
 let bst=null;
-const meStat=()=>(bst||[]).find(x=>x.user===user);
+const meStat=()=>(bst||[]).find(x=>x.user===user&&x.role===role)||(bst||[]).find(x=>x.user===user);
 const isEd=()=>role==="admin";
 const tierImg=(i,s,lock)=>`<img class="emb${lock?" lock":""}" src="badge-editor-${i+1}.webp" width="${Math.round(s*1.2)}" alt="${esc(BADGE_N.admin[i])}" loading="lazy">`;
 function emblem(t,s){ return isEd()?tierImg(Math.max(t,0),s,t<0):emblemSvg(t,s); }
