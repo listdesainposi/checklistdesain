@@ -1251,6 +1251,42 @@ body:has(.login.show){padding:0!important;overflow:hidden}
 @keyframes fxText{to{background-position:200% 0}}
 @media(prefers-reduced-motion:reduce){.bfx *,.bfx *::before,.mrk *{animation:none!important}}
 
+
+/* ===== Persiapan Event (Riwayat + Persiapan digabung) ===== */
+.r-admin .nav [data-v=prep]{display:none!important}
+.r-admin .nav>button{padding-right:30px}
+.evback{display:none}
+.r-admin.v-prep .evback{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.evback button{border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:13.5px;color:var(--navy,#121d42);padding:9px 16px;border-radius:12px;cursor:pointer;box-shadow:var(--sh)}
+.evback button:hover{border-color:var(--mar2);color:var(--mar)}
+.evback span{font-weight:700;color:var(--mute);font-size:13.5px}
+.r-admin #confirmNew{display:none!important}
+.r-admin.v-home .grid{max-width:1100px!important}
+.r-admin #histCard .regtabs{display:inline-flex;gap:6px;padding:6px;margin:0 0 16px;background:var(--field);border:1px solid var(--line);border-radius:16px}
+.regtabs button{display:inline-flex;align-items:center;gap:10px;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--mute);padding:10px 22px;border-radius:11px;cursor:pointer;transition:background .2s,color .2s}
+.regtabs button:hover{color:var(--mar)}
+.regtabs button em{font-style:normal;font-size:12px;font-weight:800;min-width:24px;padding:2px 8px;border-radius:99px;background:#fff;color:var(--mute);text-align:center}
+.regtabs button.on{background:linear-gradient(120deg,#9d1a3e,#d6335f);color:#fff;box-shadow:0 10px 22px -10px rgba(214,51,95,.8)}
+.regtabs button.on em{background:rgba(255,255,255,.22);color:#fff}
+.r-admin #histCard .hist{display:block;max-height:none;overflow:visible}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.evgrid>*{min-width:0;max-width:100%;box-sizing:border-box}
+.r-admin #histCard{min-width:0}.r-admin #histCard>h2{flex-wrap:wrap;gap:10px}
+.r-admin.v-home .grid{min-width:0;grid-template-columns:minmax(0,1fr)!important}
+.r-admin .evc{cursor:pointer;margin:0!important;border:1px solid var(--line);border-left:4px solid #d6335f;border-radius:18px;padding:16px 18px;background:#fff;transition:transform .2s,box-shadow .2s}
+.r-admin .evc:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(18,29,66,.45)}
+.r-admin .evc.full{border-left-color:#16a34a}
+.r-admin .evc.cur{box-shadow:0 0 0 2px rgba(214,51,95,.35)}
+.evc .top{display:flex;align-items:center;gap:12px}
+.evc .dic{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#121d42,#22336e)}
+.evc .evx{min-width:0;flex:1}.evc .n{font-weight:800;font-size:15px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evd{flex:none;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:#fff4e0;color:#b45309}
+.evd.now{background:#fde8ee;color:#9d1a3e}.evd.past{background:var(--field);color:var(--mute)}
+.evp{display:flex;align-items:center;gap:10px;margin:14px 0 4px}.evp .bar{flex:1;margin:0}.evp b{font-size:13px;color:#9d1a3e}
+.evc .acts{margin-top:12px;display:flex;gap:8px}
+.evc .acts .evopen{background:linear-gradient(120deg,#9d1a3e,#d6335f)!important;color:#fff!important;border:0!important}
+.evc .acts .sure{background:#dc2626!important;color:#fff!important}
+@media(max-width:600px){.r-admin #histCard .regtabs{display:flex}.regtabs button{flex:1;justify-content:center;padding:10px 8px;font-size:14px}.evgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1258,6 +1294,7 @@ body:has(.login.show){padding:0!important;overflow:hidden}
   <div class="topbar"><label class="tsearch">🔍<input id="evSearch" type="search" placeholder="Cari event, lokasi, atau kata kunci…"></label><div class="tr"><span class="tbell">🔔</span><span class="tav">U</span></div></div>
   <div class="who" id="who"></div>
   <div class="nav" id="nav"><div class="brand"><img class="plogo" src="logo-posi.png" alt="POSI - Pusat Olimpiade Sains Indonesia"><span>Workspace Digital Marketing</span></div><button data-v="dash">Dashboard</button><button data-v="home">Riwayat</button><button data-v="prep">Persiapan</button><button data-v="draf">List Desain</button><button data-v="plan">Content Plan</button><button data-v="badge">Lencana</button></div>
+  <div class="evback"><button type="button" id="evBack">‹ Kembali ke Persiapan Event</button><span id="evBackT"></span></div>
   <section class="hero">
     <div>
       <h1>Checklist Desain Kompetisi</h1>
@@ -1276,7 +1313,7 @@ body:has(.login.show){padding:0!important;overflow:hidden}
       <div>
         <div class="mt" id="ptitle">Belum dimulai</div>
         <div class="md" id="pdesc">0 dari 0 item selesai</div>
-        <button class="newbtn" id="newComp">Kompetisi baru</button>
+        <button class="newbtn" id="newComp">+ Event baru</button>
       </div>
     </div>
   </section>
@@ -1393,7 +1430,8 @@ body:has(.login.show){padding:0!important;overflow:hidden}
     </section>
 
     <aside class="card" id="histCard">
-      <h2><span><span id="htitle">Riwayat Kompetisi</span> <span class="pill" id="hcount">0</span></span><button class="btn pri" id="newComp2" style="padding:8px 14px;font-size:13px">+ Kompetisi baru</button></h2>
+      <h2><span><span id="htitle">Persiapan Event</span> <span class="pill" id="hcount">0</span></span><button class="btn pri" id="newComp2" style="padding:8px 14px;font-size:13px">+ Buat event baru</button></h2>
+      <div class="regtabs" id="evTabs" role="tablist"><button type="button" data-w="sumut" class="on">Sumut <em id="evcS">0</em></button><button type="button" data-w="luar">Luar Sumut <em id="evcL">0</em></button></div>
       <div class="hist" id="hist"></div>
     </aside>
   </div>
@@ -1682,24 +1720,31 @@ $("events").addEventListener("click",e=>{
   const id=+b.dataset.ev, p=b.closest("article").querySelector(".egal"); p.hidden=!p.hidden; if(p.hidden) openEv.delete(id); else openEv.add(id);
 });
 const yearOf=e=>(e.tgl&&String(e.tgl).slice(0,4))||"Tanpa tanggal";
+let evWil="sumut";
 function renderHistory(){
   if(role==="viewer"){ renderEvents(); return; }
-  const box=$("hist"), h=state.history;
-  $("htitle").textContent="Riwayat Kompetisi";
-  $("hcount").textContent=h.length;
-  if(!h.length){ putHTML(box,isAdmin()?`<div class="empty"><b>🗂️</b>Belum ada riwayat.<br>Tekan "Simpan ke riwayat" untuk menyimpan progres saat ini.</div>`:`<div class="empty"><b>📅</b>Belum ada event di ${esc(viewYear)}.</div>`); return; }
-  putHTML(box,h.map(e=>{
-    const u=unpack(e.checked), items=allItems(u.custom), full=e.percent===100;
-    const tags=items.map(n=>{const v=u.checked[n]; return `<span class="tag ${v==="na"?"na":v?"ok":"no"}">${esc(n)}</span>`;}).join("");
-    return `<div class="h" data-id="${e.id}">
-      <div class="top"><div><div class="n">${esc(e.nama||"Tanpa nama")}</div>
-        <div class="m">${e.tgl?"Pelaksanaan "+fmtDate(e.tgl)+" · ":""}Disimpan ${esc(e.savedAt)}</div></div>
-        <span class="pill ${full?"full":""}">${e.percent}%</span></div>
-      <div class="bar"><i style="width:${e.percent}%;${full?"background:var(--ok)":""}"></i></div>
-      <div class="m" style="margin-top:8px">${e.done}/${e.total} item selesai</div>
-      <div class="acts"><button data-a="load">Buka persiapan</button><button class="del" data-a="del">Hapus</button></div>
+  const box=$("hist"), all=state.history, wl=e=>{ const w=unpack(e.checked).wil; return w||guessWil(e.nama); };
+  const nS=all.filter(e=>wl(e)==="sumut").length;
+  $("htitle").textContent="Persiapan Event"; $("hcount").textContent=all.length;
+  $("evcS").textContent=nS; $("evcL").textContent=all.length-nS;
+  document.querySelectorAll("#evTabs [data-w]").forEach(b=>{ const on=b.dataset.w===evWil; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
+  const tdy=todayIso(), past=e=>e.tgl&&String(e.tgl).slice(0,10)<tdy;
+  const h=all.filter(e=>wl(e)===evWil).sort((a,b)=>(past(a)-past(b))||(past(a)?String(b.tgl).localeCompare(String(a.tgl)):String(a.tgl||"9").localeCompare(String(b.tgl||"9")))); // akan datang dulu, yang sudah lewat di bawah
+  const lbl=evWil==="sumut"?"Sumut":"Luar Sumut";
+  if(!h.length){ putHTML(box,`<div class="empty"><b>🗂️</b>Belum ada event ${lbl}.<br>Tekan "+ Buat event baru" untuk mulai.</div>`); return; }
+  const td=todayIso();
+  putHTML(box,`<div class="evgrid">`+h.map(e=>{
+    const u=unpack(e.checked), full=e.percent===100, cur=state.eid===e.id, t=String(e.tgl||"").slice(0,10);
+    const dd=t?Math.round((new Date(t+"T00:00:00")-new Date(td+"T00:00:00"))/864e5):null;
+    const chip=dd===null?"":dd<0?`<span class="evd past">Selesai</span>`:dd===0?`<span class="evd now">Hari ini</span>`:`<span class="evd">H-${dd}</span>`;
+    return `<div class="h evc${full?" full":""}${cur?" cur":""}" data-id="${e.id}">
+      <div class="top"><i class="dic">${ini(e.nama||"?")}</i><div class="evx"><div class="n">${esc(e.nama||"Tanpa nama")}</div>
+        <div class="m">${t?esc(fmtDate(t)):"Tanggal belum diatur"}</div></div>${chip}</div>
+      <div class="evp"><div class="bar"><i style="width:${e.percent}%;${full?"background:var(--ok)":""}"></i></div><b>${e.percent}%</b></div>
+      <div class="m">${e.done}/${e.total} item selesai${cur?" · sedang dibuka":""}</div>
+      <div class="acts"><button data-a="load" class="evopen">Buka checklist</button><button class="del" data-a="del">Hapus</button></div>
     </div>`;
-  }).join(""));
+  }).join("")+`</div>`);
 }
 function renderAll(){ if(view==="dash") renderDash(); renderList(); renderProgress(); renderHistory(); if(view==="draf") renderDraf(); if(view==="plan") renderPlan(); if(view==="badge") renderBadge(); }
 
@@ -1754,11 +1799,14 @@ $("yes").addEventListener("click",()=>{
   state.checked={}; state.notes={}; state.files={}; persist(); $("confirm").classList.remove("show"); renderAll(); toast("Checklist direset");
 });
 
+// tombol Hapus perlu ditekan 2x (tanpa dialog browser)
+function confirmDel(b){ if(b.dataset.sure){ return true; } b.dataset.sure=1; const t=b.textContent; b.textContent="Yakin hapus?"; b.classList.add("sure"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent=t; b.classList.remove("sure"); } },3000); return false; }
 $("hist").addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]"); if(!b) return;
   const id=+b.closest(".h").dataset.id;
   const entry=state.history.find(x=>x.id===id); if(!entry) return;
   if(b.dataset.a==="del"){
+    if(!confirmDel(b)) return;
     state.history=state.history.filter(x=>x.id!==id);
     persist(); renderHistory(); toast("Riwayat dihapus");
     if(apiReady()) api({action:"delete",id}).catch(()=>toast("Gagal menghapus di Spreadsheet"));
@@ -1767,13 +1815,16 @@ $("hist").addEventListener("click",e=>{
     state.checked=u.checked; state.notes=u.notes; state.files=u.files; state.custom=sortId([...state.custom,...u.custom]);
     state.nama=entry.nama; state.tgl=entry.tgl; state.eid=entry.id; state.wil=u.wil;
     $("nama").value=state.nama; $("tgl").value=state.tgl; setWil();
-    persist(); renderAll(); toast("Riwayat dimuat ke checklist"); setView("prep");
+    persist(); renderAll(); toast("Checklist "+(entry.nama||"event")+" dibuka"); setView("prep");
     window.scrollTo({top:0,behavior:"smooth"});
   }
 });
 
-$("newComp").addEventListener("click",()=>$("confirmNew").classList.add("show"));
-$("newComp2").addEventListener("click",()=>$("confirmNew").classList.add("show"));
+$("newComp").addEventListener("click",()=>$("newComp2").click());
+$("newComp2").addEventListener("click",()=>{ $("newYes").click(); state.wil=evWil; setWil(); persist(); });
+$("evTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-w]"); if(!b) return; evWil=b.dataset.w; renderHistory(); });
+$("evBack").addEventListener("click",()=>{ if(state.nama.trim()){ const en=makeEntry(); upsertHistory(en); persist(); } evWil=state.wil||guessWil(state.nama); setView("home"); renderHistory(); });
+$("hist").addEventListener("click",e=>{ if(e.target.closest("button")) return; const c=e.target.closest(".evc"); if(c){ const b=c.querySelector('[data-a="load"]'); if(b) b.click(); } });
 $("newNo").addEventListener("click",()=>$("confirmNew").classList.remove("show"));
 $("newYes").addEventListener("click",()=>{
   $("confirmNew").classList.remove("show");
@@ -1785,7 +1836,7 @@ $("newYes").addEventListener("click",()=>{
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="all"));
   persist(); renderAll();
   if(entry&&apiReady()) api({action:"add",entry}).catch(()=>toast("Gagal menyimpan arsip ke Spreadsheet"));
-  toast(entry?"Progres lama diarsipkan, kompetisi baru dimulai":"Kompetisi baru dimulai");
+  toast("Event baru dibuat. Isi nama event dulu, ya");
   setView("prep"); $("nama").focus();
 });
 
@@ -1793,7 +1844,8 @@ $("evSearch").addEventListener("input",e=>{ evQ=e.target.value.trim().toLowerCas
 $("years").addEventListener("click",e=>{ const b=e.target.closest("[data-y]"); if(!b) return; viewYear=b.dataset.y; renderHistory(); });
 function setView(v){
   view=v; const bc=document.body.classList; bc.remove("v-dash","v-home","v-prep","v-draf","v-plan","v-badge"); bc.add("v-"+v);
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="prep"&&b.dataset.v==="home")));
+  if(v==="prep") $("evBackT").textContent=state.nama.trim()?"Checklist: "+state.nama.trim():"Event baru";
   if(v==="draf"){ renderDraf(); getDraf(); getPlan(); }
   if(v==="plan"){ renderPlan(); getPlan(); getDraf(); }
   if(v==="badge"){ renderBadge(); loadStats(); }
@@ -2772,7 +2824,7 @@ function applyRole(){
   const bc=document.body.classList;
   bc.toggle("ro",role==="viewer"); bc.toggle("r-admin",role==="admin"); bc.toggle("rd",role==="drafter");
   if(role==="admin") setView(view); else if(role==="drafter") setView(view==="plan"||view==="badge"?view:"draf"); else if(role==="viewer") setView(view==="draf"||view==="plan"?view:"home"); else bc.remove("v-home","v-prep","v-draf","v-plan");
-  { const hb=document.querySelector('#nav [data-v="home"]'); (hb.querySelector(".nl")||hb).textContent=role==="viewer"?"Daftar Event":"Riwayat"; }
+  { const hb=document.querySelector('#nav [data-v="home"]'); (hb.querySelector(".nl")||hb).textContent=role==="viewer"?"Daftar Event":"Persiapan Event"; }
   $("nama").disabled=$("tgl").disabled=!isAdmin(); setWil();
   $("login").classList.remove("show");
   const others=Object.keys(PAGES).filter(k=>k!==PAGE_ROLE);
