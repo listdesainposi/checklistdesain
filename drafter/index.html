@@ -3935,9 +3935,12 @@ html.dk body :is(#nav,#xoSheet) .xo-th button.on{background:linear-gradient(135d
 /* tulisan di bawah logo kiri atas (permintaan Syah) */
 html body .xo-cap{display:block!important;margin-top:-4px;font:700 10.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(220,226,250,.8);text-align:center;white-space:nowrap}
 html body #nav .brand,html body #nav .sidelogo{flex-direction:column!important;align-items:center!important}
-.dtop .mlogo,.edlogo{display:inline-flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0}
 html body .dtop .mlogo .xo-cap,html body .edlogo .xo-cap{margin-top:4px;font-size:7.5px;letter-spacing:.07em;color:var(--mute);text-align:left}
 html body .dtop .mlogo .xo-cap{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;margin-top:-6px!important;height:auto!important;min-height:0!important}
+
+/* logo di header konten (sebelah tanggal/jam) dihapus di semua halaman, logo hanya di sidebar */
+html body .dtop .mlogo,html body .edlogo{display:none!important}
+@media(max-width:899px){html body #who.who::before{content:""!important;display:block!important;flex:0 0 100%!important;height:0!important;order:7!important;margin:0!important;padding:0!important;background:none!important}}
 
 /* XO: mode malam otomatis dari warna halaman */
 html.dk body{background:var(--bg);color:var(--ink)}
@@ -4786,10 +4789,10 @@ if(nav){
 const lv=g("leadsView");
 if(lv){
   lv.insertAdjacentHTML("afterend",`<section id="xoStr"><div class="card"><h2><span class="lhd"><span>Struktur Tim</span><small class="xo-sub" id="xoStrSub">Susunan tim Digital Marketing</small></span><span class="dhd"><span class="pill" id="xoStrN">0</span></span></h2><div id="xoStrB"></div></div></section>`+
-  (TEAM?`<section id="xoLap"><div class="card"><h2><span class="lhd"><span>Laporan</span><small class="xo-sub">Tarik data jadi laporan PDF</small></span><span class="dhd xo-acts"><button type="button" class="xo-btn" id="xoPdf">${sv(IC.dl)}Unduh PDF</button><button type="button" class="xo-btn gh" id="xoPrt">${sv(IC.print)}Cetak</button></span></h2>
+  (TEAM?`<section id="xoLap"><div class="card"><h2><span class="lhd"><span>Laporan</span><small class="xo-sub">Laporan pekerjaanmu sendiri, siap jadi PDF</small></span><span class="dhd xo-acts"><button type="button" class="xo-btn" id="xoPdf">${sv(IC.dl)}Unduh PDF</button><button type="button" class="xo-btn gh" id="xoPrt">${sv(IC.print)}Cetak</button></span></h2>
   <div class="xo-lf"><div class="xo-row"><div class="xo-seg" id="xoLM" role="tablist"><button type="button" data-m="m" class="on">Per bulan</button><button type="button" data-m="y">Per tahun</button><button type="button" data-m="c">Rentang tanggal</button></div></div>
    <div class="xo-row"><label data-r="m y">Bulan<select id="xoMo"></select></label><label data-r="m y">Tahun<select id="xoYr"></select></label><label data-r="c" hidden>Dari<input type="date" id="xoA"></label><label data-r="c" hidden>Sampai<input type="date" id="xoB"></label></div>
-   <div class="xo-chks" id="xoSec"><label><input type="checkbox" value="sum" checked>Ringkasan</label><label><input type="checkbox" value="ev" checked>Persiapan Event</label><label><input type="checkbox" value="dr" checked>List Desain</label><label><input type="checkbox" value="cp" checked>Content Plan</label><label><input type="checkbox" value="ld" checked>Leads</label><label><input type="checkbox" value="tm" checked>Pencapaian tim</label></div></div>
+   <div class="xo-chks" id="xoSec"><label><input type="checkbox" value="sum" checked>Ringkasan</label><label><input type="checkbox" value="dr" checked>Desain saya</label><label><input type="checkbox" value="cp" checked>Konten saya</label><label><input type="checkbox" value="act" checked>Aktivitas saya</label></div><p id="xoWho" style="margin:0;font-size:12.5px;font-weight:600;color:var(--mute)"></p></div>
   <div class="xo-paper-w"><div class="xo-paper" id="xoDoc"></div></div></div></section>`:""));
 }
 // tampilkan section saat menu dipilih
@@ -4890,41 +4893,50 @@ function lapOpen(){ lapInit(); lapRender();
   try{ getDraf(); }catch(e){} try{ getPlan(); }catch(e){} try{ if(typeof loadLeads==="function") loadLeads(); }catch(e){} try{ if(typeof loadStats==="function") loadStats(true); }catch(e){}
   [700,1600,3500,7000].forEach(t=>setTimeout(()=>{ if(document.body.classList.contains("v-lap")) lapRender(); },t)); }
 const tg=(t,c)=>`<span class="xo-tg ${c||""}">${E(t)}</span>`;
+const AKSI={"siap-desain":"Desain ditandai Siap","done-konten":"Konten ditandai Done","buat-draf":"Membuat draf desain","buat-konten":"Membuat konten (Feed/Reel)","konten-siap":"Konten Reel Done"};
+let xoLog={k:"",rows:null,err:""};
+const meU=()=>{ try{ return String(user||"").toLowerCase(); }catch(e){ return ""; } };
+const meN=()=>{ try{ return String(myNama||user||""); }catch(e){ return ""; } };
+function isMe(n){ const a=String(n||"").trim().toLowerCase(); if(!a) return false; const u=meU(), nm=meN().toLowerCase();
+  return a===u||a===nm||nm.split(/\s+/).includes(a)||a.split(/\s+/)[0]===nm.split(/\s+/)[0]; }
+function lapLogLoad(r){ const k=r.a+"|"+r.b; if(xoLog.k===k&&(xoLog.rows||xoLog.busy)) return; xoLog={k,rows:null,err:"",busy:true};
+  api({action:"lap_log",a:r.a,b:r.b}).then(x=>{ if(xoLog.k!==k) return; xoLog.rows=Array.isArray(x.log)?x.log:[]; xoLog.busy=false; lapRender(); })
+   .catch(e=>{ if(xoLog.k!==k) return; xoLog.busy=false; xoLog.rows=[]; xoLog.err=/akses ditolak|unauthorized/i.test(e.message||"")?"Apps Script belum diperbarui ke versi laporan per user (draf-v25-laporan-user).":"Gagal memuat aktivitas: "+(e.message||e); lapRender(); }); }
 function lapData(){
   const r=lapRange(), inR=s=>!!s&&s>=r.a&&s<=r.b; let o={r};
-  let hist=[]; try{ hist=(state&&state.history)||[]; }catch(e){}
-  o.ev=hist.filter(h=>inR(String(h.tgl||"").slice(0,10))).sort((x,y)=>x.tgl<y.tgl?-1:1);
+  lapLogLoad(r); const L=xoLog.rows||[]; o.log=L.slice().sort((x,y)=>x.t<y.t?-1:1);
+  const ids=a=>new Set(L.filter(x=>a.includes(x.aksi)).map(x=>String(x.id)));
   let D=[],P=[]; try{ D=drafs||[]; }catch(e){} try{ P=plans||[]; }catch(e){}
   const dkey=d=>d.deadline?String(d.deadline).slice(0,10):iso(d.t||+d.id);
-  o.dr=D.filter(d=>inR(dkey(d))).sort((x,y)=>dkey(x)<dkey(y)?-1:1);
   const pkey=p=>p.deadline||p.upload||p.draft||(p.upd?iso(p.upd):"");
-  o.cp=P.filter(p=>inR(pkey(p))).sort((x,y)=>pkey(x)<pkey(y)?-1:1);
-  o.ld=null; try{ if(LD&&Array.isArray(LD.rows)){ const dm=lDM(), t={}; let days=0; LKEYS.forEach(k=>t[k]=0);
-      Object.keys(dm).forEach(d=>{ if(inR(d)){ days++; LKEYS.forEach(k=>t[k]+=(+dm[d][k]||0)); } }); o.ld={t,days,all:LKEYS.reduce((a,k)=>a+t[k],0)}; } }catch(e){}
-  o.tm=null; try{ if(Array.isArray(bst)) o.tm=bst.slice().sort((a,b)=>b.count-a.count); }catch(e){}
+  const dIds=ids(["buat-draf","siap-desain"]), pIds=ids(["buat-konten","done-konten","konten-siap"]);
+  if(R==="admin"){ o.dr=D.filter(d=>(isMe(d.pic)&&inR(dkey(d)))||dIds.has(String(d.id))); o.cp=P.filter(p=>(isMe(p.picDs)&&inR(pkey(p)))||pIds.has(String(p.id))); }
+  else { o.dr=D.filter(d=>dIds.has(String(d.id))); o.cp=P.filter(p=>(isMe(p.picCw)&&inR(pkey(p)))||pIds.has(String(p.id))); }
+  o.dr.sort((x,y)=>dkey(x)<dkey(y)?-1:1); o.cp.sort((x,y)=>pkey(x)<pkey(y)?-1:1);
+  o.me=null; try{ if(Array.isArray(bst)) o.me=bst.find(x=>x.user===meU()&&(!x.role||x.role===R))||null; }catch(e){}
   return o; }
 function stTag(s){ const k=String(s||"").toLowerCase(); return tg(s||"-",/siap|done|posted|approv|selesai/.test(k)?"ok":/revisi|reject|cancel|batal|terlambat/.test(k)?"bd":/progress|proses|review/.test(k)?"wr":""); }
 function lapRender(){
   const doc=g("xoDoc"); if(!doc) return; const o=lapData(), sec=new Set([...g("xoSec").querySelectorAll("input:checked")].map(i=>i.value));
   const now=new Date().toLocaleString("id-ID",{dateStyle:"long",timeStyle:"short",timeZone:"Asia/Jakarta"});
-  let nm=""; try{ nm=myNama||user||""; }catch(e){}
+  const nm=meN(), rl=R==="admin"?"Editor":"Drafter";
+  if(g("xoWho")) g("xoWho").textContent="Laporan ini hanya berisi pekerjaan "+(nm||"akunmu")+" sebagai "+rl+".";
   const stLab=d=>{ try{ return STATUS[d.status]||d.status; }catch(e){ return d.status; } };
-  const evSt=h=>{ const p=+h.percent||0; return p>=100?tg("Selesai","ok"):String(h.tgl).slice(0,10)<today()?tg("Lewat","bd"):tg("Berjalan","wr"); };
-  const reg=h=>{ const w=h.checked&&h.checked.__wil; if(w) return w==="luar"?"Luar Sumut":"Sumut"; try{ if(typeof regOf==="function") return regOf(h)==="luar"?"Luar Sumut":"Sumut"; }catch(e){} return "-"; };
-  let h=`<div class="xo-ph"><img src="logo-posi.png" alt="POSI" onerror="this.onerror=null;this.src='/logo-posi.png'"><div><h1>Laporan Digital Marketing</h1><p><b>Periode:</b> ${E(o.r.lab)}</p><p>Dibuat ${E(now)} WIB${nm?" · oleh "+E(nm):""}</p></div></div>`;
-  if(sec.has("sum")){ const drS=o.dr.filter(d=>d.status==="siap").length, cpD=o.cp.filter(p=>/done|posted/i.test(p.status)).length;
-    h+=`<h3>Ringkasan</h3><div class="xo-kp"><div><b>${o.ev.length}</b><span>Event</span><small>${o.ev.filter(e=>+e.percent>=100).length} siap 100%</small></div><div><b>${o.dr.length}</b><span>Desain</span><small>${drS} siap · ${o.dr.length-drS} lainnya</small></div><div><b>${o.cp.length}</b><span>Konten</span><small>${cpD} done</small></div><div><b>${o.ld?nf(o.ld.all):"–"}</b><span>Leads</span><small>${o.ld?o.ld.days+" hari terisi":"data belum dimuat"}</small></div></div>`; }
-  if(sec.has("ev")) h+=`<h3>Persiapan Event</h3>`+(o.ev.length?`<table><thead><tr><th>Event</th><th>Tanggal</th><th>Wilayah</th><th>Kesiapan</th><th class="n">%</th><th>Status</th></tr></thead><tbody>${o.ev.map(e=>`<tr><td><b>${E(e.nama)}</b></td><td>${dTxt(e.tgl)}</td><td>${reg(e)}</td><td><div class="xo-bar"><i style="width:${Math.min(100,+e.percent||0)}%"></i></div><small>${+e.done||0}/${+e.total||0} item</small></td><td class="n">${+e.percent||0}%</td><td>${evSt(e)}</td></tr>`).join("")}</tbody></table>`:`<p class="em">Tidak ada event pada periode ini.</p>`);
-  if(sec.has("dr")) h+=`<h3>List Desain</h3>`+(o.dr.length?`<table><thead><tr><th>Event</th><th>Jenis desain</th><th>PIC</th><th>Deadline</th><th>Status</th></tr></thead><tbody>${o.dr.map(d=>`<tr><td>${E(d.event)}</td><td><b>${E(d.jenis)}</b></td><td>${E(d.pic||"-")}</td><td>${dTxt(d.deadline)}</td><td>${stTag(stLab(d))}</td></tr>`).join("")}</tbody></table>`:`<p class="em">Tidak ada desain pada periode ini.</p>`);
-  if(sec.has("cp")) h+=`<h3>Content Plan</h3>`+(o.cp.length?`<table><thead><tr><th>Judul konten</th><th>Tipe</th><th>Pilar</th><th>Copywriting</th><th>Desain</th><th>Deadline</th><th>Status</th></tr></thead><tbody>${o.cp.map(p=>`<tr><td><b>${E(p.judul)}</b></td><td>${E(p.type||"-")}</td><td>${E(p.pillar||"-")}</td><td>${E(p.picCw||"-")}</td><td>${E(p.picDs||"-")}</td><td>${dTxt(p.deadline)}</td><td>${stTag(p.status)}</td></tr>`).join("")}</tbody></table>`:`<p class="em">Tidak ada konten pada periode ini.</p>`);
-  if(sec.has("ld")) h+=`<h3>Leads</h3>`+(o.ld?`<table><thead><tr><th>Kategori</th><th class="n">Jumlah leads</th><th class="n">Porsi</th></tr></thead><tbody>${LKEYS.map(k=>`<tr><td>${E(LNM[k])}</td><td class="n">${nf(o.ld.t[k])}</td><td class="n">${o.ld.all?Math.round(o.ld.t[k]/o.ld.all*100):0}%</td></tr>`).join("")}<tr><td><b>Total</b></td><td class="n"><b>${nf(o.ld.all)}</b></td><td class="n">100%</td></tr></tbody></table>`:`<p class="em">Data leads belum dimuat. Coba lagi beberapa detik lagi.</p>`);
-  if(sec.has("tm")) h+=`<h3>Pencapaian tim</h3>`+(o.tm&&o.tm.length?`<table><thead><tr><th>Nama</th><th>Role</th><th class="n">Total pencapaian</th></tr></thead><tbody>${o.tm.map(s=>`<tr><td><b>${E(s.nama||s.user)}</b></td><td>${s.role==="admin"?"Editor":s.role==="drafter"?"Drafter":E(s.role)}</td><td class="n">${nf(s.count)}</td></tr>`).join("")}</tbody></table><p class="em" style="padding-top:6px">Jumlah pencapaian dihitung sejak awal (tidak dibatasi periode).</p>`:`<p class="em">Data pencapaian belum dimuat.</p>`);
-  h+=`<div class="xo-pf"><span>POSI · Workspace Digital Marketing</span><span>${E(o.r.lab)}</span></div>`;
+  const L=o.log, cnt=a=>L.filter(x=>x.aksi===a).length, loading=!xoLog.rows&&!xoLog.err;
+  let h=`<div class="xo-ph"><img src="logo-posi.png" alt="POSI" onerror="this.onerror=null;this.src='/logo-posi.png'"><div><h1>Laporan Kerja ${E(rl)}</h1><p><b>Nama:</b> ${E(nm||"-")}${meU()?" (@"+E(meU())+")":""}</p><p><b>Periode:</b> ${E(o.r.lab)}</p><p>Dibuat ${E(now)} WIB</p></div></div>`;
+  if(sec.has("sum")){
+    const k=R==="admin"?[[cnt("siap-desain"),"Desain Siap","pada periode ini"],[cnt("done-konten"),"Konten Done","pada periode ini"],[o.dr.length,"Desain dipegang",o.dr.filter(d=>d.status==="siap").length+" siap"],[o.me?nf(o.me.count):"–","Total pencapaian","sejak awal"]]
+      :[[cnt("buat-draf"),"Draf desain dibuat","pada periode ini"],[cnt("buat-konten"),"Konten dibuat","pada periode ini"],[o.cp.length,"Konten saya",o.cp.filter(p=>/done|posted/i.test(p.status)).length+" done"],[o.me?nf(o.me.count):"–","Total pencapaian","sejak awal"]];
+    h+=`<h3>Ringkasan</h3><div class="xo-kp">${k.map(x=>`<div><b>${loading&&typeof x[0]==="number"&&x[1]!=="Desain dipegang"&&x[1]!=="Konten saya"?"…":x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join("")}</div>`; }
+  if(sec.has("dr")) h+=`<h3>${R==="admin"?"Desain yang saya kerjakan":"Draf desain yang saya buat"}</h3>`+(o.dr.length?`<table><thead><tr><th>Event</th><th>Jenis desain</th>${R==="admin"?"":"<th>PIC desain</th>"}<th>Deadline</th><th>Status</th></tr></thead><tbody>${o.dr.map(d=>`<tr><td>${E(d.event)}</td><td><b>${E(d.jenis)}</b></td>${R==="admin"?"":`<td>${E(d.pic||"-")}</td>`}<td>${dTxt(d.deadline)}</td><td>${stTag(stLab(d))}</td></tr>`).join("")}</tbody></table>`:`<p class="em">${loading?"Memuat…":"Tidak ada desain pada periode ini."}</p>`);
+  if(sec.has("cp")) h+=`<h3>${R==="admin"?"Konten yang saya desain":"Konten yang saya tulis / buat"}</h3>`+(o.cp.length?`<table><thead><tr><th>Judul konten</th><th>Tipe</th><th>Pilar</th><th>${R==="admin"?"Copywriting":"Desain"}</th><th>Deadline</th><th>Status</th></tr></thead><tbody>${o.cp.map(p=>`<tr><td><b>${E(p.judul)}</b></td><td>${E(p.type||"-")}</td><td>${E(p.pillar||"-")}</td><td>${E((R==="admin"?p.picCw:p.picDs)||"-")}</td><td>${dTxt(p.deadline)}</td><td>${stTag(p.status)}</td></tr>`).join("")}</tbody></table>`:`<p class="em">${loading?"Memuat…":"Tidak ada konten pada periode ini."}</p>`);
+  if(sec.has("act")) h+=`<h3>Aktivitas saya</h3>`+(xoLog.err?`<p class="em">${E(xoLog.err)}</p>`:L.length?`<table><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Keterangan</th></tr></thead><tbody>${L.map(x=>`<tr><td style="white-space:nowrap">${dTxt(x.t)} ${E(String(x.t).slice(11,16))}</td><td>${E(AKSI[x.aksi]||x.aksi)}</td><td>${E(x.ket||"-")}</td></tr>`).join("")}</tbody></table>`:`<p class="em">${loading?"Memuat…":"Belum ada aktivitas tercatat pada periode ini."}</p>`);
+  h+=`<div class="xo-pf"><span>POSI · Workspace Digital Marketing · ${E(nm)}</span><span>${E(o.r.lab)}</span></div>`;
   if(doc.__h!==h){ doc.innerHTML=h; doc.__h=h; }
 }
 function xoLib(u,test){ return test()?Promise.resolve():new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=u; s.onload=()=>test()?ok():no(new Error("lib")); s.onerror=()=>no(new Error("lib")); document.head.appendChild(s); }); }
 function lapPdf(){ lapRender(); const b=g("xoPdf"), t0=b.innerHTML; b.disabled=true; b.innerHTML=sv(IC.dl)+"Menyiapkan…";
-  const r=lapRange(), name="Laporan-DM-"+r.lab.replace(/[^\w]+/g,"-").replace(/-+$/,"")+".pdf";
+  const r=lapRange(), name="Laporan-"+(meN().split(/\s+/)[0]||"saya")+"-"+r.lab.replace(/[^\w]+/g,"-").replace(/-+$/,"")+".pdf";
   xoLib("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",()=>!!window.html2pdf)
    .then(()=>{ const w=document.createElement("div"); w.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff";
      const c=g("xoDoc").cloneNode(true); c.removeAttribute("id"); c.style.cssText="width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0"; w.appendChild(c); document.body.appendChild(w);
@@ -4984,9 +4996,17 @@ thMark();
   const fix=()=>document.querySelectorAll("img.plogo").forEach(i=>{ if(i.dataset.xk||i.closest(".lbrand,.login,.xo-paper,#xoDoc")) return; i.dataset.xk="1";
     i.onerror=function(){ this.onerror=function(){ this.onerror=null; this.src="/logo-posi.png"; }; this.src="logo-posi.png"; }; i.src=NEW; });
   const CAP="Workspace Digital Marketing";
-  const cap=()=>document.querySelectorAll("#nav .brand,#nav .sidelogo,.dtop .mlogo,.edlogo").forEach(c=>{ if(!c.querySelector(":scope>.xo-cap")) c.insertAdjacentHTML("beforeend",`<span class="xo-cap">${CAP}</span>`); });
-  const run=()=>{ fix(); cap(); };
-  run(); new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+  const cap=()=>document.querySelectorAll("#nav .brand,#nav .sidelogo").forEach(c=>{ if(!c.querySelector(":scope>.xo-cap")) c.insertAdjacentHTML("beforeend",`<span class="xo-cap">${CAP}</span>`); });
+  // logo sidebar dibuat selebar tulisan di bawahnya (bagian transparan di tepi file diabaikan, file tidak diubah)
+  const BOX={w:1842,h:854,l:92,r:1790,t:98,b:700};
+  const fit=()=>document.querySelectorAll("#nav .brand,#nav .sidelogo").forEach(c=>{ const cp=c.querySelector(":scope>.xo-cap"), im=c.querySelector("img.plogo"); if(!cp||!im||!cp.offsetWidth) return;
+    if(!/logo-kiri\.png/.test(im.currentSrc||im.src)||(im.naturalWidth&&im.naturalWidth!==BOX.w)){ im.style.cssText=""; return; }
+    const cs=getComputedStyle(cp), W=cp.getBoundingClientRect().width-(parseFloat(cs.letterSpacing)||0), k=W/(BOX.r-BOX.l), iw=BOX.w*k;
+    im.style.cssText=`width:${iw.toFixed(1)}px!important;max-width:none!important;height:auto!important;margin:${(-BOX.t*k).toFixed(1)}px ${(-(BOX.w-BOX.r)*k).toFixed(1)}px ${(-(BOX.h-BOX.b)*k).toFixed(1)}px ${(-BOX.l*k).toFixed(1)}px!important`;
+    cp.style.marginTop="2px"; });
+  let ft=0; const run=()=>{ fix(); cap(); clearTimeout(ft); ft=setTimeout(fit,30); };
+  run(); new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); addEventListener("resize",fit);
+  document.addEventListener("load",e=>{ if(e.target.matches&&e.target.matches("img.plogo")) fit(); },true);
 })();
 
 </script>
