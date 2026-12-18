@@ -1397,6 +1397,39 @@ body:has(.login.show){padding:0!important;overflow:hidden}
 .pfsr{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .pfsr .emb{display:block}.pfsr b{display:block;font-size:14.5px}.pfsr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.pfsr .pfn{font-size:24px;font-weight:800;text-align:right}.pfsr .pfn small{font-size:11px;font-weight:700}
 @media(max-width:520px){.pfhd{flex-direction:column;text-align:center}.pfroles{justify-content:center}.pfbtns{justify-content:center}}
+/* ===== Chat grup tim ===== */
+#chFab{position:fixed;right:24px;bottom:24px;z-index:85;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#9d1a3e,#d6335f);box-shadow:0 14px 28px -12px rgba(157,26,62,.85);display:grid;place-items:center;transition:transform .15s}
+#chFab:hover{transform:translateY(-2px)}#chFab svg{width:26px;height:26px}
+#chFab b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#0b1330;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;box-sizing:border-box}
+#chFab b[hidden],#chP[hidden]{display:none!important}
+#chP{position:fixed;right:24px;bottom:94px;z-index:86;width:380px;max-width:calc(100vw - 24px);height:min(600px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(11,19,48,.45)}
+.chh{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:radial-gradient(220px 140px at 100% 0%,rgba(214,51,95,.6),transparent 70%),linear-gradient(120deg,#0b1330,#22336e)}
+.chh b{display:block;font-size:15.5px}.chh small{display:block;font-size:11.5px;color:rgba(225,231,250,.8)}
+.chh .chx{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.chl{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:2px;background:var(--field)}
+.chday{align-self:center;margin:10px 0 6px;padding:3px 10px;border-radius:99px;background:var(--card,#fff);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--mute)}
+.chm{display:flex;gap:8px;align-items:flex-end;max-width:88%;margin-top:6px}
+.chm.cont{margin-top:1px}.chm.cont .chav{visibility:hidden}.chm.cont .chn{display:none}
+.chm.me{align-self:flex-end;flex-direction:row-reverse}
+.chav{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:800;overflow:hidden;position:relative}
+.chav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chb{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 11px 6px;min-width:0;position:relative}
+.chm.me .chb{background:linear-gradient(135deg,#9d1a3e,#c42a55);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
+.chn{font-size:11.5px;font-weight:800;margin-bottom:2px}.chn i{font-style:normal;font-weight:700;color:var(--mute);margin-left:5px;font-size:10.5px}
+.cht{font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.cht a{color:inherit;text-decoration:underline}
+.chtm{font-size:10.5px;opacity:.7;margin-top:2px;text-align:right}
+.chdel{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;border:0;background:#0b1330;color:#fff;font-size:13px;line-height:1;cursor:pointer;opacity:0;transition:opacity .12s}
+.chm.me:hover .chdel,.chdel:focus,.chdel.arm{opacity:1}.chdel.arm{background:#b91c1c}
+.chm.pend .chb{opacity:.6}.chm.fail .chtm{color:#fecaca;opacity:1}
+.chempty{margin:auto;text-align:center;color:var(--mute);font-size:13.5px;padding:20px}.chempty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.chf{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);background:var(--card,#fff)}
+.chf textarea{flex:1;resize:none;max-height:120px;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;line-height:1.4;box-sizing:border-box}
+.chf textarea:focus{outline:2px solid rgba(214,51,95,.35);border-color:#d6335f}
+.chf button{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#9d1a3e,#d6335f);display:grid;place-items:center}
+.chf button:disabled{opacity:.5;cursor:default}.chf button svg{width:19px;height:19px}
+.chst{font-size:11.5px;color:var(--mute);padding:0 14px 8px;background:var(--card,#fff)}
+@media(max-width:900px){#chFab{bottom:calc(86px + env(safe-area-inset-bottom));right:16px;width:52px;height:52px}#chP{right:8px;left:8px;width:auto;max-width:none;bottom:calc(148px + env(safe-area-inset-bottom));height:calc(100vh - 230px)}}
 </style>
 </head>
 <body>
@@ -3456,6 +3489,74 @@ $("pfDel").addEventListener("click",()=>{ const b=$("pfDel"); if(!b.classList.co
   b.disabled=true; api({action:"profil",op:"del"}).then(()=>{ pfSet(""); pfFill(); toast("Foto profil dihapus"); }).catch(x=>toast("Gagal menghapus: "+errMsg(x),3500)).finally(()=>{ b.disabled=false; b.classList.remove("arm"); b.textContent="Hapus foto"; }); });
 { const dw0=decorateWho; decorateWho=function(){ dw0.apply(this,arguments); pfDecor(); }; }
 if($("navProfile")) pfDecor();
+
+/* ===================== CHAT GRUP TIM ===================== */
+// Chat untuk akun yang login (Editor & Drafter). Pesan disimpan di tab "Chat" spreadsheet lewat Apps Script (chat_list / chat_send / chat_del).
+// Panel terbuka: cek pesan baru tiap 5 detik. Panel tertutup: tiap 30 detik untuk angka pesan belum dibaca.
+const CH={msgs:[],ids:new Set(),fotos:{},last:0,open:false,busy:false,timer:null,u:"",err:""};
+const CHCOL=["#9d1a3e","#22336e","#0f9488","#d97706","#2a5bd7","#7e22ce","#be185d","#0e7490"];
+const chCol=u=>CHCOL[[...String(u)].reduce((a,c)=>a+c.charCodeAt(0),0)%CHCOL.length];
+const chRole={admin:"Editor",drafter:"Drafter"};
+const chSeenK=()=>"ch_seen_"+user;
+const chSvg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+function chInit(){
+  if(!user||!pass||role==="viewer") return; if(CH.u===user&&$("chFab")) return;
+  CH.u=user; CH.msgs=[]; CH.ids=new Set(); CH.last=0;
+  if(!$("chFab")){
+    document.body.insertAdjacentHTML("beforeend",`<button type="button" id="chFab" aria-label="Buka chat tim" title="Chat tim">${chSvg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>')}<b id="chBadge" hidden>0</b></button>
+    <section id="chP" hidden role="dialog" aria-label="Chat tim"><div class="chh"><div><b>Chat Tim</b><small id="chSub">Editor &amp; Drafter</small></div><button type="button" class="chx" id="chX" aria-label="Tutup chat">×</button></div>
+    <div class="chl" id="chL" aria-live="polite"></div><div class="chst" id="chSt" hidden></div>
+    <form class="chf" id="chF"><textarea id="chT" rows="1" maxlength="1000" placeholder="Tulis pesan… (Enter kirim, Shift+Enter baris baru)" aria-label="Tulis pesan"></textarea><button type="submit" id="chS" aria-label="Kirim">${chSvg('<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/>')}</button></form></section>`);
+    $("chFab").addEventListener("click",()=>chShow(!CH.open)); $("chX").addEventListener("click",()=>chShow(false));
+    $("chF").addEventListener("submit",e=>{ e.preventDefault(); chSend(); });
+    $("chT").addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); chSend(); } });
+    $("chT").addEventListener("input",chGrow);
+    $("chL").addEventListener("click",e=>{ const b=e.target.closest("[data-chdel]"); if(!b) return; if(!b.classList.contains("arm")){ b.classList.add("arm"); b.title="Klik lagi untuk hapus"; setTimeout(()=>b.classList.remove("arm"),3500); return; }
+      const id=b.dataset.chdel; api({action:"chat_del",id}).then(()=>{ CH.msgs=CH.msgs.filter(m=>m.id!==id); CH.ids.delete(id); chRender(true); }).catch(x=>toast("Gagal menghapus: "+errMsg(x),3500)); });
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&CH.open) chShow(false); });
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&$("chFab")) chPoll(); });
+  }
+  $("chFab").hidden=false; chPoll(); chSched();
+}
+function chStop(){ clearTimeout(CH.timer); CH.timer=null; CH.u=""; CH.open=false; ["chFab","chP"].forEach(id=>{ const e=$(id); if(e) e.hidden=true; }); }
+function chSched(){ clearTimeout(CH.timer); CH.timer=setTimeout(()=>{ if(!document.hidden) chPoll(); chSched(); },CH.open?5000:30000); }
+function chShow(on){ CH.open=on; $("chP").hidden=!on; if(on){ chRender(true); chSeen(); chPoll(); setTimeout(()=>$("chT").focus(),40); } chSched(); }
+function chGrow(){ const t=$("chT"); t.style.height="auto"; t.style.height=Math.min(120,t.scrollHeight)+"px"; }
+function chSeen(){ const mx=CH.msgs.reduce((a,m)=>Math.max(a,m.t),0); try{ localStorage.setItem(chSeenK(),String(mx)); }catch(e){} chBadge(); }
+function chBadge(){ let seen=0; try{ seen=+localStorage.getItem(chSeenK())||0; }catch(e){} const n=CH.open?0:CH.msgs.filter(m=>m.u!==user&&m.t>seen).length, b=$("chBadge"); if(!b) return; b.hidden=!n; b.textContent=n>99?"99+":n; }
+function chPoll(){
+  if(CH.busy||!user||!pass) return; CH.busy=true;
+  api({action:"chat_list",after:CH.last}).then(r=>{ CH.err=""; if(r.fotos) CH.fotos=r.fotos; let add=0;
+    (r.msgs||[]).forEach(m=>{ if(CH.ids.has(m.id)) return; CH.msgs=CH.msgs.filter(x=>!(x.pend&&x.u===m.u&&x.m===m.m)); CH.ids.add(m.id); CH.msgs.push(m); add++; CH.last=Math.max(CH.last,m.t); });
+    CH.msgs.sort((a,b)=>a.t-b.t); if(CH.msgs.length>300) CH.msgs=CH.msgs.slice(-300);
+    if(CH.open){ if(add||!$("chL").firstChild) chRender(); chSeen(); } else chBadge(); chStat(""); })
+    .catch(x=>{ CH.err=errMsg(x); chStat("Gagal memuat chat: "+CH.err); if(!$("chL").firstChild) chRender(); }).finally(()=>{ CH.busy=false; });
+}
+function chStat(t){ const s=$("chSt"); if(!s) return; s.hidden=!t; s.textContent=t; }
+const chTime=t=>new Date(t).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).replace(".",":");
+const chDay=t=>{ const d=new Date(t).toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"}), td=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"}), yd=new Date(Date.now()-864e5).toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"});
+  return d===td?"Hari ini":d===yd?"Kemarin":new Date(t).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Jakarta"}); };
+const chLink=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+function chAv(m){ const f=m.u===user&&typeof PF!=="undefined"&&PF.foto?PF.foto:CH.fotos[m.u]; const ini=esc(String(m.n||m.u).charAt(0).toUpperCase());
+  return `<span class="chav" style="background:${chCol(m.u)}">${ini}${f?`<img src="${esc(typeof pfSrc==="function"?pfSrc(f):"https://drive.google.com/thumbnail?id="+encodeURIComponent(f)+"&sz=w200")}" alt="" onerror="this.remove()">`:""}</span>`; }
+function chRender(force){
+  const L=$("chL"); if(!L) return; const atBottom=L.scrollHeight-L.scrollTop-L.clientHeight<80;
+  if(!CH.msgs.length){ L.innerHTML=`<div class="chempty"><b>${CH.err?"Chat belum bisa dimuat":"Belum ada pesan"}</b>${CH.err?esc(CH.err):"Mulai obrolan dengan tim Editor dan Drafter."}</div>`; return; }
+  let h="", pd="", pu="", pt=0;
+  CH.msgs.forEach(m=>{ const day=chDay(m.t); if(day!==pd){ h+=`<div class="chday">${esc(day)}</div>`; pd=day; pu=""; }
+    const me=m.u===user, cont=pu===m.u&&m.t-pt<5*60e3; pu=m.u; pt=m.t;
+    h+=`<div class="chm${me?" me":""}${cont?" cont":""}${m.pend?" pend":""}${m.fail?" fail":""}">${me?"":chAv(m)}<div class="chb">${me&&!m.pend&&!m.fail?`<button type="button" class="chdel" data-chdel="${esc(m.id)}" title="Hapus pesan" aria-label="Hapus pesan">×</button>`:""}${me?"":`<div class="chn" style="color:${chCol(m.u)}">${esc(m.n||m.u)}<i>${esc(chRole[m.r]||m.r||"")}</i></div>`}<div class="cht">${chLink(m.m)}</div><div class="chtm">${m.fail?"Gagal terkirim":m.pend?"Mengirim…":chTime(m.t)}</div></div></div>`; });
+  L.innerHTML=h; if(force||atBottom) L.scrollTop=L.scrollHeight;
+}
+function chSend(){
+  const t=$("chT"), m=t.value.trim(); if(!m) return; if(m.length>1000){ toast("Pesan maksimal 1000 karakter"); return; }
+  const tmp={id:"tmp"+Date.now(),t:Date.now(),u:user,n:myNama||user,r:role,m,pend:true}; CH.msgs.push(tmp); t.value=""; chGrow(); chRender(true);
+  api({action:"chat_send",text:m}).then(r=>{ CH.msgs=CH.msgs.filter(x=>x!==tmp); if(r.msg&&!CH.ids.has(r.msg.id)){ CH.ids.add(r.msg.id); CH.msgs.push(r.msg); CH.msgs.sort((a,b)=>a.t-b.t); } chRender(true); chSeen(); })
+    .catch(x=>{ tmp.pend=false; tmp.fail=true; chRender(true); toast("Pesan gagal terkirim: "+errMsg(x),3500); if(!t.value){ t.value=m; chGrow(); } });
+}
+{ const dw1=decorateWho; decorateWho=function(){ dw1.apply(this,arguments); chInit(); }; }
+{ const lo1=logout; logout=function(){ chStop(); return lo1.apply(this,arguments); }; }
+if($("navProfile")) chInit();
 
 load();
 $("nama").value=state.nama; $("tgl").value=state.tgl; setWil();
