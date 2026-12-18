@@ -1173,6 +1173,84 @@ body:has(.login.show){padding:0!important;overflow:hidden}
   .lside{padding:28px 24px 22px}.lside ul,.lart{display:none}.lside h1{font-size:28px;margin:12px 0 6px}.lside p{font-size:14px}
   .login .lbox{padding:28px 22px 40px!important}.lbrand{display:none}
 }
+/* ===== Level & Lencana di banner + efek per lencana ===== */
+.r-admin .mdh.rk{justify-content:space-between;gap:24px}
+.r-admin .mdh.rk .scn>g{display:none}
+.r-admin .mdh>.mrk{position:relative;z-index:2;flex:none;width:400px;max-width:46%;display:flex;align-items:center;gap:18px;padding:16px 20px 16px 14px;border-radius:22px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.5)}
+.mrk .rkb{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:118px;height:118px;border-radius:50%}
+.mrk .rkb:focus-visible{outline:2px solid #f4b740;outline-offset:3px}
+.mrk .rki{min-width:0;flex:1;color:#fff}
+.mrk .rki>small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:rgba(225,231,250,.7)}
+.mrk .rki>b{display:block;font-size:18px;font-weight:800;margin:2px 0 8px;color:#fff;letter-spacing:-.01em}
+.mrk.t0 .rki>small{color:#f0b778}.mrk.t1 .rki>small{color:#e5e7eb}.mrk.t2 .rki>small{color:#fde047}.mrk.t3 .rki>small{color:#7dd3fc}
+.mrk.t4 .rki>small{background:linear-gradient(90deg,#f0abfc,#7dd3fc,#fde68a,#f0abfc);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxText 4s linear infinite}
+.mrk .rkl{display:flex;align-items:center;gap:8px}
+.mrk .lvp{flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(100deg,#d6335f,#f4b740);color:#fff;box-shadow:0 4px 12px -4px rgba(214,51,95,.8)}
+.mrk .rkl em{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.mrk .rkl em i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff5c8a,#f4b740);box-shadow:0 0 10px rgba(244,183,64,.7)}
+.mrk .lvt{flex:none;font-size:11.5px;font-weight:700;color:rgba(225,231,250,.85)}
+.mrk .rks{font-size:11.5px;color:rgba(225,231,250,.72);margin-top:5px}
+.mrk .rks b{display:inline;font-size:inherit;margin:0;color:#fff}
+.mrk .rkr{display:flex;gap:6px;margin-top:10px}
+.mrk .rt{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.mrk .rt .emb{filter:none!important;max-width:28px;height:auto}
+.mrk .rt:not(.on) .emb{filter:grayscale(1)!important;opacity:.35}
+.mrk .rt.cur{background:rgba(244,183,64,.18);border-color:rgba(244,183,64,.7);box-shadow:0 0 12px -2px rgba(244,183,64,.6)}
+.mrk.ld .rksk{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.1);animation:fxPulse 1.4s ease-in-out infinite}
+@media(max-width:900px){.r-admin .mdh.rk{flex-wrap:wrap}.r-admin .mdh>.mrk{width:100%;max-width:none}}
+@media(max-width:600px){.mrk .rkb{width:92px;height:92px}.mrk .rkb .emb{max-width:74px}.mrk .rki>b{font-size:16px}}
+
+/* wadah efek */
+.bfx{position:relative;display:inline-grid;place-items:center;isolation:isolate}
+.bfx>.emb{position:relative;z-index:2}
+.bfx>i{position:absolute;pointer-events:none}
+.bfx .fa{inset:-14%;border-radius:50%;z-index:0}
+.bfx .fr{inset:-34%;border-radius:50%;z-index:1;opacity:0}
+.bfx .fs{inset:4% 10% 18%;border-radius:50%;z-index:3;overflow:hidden;opacity:0}
+.bfx .sp{z-index:4;width:10px;height:10px;opacity:0;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.bfx .s1{top:2%;right:6%}.bfx .s2{bottom:22%;left:0;width:7px;height:7px}.bfx .s3{top:40%;right:-4%;width:6px;height:6px}
+.bfx.fl>.emb{filter:grayscale(1)!important;opacity:.45}
+
+/* Perunggu: pendar hangat */
+.bfx.f0 .fa{background:radial-gradient(circle,rgba(240,183,120,.65),rgba(154,91,28,0) 68%);animation:fxPulse 3.2s ease-in-out infinite}
+.bfx.f0>.emb{filter:drop-shadow(0 0 8px rgba(240,140,60,.55))!important}
+/* Perak: kilau logam menyapu */
+.bfx.f1 .fa{background:radial-gradient(circle,rgba(229,231,235,.5),rgba(229,231,235,0) 66%);animation:fxPulse 4s ease-in-out infinite}
+.bfx.f1 .fs{opacity:1}
+.bfx.f1 .fs::before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:fxSweep 3.2s ease-in-out infinite}
+.bfx.f1>.emb{filter:drop-shadow(0 0 7px rgba(255,255,255,.5))!important}
+/* Emas: sinar berputar + kerlip */
+.bfx.f2 .fa{background:radial-gradient(circle,rgba(253,224,71,.7),rgba(180,83,9,0) 66%);animation:fxPulse 2.6s ease-in-out infinite}
+.bfx.f2 .fr{opacity:.55;background:repeating-conic-gradient(from 0deg,rgba(253,224,71,.55) 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:fxSpin 14s linear infinite}
+.bfx.f2 .sp{background:#fff7c2;animation:fxTwinkle 2.4s ease-in-out infinite}.bfx.f2 .s2{animation-delay:.8s}.bfx.f2 .s3{animation-delay:1.6s}
+.bfx.f2>.emb{filter:drop-shadow(0 0 10px rgba(253,200,40,.75))!important}
+/* Safir: gelombang biru */
+.bfx.f3 .fa{background:radial-gradient(circle,rgba(125,211,252,.6),rgba(29,78,216,0) 66%);animation:fxPulse 2.8s ease-in-out infinite}
+.bfx.f3 .fr{inset:2%;border:2px solid rgba(125,211,252,.8);animation:fxRipple 2.8s ease-out infinite}
+.bfx.f3 .fs{inset:2%;opacity:0;border:2px solid rgba(125,211,252,.8);border-radius:50%;animation:fxRipple 2.8s ease-out 1.4s infinite}
+.bfx.f3 .sp{background:#bae6fd;animation:fxTwinkle 3s ease-in-out infinite}.bfx.f3 .s2,.bfx.f3 .s3{display:none}
+.bfx.f3>.emb{filter:drop-shadow(0 0 10px rgba(56,189,248,.75))!important}
+/* Berlian: aura pelangi + melayang + kerlip */
+.bfx.f4 .fa{inset:-10%;background:conic-gradient(from 0deg,#f0abfc,#7dd3fc,#86efac,#fde68a,#fda4af,#f0abfc);filter:blur(14px);opacity:.75;animation:fxSpin 6s linear infinite}
+.bfx.f4 .fr{opacity:.4;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.7) 0 3deg,transparent 3deg 20deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:fxSpin 20s linear infinite reverse}
+.bfx.f4>.emb{animation:fxFloat 3.4s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(240,171,252,.85))!important}
+.bfx.f4 .fs{opacity:1}
+.bfx.f4 .fs::before{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-18deg);animation:fxSweep 4s ease-in-out 1s infinite}
+.bfx.f4 .sp{animation:fxTwinkle 2s ease-in-out infinite}.bfx.f4 .s1{background:#f0abfc}.bfx.f4 .s2{background:#7dd3fc;animation-delay:.7s}.bfx.f4 .s3{background:#fde68a;animation-delay:1.3s}
+/* versi kecil (daftar lencana): efek lebih lembut */
+.bfx:not(.big) .fr,.bfx:not(.big) .sp{display:none}
+.bfx:not(.big) .fa{inset:-6%}
+.bt.got .bfx{transition:transform .25s}.bt.got:hover .bfx{transform:translateY(-3px) scale(1.05)}
+
+@keyframes fxPulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+@keyframes fxSweep{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes fxTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes fxRipple{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes fxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fxText{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){.bfx *,.bfx *::before,.mrk *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -2755,6 +2833,10 @@ const meStat=()=>(bst||[]).find(x=>x.user===user);
 const isEd=()=>role==="admin";
 const tierImg=(i,s,lock)=>`<img class="emb${lock?" lock":""}" src="badge-editor-${i+1}.webp" width="${Math.round(s*1.2)}" alt="${esc(BADGE_N.admin[i])}" loading="lazy">`;
 function emblem(t,s){ return isEd()?tierImg(Math.max(t,0),s,t<0):emblemSvg(t,s); }
+// Efek per lencana: f0 Perunggu (pendar hangat), f1 Perak (kilau sapuan), f2 Emas (sinar + kerlip), f3 Safir (gelombang biru), f4 Berlian (pelangi + melayang)
+function bfx(t,inner,sz){ if(t<0) return `<span class="bfx fl ${sz||""}">${inner}</span>`; return `<span class="bfx f${t} ${sz||""}"><i class="fa"></i><i class="fr"></i>${inner}<i class="fs"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></span>`; }
+// gambar lencana belum ada (mis. di preview) -> pakai emblem SVG
+document.addEventListener("error",e=>{ const im=e.target; if(!(im instanceof HTMLImageElement)||!im.classList.contains("emb")) return; const m=/badge-editor-(\d)/.exec(im.src); if(!m) return; const w=document.createElement("span"); w.innerHTML=emblemSvg(im.classList.contains("lock")?-1:m[1]-1,Math.round(im.width/1.2)||60); im.replaceWith(w.firstChild); },true);
 function emblemSvg(t,s){
   const on=t>=0, c=on?BADGE_C[t]:["#f1f5f9","#cbd5e1"], g="gm"+Math.random().toString(36).slice(2,8), pts=[];
   for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?5.2:12; pts.push((32+r*Math.cos(a)).toFixed(1)+","+(28+r*Math.sin(a)).toFixed(1)); }
@@ -2856,8 +2938,8 @@ function renderBadge(){
       ${rec.length?`<div class="lvlist">`+rec.map(x=>`<div class="lvrow"><b>+${x.x}</b><div><span>${esc(x.n)}</span><small>${esc(x.s)} · ${ago(x.t)}</small></div></div>`).join("")+`</div>`:`<p class="dhint" style="margin:10px 0 0">Belum ada EXP baru. Tandai desain Siap untuk mulai mengumpulkan EXP.</p>`}
       <p class="dhint" style="margin:8px 0 0">EXP dan level tersimpan di Spreadsheet (tab EXP), jadi sama di semua perangkat. EXP dari desain yang sudah selesai sebelum fitur ini dihitung ${BASE_EXP} EXP per item.</p></div>`;
   }
-  putHTML(me,`<div class="bhero"><div class="bem">${emblem(t,isEd()?130:120)}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div>${lvl}<p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`);
-  putHTML(tiers,`<h3 class="mh">Semua lencana ${esc(ROLE_LABEL[role])}</h3><div class="btiers">`+BADGE_T.map((v,i)=>`<div class="bt${n>=v?" got":""}${i===t?" cur":""}">${isEd()?tierImg(i,66,n<v):emblem(n>=v?i:-1,60)}<b>${esc(BADGE_N[role][i])}</b><span>${BADGE_METAL[i]} · ${v} pencapaian</span></div>`).join("")+`</div>`);
+  putHTML(me,`<div class="bhero"><div class="bem">${bfx(t,emblem(t,isEd()?130:120),"big")}</div><div class="bin"><div class="bsm">${esc(ROLE_LABEL[role])} · ${esc(myNama||cap(user))}</div><h3>${esc(badgeName(role,t))}</h3><div class="bmeta">${n} pencapaian</div><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-n} lagi untuk lencana ${esc(BADGE_N[role][t+1])}`:"Level tertinggi sudah tercapai 🎉"}</div><div class="tags">${by}</div></div></div>${lvl}<p class="dhint" style="margin:10px 2px 0">${esc(BADGE_HOW[role])}</p>`);
+  putHTML(tiers,`<h3 class="mh">Semua lencana ${esc(ROLE_LABEL[role])}</h3><div class="btiers">`+BADGE_T.map((v,i)=>`<div class="bt${n>=v?" got":""}${i===t?" cur":""}">${bfx(n>=v?i:-1,isEd()?tierImg(i,66,n<v):emblem(n>=v?i:-1,60))}<b>${esc(BADGE_N[role][i])}</b><span>${BADGE_METAL[i]} · ${v} pencapaian</span></div>`).join("")+`</div>`);
   const list=bst.filter(x=>x.role===role).sort((a,b)=>b.count-a.count||cmp(a.nama,b.nama));
   putHTML(team,`<h3 class="mh">Peringkat ${esc(ROLE_LABEL[role])}</h3><div class="blist">`+list.map((x,i)=>{ const tt=tierOf(x.count); return `<div class="brow${x.user===user?" me":""}"><span class="rk">${i+1}</span>${emblem(tt,34)}<div><b>${esc(x.nama)}</b><span>${esc(badgeName(x.role,tt))}${x.role==="admin"&&x.lv?" · Lv "+x.lv+" · "+x.x+" EXP":""}</span></div><em>${x.count}</em></div>`; }).join("")+`</div>`);
 }
@@ -2867,7 +2949,7 @@ function nextCele(){ const c=celeQ.shift(); if(!c){ cele.classList.remove("on");
 function pushCele(html){ celeQ.push(html); if(!cele.classList.contains("on")) nextCele(); }
 cele.addEventListener("click",e=>{ if(e.target.closest("button")){ celeQ.length=0; cele.classList.remove("on"); setView("badge"); } else nextCele(); });
 function celebrate(t){
-  pushCele(`<div class="cbox">${emblem(t,150)}<h3>Selamat, ${esc(myNama||cap(user))}!</h3><p>Kamu mendapat lencana baru</p><b>${esc(badgeName(role,t))}</b><button type="button" class="btn pri">Lihat lencana</button></div>`);
+  pushCele(`<div class="cbox">${bfx(t,emblem(t,150),"big")}<h3>Selamat, ${esc(myNama||cap(user))}!</h3><p>Kamu mendapat lencana baru</p><b>${esc(badgeName(role,t))}</b><button type="button" class="btn pri">Lihat lencana</button></div>`);
 }
 function levelCard(lv,x){
   const t=tierOf((meStat()||{count:0}).count);
@@ -2939,17 +3021,24 @@ function renderDash(){
   const ag=up.length?up.map(d=>`<p class="${dl(d)===td?"":"u"}"><span>${esc(title(d))}<small>${dl(d)===td?"Hari ini":esc(dFmt(dl(d)))}</small></span></p>`).join(""):`<div class="mnone">Tidak ada agenda mendatang.</div>`;
   const acts=[...drafs.filter(d=>isMine(d.pic)).map(d=>({t:Date.parse(d.savedAt)||Number(d.savedAt)||0,x:`Desain “${esc(d.jenis)}” berstatus ${esc(STATUS[d.status]||d.status)}.`,s:d.status})),...plans.filter(p=>isMine(p.picDs)).map(p=>({t:p.upd,x:`Konten “${esc(p.judul)}” — ${esc(p.status||"Draft")}.`,s:isSiap(p)?"siap":"proses"}))].filter(a=>a.t).sort((a,b)=>b.t-a.t).slice(0,4);
   const acHtml=acts.length?acts.map(a=>`<div class="ma"><i style="background:${a.s==="siap"?"#16a34a":a.s==="batal"?"#dc2626":"#2563eb"}">${a.s==="siap"?"✓":"✎"}</i><span>${a.x}</span><small>${tAgo(a.t)}</small></div>`).join(""):`<div class="mnone">Belum ada aktivitas.</div>`;
-  let lv=""; if(bst){ const e=expInfo(), c=(meStat()||{count:0}).count, t=tierOf(c), nx=BADGE_T[t+1], pv=t>=0?BADGE_T[t]:0, pct=nx?Math.round((c-pv)/(nx-pv)*100):100;
-    lv=`<div class="dlv"><div class="dbox"><div class="lvn"><span>LEVEL</span><b>${e.lv}</b></div><div class="bin"><div class="lvx">${e.x} EXP</div><div class="bar"><i style="width:${e.pct}%"></i></div><div class="bsm">${e.b-e.x} EXP lagi ke Level ${e.lv+1}</div></div></div><div class="dbox">${emblem(t,72)}<div class="bin"><div class="bsm">Lencana</div><b>${esc(badgeName(role,t))}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="bsm">${nx?`${nx-c} pencapaian lagi ke ${esc(BADGE_N[role][t+1])}`:"Lencana tertinggi tercapai 🎉"}</div><button type="button" class="dlink2" data-d="badge">Lihat semua lencana ›</button></div></div></div>`; }
+  let lv="";
+  if(bst){ const e=expInfo(), c=(meStat()||{count:0}).count, t=tierOf(c), nx=BADGE_T[t+1], pv=t>=0?BADGE_T[t]:0, pct=nx?Math.round((c-pv)/(nx-pv)*100):100;
+    const row=BADGE_T.map((v,i)=>`<span class="rt${c>=v?" on":""}${i===t?" cur":""}" title="${esc(BADGE_N[role][i])} · ${BADGE_METAL[i]} · ${v} pencapaian">${isEd()?tierImg(i,26,c<v):emblem(c>=v?i:-1,26)}</span>`).join("");
+    lv=`<div class="mrk t${t}"><button type="button" class="rkb" data-d="badge" aria-label="Lihat semua lencana">${bfx(t,emblem(t,92),"big")}</button><div class="rki"><small>${t>=0?"LENCANA "+BADGE_METAL[t].toUpperCase():"LENCANA"}</small><b>${esc(badgeName(role,t))}</b>
+      <div class="rkl"><span class="lvp">LV ${e.lv}</span><em><i style="width:${e.pct}%"></i></em><span class="lvt">${e.x} EXP</span></div>
+      <div class="rks">${e.b-e.x} EXP lagi ke Level ${e.lv+1}</div>
+      <div class="rkr">${row}</div>
+      <div class="rks">${nx?`${nx-c} pencapaian lagi ke <b>${esc(BADGE_N[role][t+1])}</b>`:"Lencana tertinggi tercapai"}</div></div></div>`; }
+  else lv=`<div class="mrk ld"><div class="rkb"><span class="bfx fl big"><span class="rksk"></span></span></div><div class="rki"><small>LEVEL &amp; LENCANA</small><b>Memuat…</b></div></div>`;
   const hr=+new Date().toLocaleString("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false})%24, salam=hr<11?"SELAMAT PAGI":hr<15?"SELAMAT SIANG":hr<18?"SELAMAT SORE":"SELAMAT MALAM";
-  putHTML($("dashView"),`<div class="mdh"><div><small class="mdc">${salam}</small><h1>Hai, <em>${esc(nama)}</em>!</h1><b>Selamat datang kembali di MyDesain.</b><p>Pantau progres, kelola pekerjaan, dan pastikan seluruh kebutuhan desain kompetisi berjalan sesuai rencana.</p></div><svg class="bgart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><radialGradient id="eaG1"><stop offset="0" stop-color="#d6335f" stop-opacity=".55"/><stop offset="1" stop-color="#d6335f" stop-opacity="0"/></radialGradient><radialGradient id="eaG2"><stop offset="0" stop-color="#4f6fd8" stop-opacity=".45"/><stop offset="1" stop-color="#4f6fd8" stop-opacity="0"/></radialGradient><linearGradient id="eaP1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d1a3e"/><stop offset="1" stop-color="#e04b72"/></linearGradient><linearGradient id="eaP2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3f86"/><stop offset="1" stop-color="#1a2a5c"/></linearGradient><linearGradient id="eaFade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="eaM"><rect width="1320" height="260" fill="url(#eaFade)"/></mask><pattern id="eaGrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern></defs><rect width="1320" height="260" fill="#16244f"/><rect width="1320" height="260" fill="url(#eaGrid)" mask="url(#eaM)"/><g class="scn"><circle cx="1130" cy="70" r="190" fill="url(#eaG1)"/><circle cx="880" cy="250" r="170" fill="url(#eaG2)"/>
+  putHTML($("dashView"),`<div class="mdh rk"><div><small class="mdc">${salam}</small><h1>Hai, <em>${esc(nama)}</em>!</h1><b>Selamat datang kembali di MyDesain.</b><p>Pantau progres, kelola pekerjaan, dan pastikan seluruh kebutuhan desain kompetisi berjalan sesuai rencana.</p></div>${lv}<svg class="bgart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><radialGradient id="eaG1"><stop offset="0" stop-color="#d6335f" stop-opacity=".55"/><stop offset="1" stop-color="#d6335f" stop-opacity="0"/></radialGradient><radialGradient id="eaG2"><stop offset="0" stop-color="#4f6fd8" stop-opacity=".45"/><stop offset="1" stop-color="#4f6fd8" stop-opacity="0"/></radialGradient><linearGradient id="eaP1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d1a3e"/><stop offset="1" stop-color="#e04b72"/></linearGradient><linearGradient id="eaP2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3f86"/><stop offset="1" stop-color="#1a2a5c"/></linearGradient><linearGradient id="eaFade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="eaM"><rect width="1320" height="260" fill="url(#eaFade)"/></mask><pattern id="eaGrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern></defs><rect width="1320" height="260" fill="#16244f"/><rect width="1320" height="260" fill="url(#eaGrid)" mask="url(#eaM)"/><g class="scn"><circle cx="1130" cy="70" r="190" fill="url(#eaG1)"/><circle cx="880" cy="250" r="170" fill="url(#eaG2)"/>
 <g transform="rotate(-9 1000 140)"><rect x="925" y="42" width="150" height="196" rx="14" fill="url(#eaP2)" stroke="#ffffff" stroke-opacity=".14"/><rect x="943" y="62" width="114" height="74" rx="8" fill="#3b5bb5" opacity=".55"/><circle cx="975" cy="96" r="16" fill="#f4b740" opacity=".9"/><rect x="943" y="152" width="90" height="9" rx="4.5" fill="#fff" opacity=".7"/><rect x="943" y="170" width="64" height="7" rx="3.5" fill="#fff" opacity=".35"/><rect x="943" y="204" width="48" height="18" rx="9" fill="#d6335f"/></g>
 <g transform="rotate(7 1160 130)"><rect x="1078" y="22" width="168" height="214" rx="16" fill="url(#eaP1)" stroke="#ffffff" stroke-opacity=".2"/><circle cx="1214" cy="62" r="26" fill="#f4b740"/><circle cx="1214" cy="62" r="40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><rect x="1098" y="118" width="118" height="12" rx="6" fill="#fff"/><rect x="1098" y="140" width="86" height="12" rx="6" fill="#fff" opacity=".85"/><rect x="1098" y="166" width="104" height="6" rx="3" fill="#fff" opacity=".45"/><rect x="1098" y="180" width="80" height="6" rx="3" fill="#fff" opacity=".45"/><rect x="1098" y="204" width="60" height="16" rx="8" fill="#16244f"/></g>
 <g fill="none" stroke="#e8eefc" stroke-width="2" stroke-linecap="round"><path d="M770 210 C820 120 880 230 930 150" stroke-opacity=".85"/><path d="M820 150 L770 210 M880 230 L930 150" stroke-opacity=".35" stroke-dasharray="4 5"/></g><g fill="#16244f" stroke="#e8eefc" stroke-width="2"><rect x="764" y="204" width="12" height="12" rx="2"/><rect x="924" y="144" width="12" height="12" rx="2" fill="#f4b740" stroke="#f4b740"/></g><g fill="#e8eefc" opacity=".6"><circle cx="820" cy="150" r="4"/><circle cx="880" cy="230" r="4"/></g><path d="M944 160 l0 26 l7 -6 l6 12 l5 -2 l-6 -12 l9 -1 z" fill="#fff" stroke="#16244f" stroke-width="1.5" stroke-linejoin="round"/>
 <g><circle cx="1278" cy="224" r="9" fill="#f4b740"/><circle cx="1278" cy="200" r="9" fill="#e04b72"/><circle cx="1278" cy="176" r="9" fill="#4f6fd8"/></g></g></svg></div>
   <div class="mst">${card("aktif","c1","layers","Total Desain Aktif",n(act))}${card("proses","c2","brush","Dalam Pengerjaan",n(prog))}${card("siap","c3","check","Selesai",n(siap))}${card("today","c4","cal","Deadline Hari Ini",n(today))}${card("proses","c5","alert","Lewat Deadline",n(late))}</div>
   <div class="mrow"><div class="mp"><h3>${msv("target")}Pekerjaan yang Perlu Ditindaklanjuti<button type="button" data-d="proses">Lihat Semua →</button></h3>${jobs}</div><div class="mp"><h3>${msv("folder")}Progres Desain per Kompetisi</h3>${pg}</div></div>
-  <div class="mrow"><div class="mp"><h3>${msv("cal")}Kalender Produksi<span class="mch"><button type="button" data-cal="-1">‹</button>${base.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}<button type="button" data-cal="1">›</button></span></h3><div class="mcal"><div class="cg">${cells}</div><div class="ag"><h4>Agenda Mendatang</h4>${ag}</div></div></div><div class="mp"><h3>${msv("pulse")}Aktivitas Terbaru</h3>${acHtml}</div></div>${lv}`);
+  <div class="mrow"><div class="mp"><h3>${msv("cal")}Kalender Produksi<span class="mch"><button type="button" data-cal="-1">‹</button>${base.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}<button type="button" data-cal="1">›</button></span></h3><div class="mcal"><div class="cg">${cells}</div><div class="ag"><h4>Agenda Mendatang</h4>${ag}</div></div></div><div class="mp"><h3>${msv("pulse")}Aktivitas Terbaru</h3>${acHtml}</div></div>`);
 }
 let clkT=null; const MDLOGO='<img class="plogo" src="logo-posi.png" alt="POSI">';
 function decorateWho(){
