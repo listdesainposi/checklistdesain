@@ -1372,6 +1372,31 @@ body:has(.login.show){padding:0!important;overflow:hidden}
 @media(max-width:900px){.lhero{grid-template-columns:1fr}.lcharts{grid-template-columns:1fr}.lsr{grid-template-columns:repeat(2,minmax(0,1fr))}.lsr label.w2{grid-column:span 2}}
 @media(max-width:560px){.lks{grid-template-columns:repeat(2,minmax(0,1fr))}.lbr{grid-template-columns:1fr auto}.lbr .lbt{grid-column:1/-1;grid-row:2}.lhv>b{font-size:34px}}
 @media(prefers-color-scheme:dark){.lk,.ltw,.lch{background:var(--card)}.lt tr.sub td{background:rgba(255,255,255,.03)}.lt tr.tot td{background:rgba(255,255,255,.06)}.lsr input,.lfil input[type=date],.lfil select{background:var(--field)}}
+/* ===== Profil saya ===== */
+.pfimg{position:relative;overflow:hidden;color:transparent!important}
+.pfimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.rd .who .edav,.r-admin .who .edav,.navprof .npt{cursor:pointer}
+.navprof .npt:hover b{text-decoration:underline}
+#navProfile .npp{display:block;width:100%;margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.1)!important;color:#fff!important;font:inherit;font-weight:700;font-size:13px;cursor:pointer;text-align:center;opacity:1!important}
+#navProfile .npp:hover{background:rgba(255,255,255,.18)!important}
+.pfm{position:fixed;inset:0;z-index:95;background:rgba(11,19,48,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pfm[hidden]{display:none!important}
+.pfbox{position:relative;background:var(--card,#fff);color:var(--ink);border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:0 0 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);box-sizing:border-box}
+.pfx{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.pfhd{display:flex;gap:18px;align-items:center;padding:26px 24px 22px;color:#fff;border-radius:22px 22px 0 0;background:radial-gradient(300px 200px at 95% 0%,rgba(214,51,95,.6),transparent 70%),linear-gradient(120deg,#0b1330,#22336e)}
+.pfav i{font-style:normal;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#9d1a3e,#e04b72);color:#fff;font-weight:800}
+.pfbig i{width:96px;height:96px;font-size:38px;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.pfid{min-width:0}.pfid h3{margin:0;font-size:22px;line-height:1.2}.pfid p{margin:4px 0 10px;color:rgba(225,231,250,.85);font-size:13.5px}
+.pfroles{display:flex;gap:6px;flex-wrap:wrap}.pfroles span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700}
+.pfroles span.on{background:#fff;color:#0b1330}
+.pfbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:18px 24px 0}
+.pfbtns .arm{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}
+.pfup{cursor:pointer}.pfmsg{font-size:12.5px;font-weight:700;color:var(--mute)}
+.pfbox>.dhint{padding:8px 24px 0;margin:0}
+.pfst{display:grid;gap:10px;padding:16px 24px 0}
+.pfsr{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.pfsr .emb{display:block}.pfsr b{display:block;font-size:14.5px}.pfsr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.pfsr .pfn{font-size:24px;font-weight:800;text-align:right}.pfsr .pfn small{font-size:11px;font-weight:700}
+@media(max-width:520px){.pfhd{flex-direction:column;text-align:center}.pfroles{justify-content:center}.pfbtns{justify-content:center}}
 </style>
 </head>
 <body>
@@ -1509,6 +1534,13 @@ body:has(.login.show){padding:0!important;overflow:hidden}
     </div>
     <div id="lBody"><div class="empty"><b>📈</b>Memuat data leads…</div></div>
   </div></section>
+  <div class="pfm" id="pfM" hidden><div class="pfbox" role="dialog" aria-modal="true" aria-labelledby="pfName">
+    <button type="button" class="pfx" id="pfX" aria-label="Tutup">×</button>
+    <div class="pfhd"><div class="pfav pfbig" id="pfAv"><i></i></div><div class="pfid"><h3 id="pfName"></h3><p id="pfUser"></p><div class="pfroles" id="pfRoles"></div></div></div>
+    <div class="pfbtns"><label class="btn pri pfup">Ganti foto<input type="file" id="pfFile" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn ghost" id="pfDel">Hapus foto</button><span class="pfmsg" id="pfMsg"></span></div>
+    <p class="dhint">Foto otomatis dipotong persegi lalu disimpan di Google Drive, di folder yang sama dengan referensi desain.</p>
+    <div class="pfst" id="pfSt"></div>
+  </div></div>
   <section id="badgeView"><div class="card">
     <h2><span>Lencana &amp; Penghargaan</span><button type="button" class="btn ghost" id="bRefresh" style="padding:8px 14px;font-size:13px">Muat ulang</button></h2>
     <div id="bMe"></div><div id="bTiers"></div><div id="bTeam"></div>
@@ -1582,7 +1614,7 @@ let state = { nama:"", tgl:"", wil:"", checked:{}, custom:[], notes:{}, files:{}
 let filter = "all", query = "";
 const PAGE_ROLE="admin";
 /* Tiga halaman saling terhubung: data sama (API_URL sama), sandi disimpan per peran */
-const PAGES={viewer:"https://mydesain.my.id",admin:"https://mydesain.my.id/editor",drafter:"https://mydesain.my.id/drafter"};
+const PAGES={viewer:"https://bgeditor.my.id",admin:"https://bgeditor.my.id/editor",drafter:"https://bgeditor.my.id/drafter"};
 const PK="cek-pass-"+PAGE_ROLE, UK="cek-user-"+PAGE_ROLE, NK="cek-nama-"+PAGE_ROLE;
 let role=PAGE_ROLE, pass="", user="", myNama="", poller=null;
 if(role!=="viewer"){ try{ pass=localStorage.getItem(PK)||""; user=localStorage.getItem(UK)||""; myNama=localStorage.getItem(NK)||""; }catch(e){} }
@@ -2409,7 +2441,7 @@ $("rowFile").addEventListener("change",async()=>{
 });
 /* ---------- form khusus SERTIFIKAT & PIAGAM ---------- */
 const CERT_JENIS=["Sertifikat","Piagam Penghargaan"];
-const CERT_UNTUK=["Peserta","Panitia","Guru Pembimbing","Sekolah Peduli Prestasi","Piagam Penghargaan Peserta dan Juara Umum"];
+const CERT_UNTUK=["Peserta","Panitia","Guru Pembimbing","Sekolah Peduli Prestasi","Piagam Peserta","Juara Umum"];
 const blankCert=()=>({jenis:"",untuk:"",no:"",jj:""}), blankTtd=()=>({img:"",n:"",jab:""});
 const fmtDN=s=>{ const d=dayOf(s); return d?d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""; };
 function buildCertForm(){
@@ -3372,6 +3404,55 @@ $("lBody").addEventListener("mousemove",e=>{ const t=e.target.closest("[data-tip
 $("lBody").addEventListener("mouseleave",()=>ltip.classList.remove("on"));
 // menu Leads: sinkron saat dibuka + tiap 60 detik
 { const sv0=setView; setView=function(v){ document.body.classList.remove("v-leads"); sv0(v); clearInterval(lPoll); lPoll=null; if(v==="leads"){ renderLeads(); loadLeads(); lPoll=setInterval(()=>{ if(!document.hidden) loadLeads(); },60000); } }; }
+
+/* ===================== PROFIL SAYA ===================== */
+// Lihat profil sendiri + ganti foto profil (Editor & Drafter). Foto disimpan di Google Drive lewat Apps Script action "profil".
+const PFK="pf_foto_";
+let PF={foto:"",u:""};
+const pfSrc=id=>String(id).startsWith("data:")?id:"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w400";
+function pfInit(){ if(PF.u===user) return; PF.u=user; try{ PF.foto=localStorage.getItem(PFK+user)||""; }catch(e){ PF.foto=""; }
+  if(user&&pass) api({action:"profil",op:"get"}).then(r=>{ pfSet(r.foto||""); }).catch(()=>{}); }
+function pfSet(id){ PF.foto=id||""; try{ if(PF.foto&&!PF.foto.startsWith("data:")) localStorage.setItem(PFK+user,PF.foto); else if(!PF.foto) localStorage.removeItem(PFK+user); }catch(e){} pfPaint(); }
+function pfPaint(){
+  const ini=String(myNama||cap(user)||"?").trim().charAt(0).toUpperCase();
+  document.querySelectorAll(".edav i,.npt i,#pfAv i").forEach(i=>{
+    if(!PF.foto){ i.classList.remove("pfimg"); i.textContent=ini; return; }
+    const src=pfSrc(PF.foto), im=i.querySelector("img"); if(im&&im.getAttribute("src")===src) return;
+    i.textContent=ini; const img=document.createElement("img"); img.alt=""; img.src=src; img.onerror=()=>{ img.remove(); i.classList.remove("pfimg"); }; i.appendChild(img); i.classList.add("pfimg"); });
+}
+function pfDecor(){
+  if(!user||role==="viewer") return; pfInit();
+  const av=document.querySelector("#who .edav"); if(av&&!av.dataset.pf){ av.dataset.pf=1; av.title="Lihat profil"; av.setAttribute("role","button"); av.tabIndex=0; av.addEventListener("click",pfOpen); av.addEventListener("keydown",e=>{ if(e.key==="Enter") pfOpen(); }); }
+  const card=$("navProfile"); if(card&&!card.querySelector(".npp")){ const t=card.querySelector(".npt"); if(t){ t.title="Lihat profil"; t.addEventListener("click",pfOpen); }
+    const b=document.createElement("button"); b.type="button"; b.className="npp"; b.textContent="Profil saya"; b.addEventListener("click",pfOpen); const o=card.querySelector(".npo"); if(o) card.insertBefore(b,o); else card.appendChild(b); }
+  pfPaint();
+}
+function pfStats(){
+  const mine=(typeof bst!=="undefined"&&bst||[]).filter(x=>x.user===user), RL={admin:"Editor",drafter:"Drafter"};
+  if(!mine.length) return `<p class="dhint">${typeof bst!=="undefined"&&bst?"Belum ada pencapaian.":"Memuat pencapaian…"}</p>`;
+  return mine.sort((a,b)=>a.role===role?-1:b.role===role?1:0).map(m=>{ const t=tierOf(m.count||0), nx=BADGE_T.find(v=>v>(m.count||0));
+    return `<div class="pfsr">${emblem(t,46)}<div><b>${esc(RL[m.role]||m.role)} · ${esc(badgeName(m.role,t))}</b><small>${(BADGE_BY[m.role]||[]).map(([k,l])=>`${esc(l)} ${(m.by||{})[k]||0}`).join(" · ")||"&nbsp;"}</small>${nx?`<small>${nx-(m.count||0)} lagi menuju lencana berikutnya</small>`:""}</div><div class="pfn">${m.count||0}<small>karya</small></div></div>`; }).join(""); }
+function pfFill(){
+  const RL={admin:"Editor",drafter:"Drafter"}, rs=[...new Set((typeof bst!=="undefined"&&bst||[]).filter(x=>x.user===user).map(x=>x.role).concat([role]))];
+  $("pfName").textContent=myNama||cap(user); $("pfUser").textContent="@"+user+" · Digital Marketing";
+  $("pfRoles").innerHTML=rs.map(r=>`<span class="${r===role?"on":""}">${esc(RL[r]||r)}${r===role?" · halaman ini":""}</span>`).join("");
+  $("pfDel").hidden=!PF.foto; $("pfSt").innerHTML=pfStats(); pfPaint(); }
+function pfOpen(){ if(!user) return; pfFill(); $("pfMsg").textContent=""; $("pfM").hidden=false; if(typeof bst!=="undefined"&&!bst&&typeof loadStats==="function"){ try{ Promise.resolve(loadStats(true)).then(()=>{ if(!$("pfM").hidden) pfFill(); }); }catch(e){} } }
+function pfClose(){ $("pfM").hidden=true; }
+function pfCrop(file){ return new Promise((ok,no)=>{ const fr=new FileReader(); fr.onerror=()=>no(new Error("file tidak bisa dibaca")); fr.onload=()=>{ const im=new Image(); im.onerror=()=>no(new Error("file bukan gambar")); im.onload=()=>{ const s=Math.min(im.width,im.height), c=document.createElement("canvas"); c.width=c.height=400; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,400,400); x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400); ok(c.toDataURL("image/jpeg",.86)); }; im.src=fr.result; }; fr.readAsDataURL(file); }); }
+$("pfX").addEventListener("click",pfClose);
+$("pfM").addEventListener("click",e=>{ if(e.target.id==="pfM") pfClose(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("pfM").hidden) pfClose(); });
+$("pfFile").addEventListener("change",e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  if(f.size>15e6){ toast("Foto terlalu besar (maks 15 MB)"); return; }
+  const msg=$("pfMsg"); msg.textContent="Mengunggah…"; let data="";
+  pfCrop(f).then(d=>{ data=d; const prev=PF.foto; PF.foto=d; pfPaint(); PF.foto=prev; return api({action:"profil",op:"set",data:d}); })
+    .then(r=>{ pfSet(r.foto||data); pfFill(); msg.textContent=""; toast("Foto profil diperbarui"); })
+    .catch(x=>{ pfPaint(); msg.textContent=""; toast("Gagal mengunggah foto: "+errMsg(x),4000); }); });
+$("pfDel").addEventListener("click",()=>{ const b=$("pfDel"); if(!b.classList.contains("arm")){ b.classList.add("arm"); b.textContent="Yakin? Klik lagi"; setTimeout(()=>{ b.classList.remove("arm"); b.textContent="Hapus foto"; },4000); return; }
+  b.disabled=true; api({action:"profil",op:"del"}).then(()=>{ pfSet(""); pfFill(); toast("Foto profil dihapus"); }).catch(x=>toast("Gagal menghapus: "+errMsg(x),3500)).finally(()=>{ b.disabled=false; b.classList.remove("arm"); b.textContent="Hapus foto"; }); });
+{ const dw0=decorateWho; decorateWho=function(){ dw0.apply(this,arguments); pfDecor(); }; }
+if($("navProfile")) pfDecor();
 
 load();
 $("nama").value=state.nama; $("tgl").value=state.tgl; setWil();
