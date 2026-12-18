@@ -1737,11 +1737,14 @@ function load(){
   state.history=dedupeHist(Array.isArray(state.history)?state.history:[]);
 }
 const apiReady = () => API_URL.startsWith("https://");
+// Cek ulang login sebelum mengeluarkan pengguna: "unauthorized" untuk satu aksi belum tentu sesi habis
+// (misalnya Apps Script belum di-deploy ke versi terbaru sehingga aksi baru ditolak). Hanya keluar kalau login memang gagal.
+function apiAuthOk(){ return fetch(API_URL,{method:"POST",body:JSON.stringify({pass,user,as:PAGE_ROLE,action:"login"})}).then(r=>r.json()).then(r=>!!(r&&r.ok)).catch(()=>true); }
 function api(body){
   if(PREVIEW) return previewApi(body);
   if(!apiReady()) return Promise.reject(new Error("API_URL belum diisi"));
   // string biasa = text/plain, tidak memicu preflight CORS (Apps Script tidak mendukung OPTIONS)
-  const payload=JSON.stringify(Object.assign({pass,user,as:PAGE_ROLE},body)); return fetch(API_URL,{method:"POST",body:payload,keepalive:payload.length<60000}).then(r=>r.json()).then(r=>{ if(!r.ok){ if(r.error==="unauthorized"&&(role==="admin"||role==="drafter")&&body.action!=="login"){ logout(LOGIN_PAGE); toast("Sesi berakhir, silakan masuk lagi"); } throw new Error(r.error||"gagal"); } return r; });
+  const payload=JSON.stringify(Object.assign({pass,user,as:PAGE_ROLE},body)); return fetch(API_URL,{method:"POST",body:payload,keepalive:payload.length<60000}).then(r=>r.json()).then(r=>{ if(!r.ok){ if(r.error==="unauthorized"&&(role==="admin"||role==="drafter")&&body.action!=="login"&&body.action!=="logout"){ return apiAuthOk().then(ok=>{ if(ok){ console.warn("Aksi ditolak server:",body.action); throw new Error("akses ditolak untuk \""+body.action+"\". Kemungkinan Apps Script belum di-deploy ke versi terbaru"); } logout(LOGIN_PAGE); toast("Sesi berakhir, silakan masuk lagi"); throw new Error("unauthorized"); }); } throw new Error(r.error||"gagal"); } return r; });
 }
 let syncTimer=null;
 function sendActive(){
