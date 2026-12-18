@@ -968,7 +968,7 @@ body.ro:not(.k-done) :is(#dashView>*,.sts>*,.cols .dbox,.vhead,.vstats>*,#events
 .lcust[hidden]{display:none}
 .lfil input[type=date],.lfil select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink)}
 .lperiod{font-size:13px;color:var(--mute);margin:0 0 12px}.lperiod b{color:var(--ink)}
-.ldup{color:#b45309;font-weight:700}.lnone{color:#b45309;font-weight:700}.lhv .lst.none{color:#cbd5e1;font-weight:600}.lpb.none i{width:0!important}
+.ldup{color:#b45309;font-weight:700}.lnone{color:#b45309;font-weight:700}#leadsView .card>h2 #lAddBtn{background:linear-gradient(135deg,#b3123f,#d6335f)!important;border-color:transparent!important;box-shadow:0 6px 16px -6px rgba(214,51,95,.7)}.lin{border-style:solid;border-color:rgba(214,51,95,.35);background:linear-gradient(180deg,rgba(214,51,95,.05),transparent 60%),var(--field)}.lin .drow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ldel{margin-left:auto;color:#b91c1c!important}.ldel.arm{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.lebtn{padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}.lebtn:hover{border-color:#d6335f;color:#b3123f}@media(prefers-color-scheme:dark){.lebtn{background:var(--field)}}.lhv .lst.none{color:#cbd5e1;font-weight:600}.lpb.none i{width:0!important}
 .lhero{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:14px}
 .lhv{border-radius:18px;padding:18px 20px;color:#fff;background:radial-gradient(240px 160px at 100% 0%,rgba(214,51,95,.55),transparent 70%),linear-gradient(130deg,#0b1330,#22336e)}
 .lhv>span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(225,231,250,.75)}
@@ -1145,13 +1145,21 @@ body.ro:not(.k-done) :is(#dashView>*,.sts>*,.cols .dbox,.vhead,.vstats>*,#events
     <div id="pList"></div>
   </div></section>
   <section id="leadsView"><div class="card lvcard">
-    <h2><span>Leads Monitoring</span><span class="dhd"><span class="lsync" id="lSync">Belum sinkron</span><button type="button" class="btn ghost" id="lRefresh">Refresh Data</button><button type="button" class="btn ghost" id="lSetBtn" hidden>Pengaturan</button></span></h2>
+    <h2><span>Leads Monitoring</span><span class="dhd"><span class="lsync" id="lSync">Belum sinkron</span><button type="button" class="btn pri" id="lAddBtn" hidden>+ Input leads</button><button type="button" class="btn ghost" id="lRefresh">Refresh Data</button><button type="button" class="btn ghost" id="lSetBtn" hidden>Pengaturan</button></span></h2>
     <form class="lset" id="lSet" hidden>
       <div class="lsg"><b>Target leads</b>
         <div class="lsr"><label>Online · Guru<input type="number" min="0" step="1" data-t="online|guru" placeholder="0"></label><label>Online · Siswa<input type="number" min="0" step="1" data-t="online|siswa" placeholder="0"></label><label>Luar Sumut · Guru<input type="number" min="0" step="1" data-t="luar|guru" placeholder="0"></label><label>Luar Sumut · Siswa<input type="number" min="0" step="1" data-t="luar|siswa" placeholder="0"></label></div></div>
       <div class="lsg"><b>Periode target</b><div class="lsr"><label>Tanggal awal<input type="date" id="lStart"></label><label>Tenggat<input type="date" id="lEnd"></label></div></div>
       <div class="lsg"><b>Sumber Google Spreadsheet</b><div class="lsr"><label class="w2">ID atau link spreadsheet (kosongkan = spreadsheet List Desain)<input type="text" id="lSs" placeholder="https://docs.google.com/spreadsheets/d/…"></label><label>Nama tab<input type="text" id="lTab" placeholder="Leads"></label></div><p class="dhint" id="lSrc"></p></div>
       <div class="drow"><button type="submit" class="btn pri" id="lSave">Simpan pengaturan</button><button type="button" class="btn ghost" id="lCancel">Tutup</button></div>
+    </form>
+    <form class="lset lin" id="lIn" hidden>
+      <div class="lsg"><b id="lInT">Input leads harian</b>
+        <div class="lsr"><label>Tanggal<input type="date" id="lInD" required></label><label class="w2">Keterangan (opsional)<input type="text" id="lInK" maxlength="500" placeholder="Contoh: hasil webinar, iklan Instagram"></label></div></div>
+      <div class="lsg"><b>Jumlah leads</b>
+        <div class="lsr"><label>Online · Guru<input type="number" min="0" step="1" data-n="online|guru" placeholder="0"></label><label>Online · Siswa<input type="number" min="0" step="1" data-n="online|siswa" placeholder="0"></label><label>Luar Sumut · Guru<input type="number" min="0" step="1" data-n="luar|guru" placeholder="0"></label><label>Luar Sumut · Siswa<input type="number" min="0" step="1" data-n="luar|siswa" placeholder="0"></label></div>
+        <p class="dhint" id="lInH"></p></div>
+      <div class="drow"><button type="submit" class="btn pri" id="lInS">Simpan leads</button><button type="button" class="btn ghost" id="lInC">Tutup</button><button type="button" class="btn ghost ldel" id="lInX" hidden>Hapus tanggal ini</button></div>
     </form>
     <div class="lfil" id="lFil">
       <div class="lrange" role="group" aria-label="Rentang waktu"><button type="button" data-r="period" class="on">Periode target</button><button type="button" data-r="day">Harian</button><button type="button" data-r="week">Mingguan</button><button type="button" data-r="month">Bulanan</button><button type="button" data-r="custom">Rentang</button></div>
@@ -2690,7 +2698,7 @@ function lPick(){ const s=$("lSeg").value, k=$("lKat").value; return LKEYS.filte
 function lStatus(pct,pace){ if(pct>=pace-0.0001) return ["ok","Sesuai target"]; if(pct>=pace*0.8) return ["warn","Sedikit tertinggal"]; return ["bad","Tertinggal"]; }
 function renderLeads(){
   const box=$("lBody"); if(!box) return;
-  const canSet=role==="drafter"; $("lSetBtn").hidden=!canSet; // hanya Drafter yang bisa mengatur; Editor dan User Biasa hanya melihat
+  const canSet=role==="drafter"; $("lSetBtn").hidden=!canSet; $("lAddBtn").hidden=!canSet; // hanya Drafter yang bisa mengatur; Editor dan User Biasa hanya melihat
   if(!LD){ lPut(box, lErr?`<div class="empty"><b>⚠️</b>Gagal memuat data leads: ${esc(lErr)}</div>`:`<div class="empty"><b>📈</b>Memuat data leads…</div>`); return; }
   const td=wibIso(), keys=lPick(), ks=new Set(keys), cfg0=LD.cfg, noP=!cfg0.start||!cfg0.end||cfg0.end<cfg0.start;
   const d0=LD.rows.reduce((m,r)=>r.t<m?r.t:m,td.slice(0,8)+"01"), cfg=noP?Object.assign({},cfg0,{start:d0,end:td}):cfg0;
@@ -2732,8 +2740,8 @@ function renderLeads(){
   // riwayat per tanggal
   const hist=[...new Set(rows.filter(inR).map(r=>r.t))].sort().reverse();
   const cell=(d,k)=>rows.filter(r=>r.t===d&&r.s+"|"+r.k===k).reduce((a,r)=>a+r.n,0);
-  html+=`<h3 class="mh">Riwayat perolehan leads</h3>${hist.length?`<div class="ltw"><table class="lt lh"><thead><tr><th>Tanggal</th>${keys.map(k=>`<th>${LSEG[k.split("|")[0]]} ${LKAT[k.split("|")[1]]}</th>`).join("")}<th>Total</th></tr></thead><tbody>${hist.slice(0,120).map(d=>`<tr><td>${esc(dLong(d))}</td>${keys.map(k=>`<td>${nf(cell(d,k))}</td>`).join("")}<td><b>${nf(perDay[d]||0)}</b></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><b>🗓️</b>Belum ada leads di rentang ini.</div>`}
-  <p class="dhint">Sumber: <a href="${esc(LD.sumber.url)}" target="_blank" rel="noopener">${esc(LD.sumber.nama)} › tab ${esc(LD.sumber.tab)}</a>. Tambah atau ubah data langsung di Spreadsheet, website ikut memperbarui dalam 60 detik.</p>`;
+  html+=`<h3 class="mh">Riwayat perolehan leads</h3>${hist.length?`<div class="ltw"><table class="lt lh"><thead><tr><th>Tanggal</th>${keys.map(k=>`<th>${LSEG[k.split("|")[0]]} ${LKAT[k.split("|")[1]]}</th>`).join("")}<th>Total</th>${canSet?"<th></th>":""}</tr></thead><tbody>${hist.slice(0,120).map(d=>`<tr><td>${esc(dLong(d))}</td>${keys.map(k=>`<td>${nf(cell(d,k))}</td>`).join("")}<td><b>${nf(perDay[d]||0)}</b></td>${canSet?`<td><button type="button" class="lebtn" data-ed="${d}">Ubah</button></td>`:""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty"><b>🗓️</b>Belum ada leads di rentang ini.${canSet?" Klik <b>+ Input leads</b> untuk menambah.":""}</div>`}
+  <p class="dhint">Sumber: <a href="${esc(LD.sumber.url)}" target="_blank" rel="noopener">${esc(LD.sumber.nama)} › tab ${esc(LD.sumber.tab)}</a>. ${canSet?"Tambah atau ubah lewat tombol <b>+ Input leads</b>, atau langsung di Spreadsheet.":"Data diisi oleh Drafter."} Website ikut memperbarui dalam 60 detik.</p>`;
   lPut(box,html);
 }
 function lBars(days,perDay){
@@ -2770,7 +2778,27 @@ function lNice(mx){ if(mx<4) return {max:4,step:1}; const p=Math.pow(10,Math.flo
 function lGrid(W,P,ih,y){ let s=""; for(let v=0; v<=y.max+1e-9; v+=y.step){ const yy=P.t+ih-v/y.max*ih; s+=`<line class="lgrid" x1="${P.l}" x2="${W-P.r}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text class="lax" x="${P.l-6}" y="${(yy+4).toFixed(1)}" text-anchor="end">${v>=1e6?(v/1e6).toLocaleString("id-ID")+" jt":v>=1e3?(v/1e3).toLocaleString("id-ID")+" rb":nf(v)}</text>`; } return s; }
 function lFillSet(){ const c=LD&&LD.cfg; if(!c) return; document.querySelectorAll("#lSet [data-t]").forEach(i=>i.value=+c.target[i.dataset.t]||""); $("lStart").value=c.start||""; $("lEnd").value=c.end||""; $("lSs").value=c.ssId||""; $("lTab").value=c.tab||"Leads"; $("lSrc").innerHTML=LD.sumber?`Sumber sekarang: <a href="${esc(LD.sumber.url)}" target="_blank" rel="noopener">${esc(LD.sumber.nama)} › ${esc(LD.sumber.tab)}</a>`:""; }
 $("lRefresh").addEventListener("click",()=>loadLeads(true));
-$("lSetBtn").addEventListener("click",()=>{ const f=$("lSet"); f.hidden=!f.hidden; if(!f.hidden) lFillSet(); });
+// Input leads dari website (khusus Drafter): tambah, ubah, hapus per tanggal. Tersimpan ke tab Leads di Spreadsheet.
+let lEd=null, lXt=null;
+const LIN_HINT="Kosongkan kolom yang belum ada datanya. Data langsung tersimpan ke tab Leads di Spreadsheet.";
+function lDayVals(t){ const o={}; (LD&&LD.rows||[]).forEach(r=>{ if(r.t===t){ o[r.s+"|"+r.k]=r.n; if(r.ket) o.ket=r.ket; } }); return o; }
+function lFillIn(d){ const v=lDayVals(d), has=LKEYS.some(k=>k in v); document.querySelectorAll("#lIn [data-n]").forEach(i=>i.value=i.dataset.n in v?v[i.dataset.n]:""); $("lInK").value=v.ket||""; $("lInH").textContent=has&&!lEd?"Tanggal ini sudah ada datanya. Angka yang disimpan akan menggantikan data lama.":LIN_HINT; }
+function lXarm(on){ clearTimeout(lXt); const b=$("lInX"); b.classList.toggle("arm",on); b.textContent=on?"Yakin? Klik lagi untuk hapus":"Hapus tanggal ini"; if(on) lXt=setTimeout(()=>lXarm(false),4000); }
+function lOpenIn(t){ if(role!=="drafter") return; const f=$("lIn"); $("lSet").hidden=true; f.hidden=false; lEd=t||null; $("lInD").value=t||wibIso(); lFillIn($("lInD").value); $("lInT").textContent=t?"Ubah leads · "+dLong(t):"Input leads harian"; $("lInX").hidden=!t; lXarm(false); f.scrollIntoView({behavior:"smooth",block:"nearest"}); (f.querySelector("[data-n]")).focus({preventScroll:true}); }
+function lSendIn(lead,msg){ const s=$("lInS"), x=$("lInX"); s.disabled=x.disabled=true; s.textContent="Menyimpan…";
+  return api({action:"leads_save",lead}).then(r=>{ if(r&&Array.isArray(r.rows)&&r.cfg){ LD=r; LD.at=new Date(); lErr=""; renderLeads(); } else loadLeads(); toast(msg); $("lIn").hidden=true; lEd=null; })
+    .catch(e=>toast("Gagal menyimpan: "+errMsg(e),3500)).finally(()=>{ s.disabled=x.disabled=false; s.textContent="Simpan leads"; lXarm(false); }); }
+$("lAddBtn").addEventListener("click",()=>{ const f=$("lIn"); if(!f.hidden&&!lEd){ f.hidden=true; return; } lOpenIn(null); });
+$("lInC").addEventListener("click",()=>{ $("lIn").hidden=true; lEd=null; });
+$("lInD").addEventListener("change",()=>{ if(!lEd) lFillIn($("lInD").value); });
+$("lIn").addEventListener("submit",e=>{ e.preventDefault(); const t=$("lInD").value; if(!t){ toast("Pilih tanggal dulu"); return; }
+  const n={}; let any=false; document.querySelectorAll("#lIn [data-n]").forEach(i=>{ const v=i.value.trim(); n[i.dataset.n]=v===""?null:Math.max(0,Math.round(+v)||0); if(v!=="") any=true; });
+  if(!any&&!lEd){ toast("Isi minimal satu jumlah leads"); return; }
+  lSendIn({t,old:lEd||t,n,ket:$("lInK").value.trim()}, lEd?"Leads diperbarui":"Leads tersimpan"); });
+$("lInX").addEventListener("click",()=>{ if(!lEd) return; if(!$("lInX").classList.contains("arm")){ lXarm(true); return; } lSendIn({t:lEd,old:lEd,hapus:true},"Leads "+dShort(lEd)+" dihapus"); });
+$("lBody").addEventListener("click",e=>{ const b=e.target.closest("[data-ed]"); if(b) lOpenIn(b.dataset.ed); });
+
+$("lSetBtn").addEventListener("click",()=>{ $("lIn").hidden=true; const f=$("lSet"); f.hidden=!f.hidden; if(!f.hidden) lFillSet(); });
 $("lCancel").addEventListener("click",()=>{ $("lSet").hidden=true; });
 $("lSet").addEventListener("submit",e=>{ e.preventDefault();
   const t={}; document.querySelectorAll("#lSet [data-t]").forEach(i=>t[i.dataset.t]=+i.value||0);
