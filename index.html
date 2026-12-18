@@ -683,7 +683,10 @@ body.ro{
       linear-gradient(180deg,#121d42,#0b1330) !important;
     border-right:0 !important;box-shadow:10px 0 40px -24px rgba(11,19,48,.8) !important}
   .ro .nav:after{display:none}
-  .ro .sidelogo{background:#fff;border-radius:16px;padding:12px 14px;margin:0 2px 26px;box-shadow:0 10px 26px -14px rgba(0,0,0,.6)}
+  .ro .sidelogo{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:none;padding:6px 0 22px;margin:0 4px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .ro .sidelogo .mlogo{justify-content:center}
+  .ro .sidelogo .plogo{max-width:150px!important;margin:0 auto}
+  .ro .sidelogo:after{content:"Workspace Digital Marketing";font-size:10.5px;font-weight:700;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:rgba(220,226,250,.75)}
   .ro .sidelogo .plogo{max-width:none}
   .ro .nav>button{color:rgba(230,235,255,.78)!important;transition:background .2s,color .2s,transform .2s}
   .ro .nav>button:hover{background:rgba(255,255,255,.08)!important;color:#fff!important;transform:translateX(3px)}
@@ -816,7 +819,7 @@ body.ro{
 @keyframes kShine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
 @keyframes kPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
 @keyframes kFlow{to{background-position:-200% 0}}
-.ro #dashView>*,.ro .sts>*,.ro .cols .dbox,.ro .vhead,.ro .vstats>*,.ro #events>*,.ro #drafView .card,.ro #planView .card{animation:kUp .55s cubic-bezier(.2,.8,.2,1) both}
+body.ro:not(.k-done) :is(#dashView>*,.sts>*,.cols .dbox,.vhead,.vstats>*,#events>*,#drafView .card,#planView .card){animation:kUp .55s cubic-bezier(.2,.8,.2,1) both}
 .ro .sts>*:nth-child(2){animation-delay:.06s}.ro .sts>*:nth-child(3){animation-delay:.12s}.ro .sts>*:nth-child(4){animation-delay:.18s}
 .ro .cols .a2,.ro .cols .a3{animation-delay:.12s}.ro .cols .a4,.ro .cols .a5{animation-delay:.2s}
 .ro .vstats>*:nth-child(2){animation-delay:.06s}.ro .vstats>*:nth-child(3){animation-delay:.12s}
@@ -2488,6 +2491,8 @@ function calBox(){
   return `<div class="dbox a5"><h3>${DI.cal}Kalender Olimpiade</h3><div class="calh"><button type="button" data-d="calp" aria-label="Bulan sebelumnya">‹</button><b>${MON[calM]} ${calY}</b><button type="button" data-d="calx" aria-label="Bulan berikutnya">›</button></div><div class="calw">${["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<span>${x}</span>`).join("")}</div><div class="calg">${cells}</div>${list}</div>`;
 }
 function salam(){ const h=+new Date().toLocaleString("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false})%24; return h<11?"SELAMAT PAGI":h<15?"SELAMAT SIANG":h<18?"SELAMAT SORE":"SELAMAT MALAM"; }
+let dashLast="";
+function refreshCal(){ const o=$("dashView").querySelector(".a5"); if(!o){ renderDash(); return; } o.outerHTML=calBox(); dashLast=""; }
 function renderDash(){
   if(role!=="viewer") return;
   const t=new Date(); t.setHours(0,0,0,0);
@@ -2506,13 +2511,14 @@ function renderDash(){
   const leg=(l,c,v)=>`<div style="--k:${c}"><span>${l}</span><b>${n(v)}</b></div>`;
   const ups=latest();
   const open=!!document.querySelector("#dashView .team .go[hidden]");
-  $("dashView").innerHTML=`<div class="dtop">${LOGO}<span>${DI.cal}${esc(wibDate())}</span><span>${DI.clock}<time id="dclock">${wibTime()}</time></span></div>
+  const dashHtml=`<div class="dtop">${LOGO}<span>${DI.cal}${esc(wibDate())}</span><span>${DI.clock}<time id="dclock">${wibTime()}</time></span></div>
   <div class="ban"><div class="tx"><small>${salam()}</small><h1>Selamat Datang di <em>MyDesain!</em></h1><p>Pusat informasi dan kebutuhan desain kompetisi dalam satu platform.</p><div class="bsum"><button type="button" data-d="home">${DI.cal}<b>${bulanIni}</b> olimpiade bulan ini</button><button type="button" data-d="proses">${DI.clock}<b>${n(cnt("proses"))}</b> desain dalam pengerjaan</button></div></div>${ART}</div>
   <div class="sts">${sc("home","c1","Kompetisi Aktif","trophy",aktif.length)}${sc("siap","c2","Desain Tersedia","image",n(cnt("siap")))}${sc("proses","c3","Dalam Pengerjaan","clock",n(cnt("proses")))}${sc("home","c4","Kompetisi Mendatang","cal",mendatang.length)}</div>
   <div class="cols"><div class="cl"><div class="dbox a1"><h3>${DI.bolt}Akses Cepat</h3><div class="dquick">${q("home","Persiapan Event","list")}${q("draf","List Desain","pal")}${q("plan","Content Plan","cal")}</div></div>
   <div class="dbox a3"><h3>${DI.chart}Progress Persiapan Desain</h3><div class="pbar"><div><i style="width:${ok?pct:0}%"></i></div><b>${ok?pct+"%":"…"}</b></div><p class="pcap">Total kebutuhan desain seluruh kompetisi</p><div class="leg">${leg("Selesai","#218a43",g.s)}${leg("Proses","#2f7de1",g.p)}${leg("Review","#eaa615",g.rv)}${leg("Revisi","#c0294a",g.rs)}</div></div>
   <div class="dbox a4"><h3>${DI.horn}Pembaruan Terbaru<button type="button" data-d="draf">Lihat Semua →</button></h3><div class="upl">${ups.map(u=>`<button type="button" class="up" data-d="up" data-k="${u.k}" data-id="${u.id}"><i class="${u.c}" ></i><div><strong>${esc(u.title)}</strong><small>${u.sub}</small></div><time>${whenTxt(u.t)}</time></button>`).join("")||`<p class="pcap">${ok?"Belum ada pembaruan.":"Memuat pembaruan…"}</p>`}</div></div></div><div class="cl"><div class="dbox a2"><h3>${DI.cal}Kompetisi Terdekat</h3>${next.slice(0,2).map(e=>{ const d=evDate(e); return `<button type="button" class="dev" data-d="ev" data-id="${e.id}"><span class="dd"><b>${String(d.getDate()).padStart(2,"0")}</b><span>${MON[d.getMonth()].slice(0,3).toUpperCase()}</span></span><div><strong>${esc(e.nama||"Tanpa nama")}</strong><small>${esc(fmtDate(d))}</small></div></button>`; }).join("")||'<p class="pcap">Belum ada kompetisi terdekat.</p>'}</div>${calBox()}</div></div>
   ${teamBox("inline")}`;
+  if(dashHtml===dashLast&&$("dashView").firstChild) return; dashLast=dashHtml; $("dashView").innerHTML=dashHtml;
   $("dashView").querySelectorAll(".up i").forEach((el,i)=>{ el.innerHTML=DI[ups[i].ic]; });
   if(open){ const go=$("dashView").querySelector(".team .go"); go.hidden=true; go.nextElementSibling.hidden=false; }
 }
@@ -2528,9 +2534,9 @@ $("dashView").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-d]"); if(!b) return;
   const k=b.dataset.d;
   if(k==="ev") showEvent(+b.dataset.id);
-  else if(k==="cday"){ const d=+b.dataset.day; calSel=calSel===d?0:d; renderDash(); }
-  else if(k==="call"){ calSel=0; renderDash(); }
-  else if(k==="calp"||k==="calx"){ calSel=0; calM+=k==="calx"?1:-1; if(calM<0){ calM=11; calY--; } else if(calM>11){ calM=0; calY++; } renderDash(); }
+  else if(k==="cday"){ const d=+b.dataset.day; calSel=calSel===d?0:d; refreshCal(); }
+  else if(k==="call"){ calSel=0; refreshCal(); }
+  else if(k==="calp"||k==="calx"){ calSel=0; calM+=k==="calx"?1:-1; if(calM<0){ calM=11; calY--; } else if(calM>11){ calM=0; calY++; } refreshCal(); }
   else if(k==="prep") openPrep();
   else if(k==="up"){ const id=+b.dataset.id; if(b.dataset.k==="plan"){ const p=plans.find(z=>z.id===id); if(p) goPlan(p); } else { const d=drafs.find(z=>z.id===id); if(d) goDesain(d); } }
   else if(k==="siap"||k==="proses"){ $("dq").value=""; $("dFilter").value=""; typeFilter=""; $("dStat").value=k; setView("draf"); }
@@ -2541,6 +2547,7 @@ load();
 $("nama").value=state.nama; $("tgl").value=state.tgl;
 if(needLogin()){ document.body.classList.add("r-wait"); $("who").innerHTML=""; askPw(); }
 else{ applyRole(); pull(); }
+setTimeout(()=>document.body.classList.add("k-done"),1400);
 </script>
 </body>
 </html>
