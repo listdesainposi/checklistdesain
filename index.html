@@ -3066,7 +3066,7 @@ html.dk{color-scheme:dark}
 body{--xo-m:#9b1b3b;--xo-m2:#d6335f;--xo-n:#18274f;--xo-n2:#24366b}
 
 /* --- logo kiri atas: tampil apa adanya, tanpa tulisan / garis / kotak tambahan --- */
-html body #nav .brand>span,html body #nav .brand>small{display:none!important}
+html body #nav .brand>span:not(.xo-cap),html body #nav .brand>small{display:none!important}
 html body #nav .brand,html body #nav .sidelogo{border:0!important;background:none!important;box-shadow:none!important}
 .sidelogo:after,.sidelogo:before,.nav .brand:after,.nav .brand:before{content:none!important;display:none!important}
 .sidelogo,.nav .brand,.mlogo,.edlogo{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
@@ -3211,13 +3211,13 @@ html.dk .xo-paper-w{background:#070b17}
 .xo-vm button svg,#pMode .mc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #pMode .mc{display:inline-flex;align-items:center;gap:7px}
 .xo-vm button.on{background:var(--card);color:#9b1b3b;box-shadow:0 2px 8px -3px rgba(15,23,51,.3)}
-#dList.xo-lm,.card:has(#pMode .mc[data-m="list"].on) #pList{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-#dList.xo-lm .dc.pcx,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,1.6fr);column-gap:18px;align-items:center;cursor:default}
-#dList.xo-lm .dc.pcx>.pdet,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx>.pdet{display:block!important;grid-column:1/-1}
-#dList.xo-lm .dc.pcx>.top,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx>.top{grid-column:1/-1}
-#dList.xo-lm .pchev,.card:has(#pMode .mc[data-m="list"].on) #pList .pchev{display:none!important}
-@media(max-width:760px){#dList.xo-lm .dc.pcx,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx{grid-template-columns:minmax(0,1fr)}}
-
+#dList.xo-lm,.card:has(#pMode .mc[data-m="list"].on) #pList{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+#dList.xo-lm .dc.pcx,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx{display:block!important;padding:12px 16px!important;cursor:pointer}
+#dList.xo-lm .dc.pcx:not(.open)>:not(.top),.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx:not(.open)>:not(.top){display:none!important}
+#dList.xo-lm .dc.pcx:not(.open) .top small,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx:not(.open) .top small{display:none!important}
+#dList.xo-lm .dc.pcx:not(.open) .dic,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx:not(.open) .dic{width:32px!important;height:32px!important;font-size:11px!important}
+#dList.xo-lm .dc.pcx.open,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx.open{cursor:default}
+#dList.xo-lm .dc.pcx:hover,.card:has(#pMode .mc[data-m="list"].on) #pList .dc.pcx:hover{border-color:rgba(214,51,95,.35)}
 /* --- emoji di chat --- */
 .chf{position:relative}
 #xoEB{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--mute);display:grid;place-items:center;cursor:pointer;align-self:flex-end}
@@ -3260,6 +3260,12 @@ html.dk body :is(#nav,#xoSheet) .xo-th button.on{background:linear-gradient(135d
   .vstats .vs span{font-size:11px!important;line-height:1.25;display:block}
 }
 @media(max-width:520px){.dtools.t3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dtools select{min-width:0;text-overflow:ellipsis}}
+/* tulisan di bawah logo kiri atas (permintaan Syah) */
+html body .xo-cap{display:block!important;margin-top:-4px;font:700 10.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(220,226,250,.8);text-align:center;white-space:nowrap}
+html body #nav .brand,html body #nav .sidelogo{flex-direction:column!important;align-items:center!important}
+.dtop .mlogo,.edlogo{display:inline-flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0}
+html body .dtop .mlogo .xo-cap,html body .edlogo .xo-cap{margin-top:4px;font-size:7.5px;letter-spacing:.07em;color:var(--mute);text-align:left}
+html body .dtop .mlogo .xo-cap{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;margin-top:-6px!important;height:auto!important;min-height:0!important}
 
 /* XO: mode malam otomatis dari warna halaman */
 html.dk body{background:var(--bg);color:var(--ink)}
@@ -4060,11 +4066,11 @@ if(dl){
 const pm=g("pMode");
 if(pm){
   const c=pm.querySelector('[data-m="card"]'), t=pm.querySelector('[data-m="tbl"]');
-  if(c) c.innerHTML=sv(IC.grid)+"Kartu"; if(t) t.innerHTML=sv(IC.tbl)+"Tabel";
+  if(c) c.innerHTML=sv(IC.grid)+"Kartu"; if(t) t.remove();
   const l=document.createElement("button"); l.type="button"; l.className="mc"; l.dataset.m="list"; l.innerHTML=sv(IC.list)+"List";
   if(c) c.after(l); else pm.appendChild(l);
   pm.addEventListener("click",e=>{ const b=e.target.closest(".mc"); if(b) vmSet("p",b.dataset.m); });
-  const v0=vmGet("p"); if(v0==="list"||v0==="tbl"){ try{ planMode=v0; }catch(e){} pm.querySelectorAll(".mc").forEach(b=>b.classList.toggle("on",b.dataset.m===v0)); }
+  const v0=vmGet("p"); if(v0==="list"){ try{ planMode=v0; }catch(e){} pm.querySelectorAll(".mc").forEach(b=>b.classList.toggle("on",b.dataset.m===v0)); }
 }
 
 /* ---------- 7. Emoji di chat ---------- */
@@ -4088,6 +4094,16 @@ function emoInit(){ const f=g("chF"), t=g("chT"); if(!f||!t||g("xoEB")) return !
 if(TEAM){ let n=0; const iv=setInterval(()=>{ if(emoInit()||++n>600) clearInterval(iv); },1000); }
 
 thMark();
+})();
+/* ===== XO: logo kiri atas pakai file logo-kiri.png (apa adanya), jatuh ke logo-posi.png kalau belum diupload ===== */
+(function(){
+  const NEW="logo-kiri.png";
+  const fix=()=>document.querySelectorAll("img.plogo").forEach(i=>{ if(i.dataset.xk||i.closest(".lbrand,.login,.xo-paper,#xoDoc")) return; i.dataset.xk="1";
+    i.onerror=function(){ this.onerror=function(){ this.onerror=null; this.src="/logo-posi.png"; }; this.src="logo-posi.png"; }; i.src=NEW; });
+  const CAP="Workspace Digital Marketing";
+  const cap=()=>document.querySelectorAll("#nav .brand,#nav .sidelogo,.dtop .mlogo,.edlogo").forEach(c=>{ if(!c.querySelector(":scope>.xo-cap")) c.insertAdjacentHTML("beforeend",`<span class="xo-cap">${CAP}</span>`); });
+  const run=()=>{ fix(); cap(); };
+  run(); new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
 })();
 
 </script>
