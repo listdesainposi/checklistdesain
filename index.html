@@ -1238,7 +1238,7 @@ let state = { nama:"", tgl:"", checked:{}, custom:[], notes:{}, files:{}, histor
 let filter = "all", query = "";
 const PAGE_ROLE="viewer";
 /* Tiga halaman saling terhubung: data sama (API_URL sama), sandi disimpan per peran */
-const PAGES={viewer:"https://mydesain.my.id",admin:"https://mydesain.my.id/editor",drafter:"https://mydesain.my.id/drafter"};
+const PAGES={viewer:"https://bgeditor.my.id",admin:"https://bgeditor.my.id/editor",drafter:"https://bgeditor.my.id/drafter"};
 const PK="cek-pass-"+PAGE_ROLE;
 const UK="cek-user-"+PAGE_ROLE;
 let role=PAGE_ROLE, pass="", user="", poller=null;
@@ -2042,7 +2042,7 @@ $("rowFile").addEventListener("change",async()=>{
 });
 /* ---------- form khusus SERTIFIKAT & PIAGAM ---------- */
 const CERT_JENIS=["Sertifikat","Piagam Penghargaan"];
-const CERT_UNTUK=["Peserta","Panitia","Guru Pembimbing","Sekolah Peduli Prestasi","Piagam Penghargaan Peserta dan Juara Umum"];
+const CERT_UNTUK=["Peserta","Panitia","Guru Pembimbing","Sekolah Peduli Prestasi","Piagam Peserta","Juara Umum"];
 const blankCert=()=>({jenis:"",untuk:"",no:"",jj:""}), blankTtd=()=>({img:"",n:"",jab:""});
 const fmtDN=s=>{ const d=dayOf(s); return d?d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""; };
 function buildCertForm(){
