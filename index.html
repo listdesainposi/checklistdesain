@@ -1317,7 +1317,9 @@ function evGallery(u,items){
     return `<div class="ecard"><div class="ect"><b>${esc(n)}</b><span class="tag ${done?"ok":"no"}">${done?"Selesai":"Proses"}</span></div><div class="efiles">${normFiles(u.files[n]).map(f=>`<figure class="ef">${isImgF(f)?`<img src="${esc(thumbU(f.id,600))}" data-fid="${esc(f.id)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(n)}">`:`<a class="efi" href="${esc(viewU(f.id))}" target="_blank" rel="noopener noreferrer"><b>${esc(extOf(f))}</b><span>Buka</span></a>`}<figcaption><span class="efn" title="${esc(f.name)}">${esc(f.name)}</span><a class="dlf" href="${esc(dlU(f.id))}" target="_blank" rel="noopener noreferrer" title="Unduh ${esc(f.name)}">⬇ Unduh</a></figcaption></figure>`).join("")}</div></div>`;
   }).join("");
 }
-let evQ="", evReg="sumut";
+let evQ="", evReg="sumut", evLast="";
+const openDet=new Set(); // rincian event yang sedang dibuka, supaya tidak tertutup saat data diperbarui
+document.getElementById("events").addEventListener("toggle",e=>{ const d=e.target; if(d.tagName!=="DETAILS"||!d.dataset.ev) return; const id=+d.dataset.ev; if(d.open) openDet.add(id); else openDet.delete(id); },true);
 /* Sumut / Luar Sumut: dibaca dari nama event (nama kab/kota di Sumatera Utara) */
 const SUMUT_RX=new RegExp("\\b("+["SUMUT","SUMATERA UTARA","SUMATRA UTARA","MEDAN","BINJAI","TEBING ?TINGGI","PEMATANG ?SIANTAR","SIANTAR","TANJUNG ?BALAI","SIBOLGA","PADANG ?SID[IE]MPUAN","SIDIMPUAN","SIDEMPUAN","PSP","GUNUNG ?SITOLI","ASAHAN","BATU ?BARA","DAIRI","DELI ?SERDANG","DELI","HUMBAHAS","HUMBANG","HASUNDUTAN","KARO","LABUHAN ?BATU","LABUHANBATU","LABUSEL","LABURA","LANGKAT","MANDAILING","MADINA","NIAS","PADANG ?LAWAS","PALAS","PALUTA","PAKPAK","SAMOSIR","SERDANG ?BEDAGAI","SERGAI","SIMALUNGUN","TAPANULI","TAPSEL","TAPTENG","TAPUT","TOBA","TOBASA"].join("|")+")\\b");
 const regOf=e=>{ const w=e&&e.checked&&e.checked.__wil; return (w==="sumut"||w==="luar")?w:guessReg(e); };
@@ -1339,7 +1341,7 @@ function renderEvents(){
   const up=all.filter(e=>{const d=evDate(e);return d&&d>=today}).length;
   $("vstats").innerHTML=`<div class="vs v1"><i>📅</i><div><b>${all.length}</b><span>Total event</span></div></div><div class="vs v2"><i>🎯</i><div><b>${avg}%</b><span>Rata-rata kesiapan</span></div></div><div class="vs v3"><i>⚡</i><div><b>${up}</b><span>Event mendatang</span></div></div>`;
   const box=$("events");
-  if(!list.length){ box.innerHTML=`<div class="card empty"><b>📅</b>${evQ?"Tidak ada event yang cocok.":"Belum ada event "+(evReg==="sumut"?"Sumut":"luar Sumut")+" di "+esc(viewYear)+"."}</div>`; return; }
+  if(!list.length){ evLast=""; box.innerHTML=`<div class="card empty"><b>📅</b>${evQ?"Tidak ada event yang cocok.":"Belum ada event "+(evReg==="sumut"?"Sumut":"luar Sumut")+" di "+esc(viewYear)+"."}</div>`; return; }
   let cur="", out="";
   list.forEach(e=>{
     const d=evDate(e), mk=d?MON[d.getMonth()]+" "+d.getFullYear():"Tanpa tanggal";
@@ -1361,10 +1363,10 @@ function renderEvents(){
       <div class="bar"><i style="width:${e.percent}%;${e.percent===100?"background:var(--ok)":""}"></i></div>
       <div class="cnt"><span class="ok">✓ ${ok.length} selesai</span><span class="no">↻ ${no.length} proses</span>${na.length?`<span class="na">– ${na.length} tidak ada</span>`:""}<span class="upd">🗓 Diperbarui ${esc(e.savedAt)}</span></div>
       <div class="egal"${openEv.has(e.id)?"":" hidden"}>${evGallery(u,items)}</div>
-      <details><summary>Lihat rincian</summary>${grp("Selesai",ok,"ok")}${grp("Proses",no,"no")}${grp("Tidak ada di event ini",na,"na")}</details></div>
+      <details data-ev="${e.id}"><summary>Lihat rincian</summary>${grp("Selesai",ok,"ok")}${grp("Proses",no,"no")}${grp("Tidak ada di event ini",na,"na")}</details></div>
       <button type="button" class="evn evgo" data-ev="${e.id}" aria-label="Lihat hasil desain">›</button></article>`;
   });
-  box.innerHTML=out;
+  if(out!==evLast){ evLast=out; box.innerHTML=out; box.querySelectorAll("details[data-ev]").forEach(d=>{ if(openDet.has(+d.dataset.ev)) d.open=true; }); }
 }
 let viewYear=String(new Date().getFullYear());
 $("events").addEventListener("click",e=>{
@@ -1565,6 +1567,8 @@ function feedCard(d){
     ${d.link?docBlock(d):""}${d.video?videoHtml(d):""}${fotoBlock(d)}
     <div class="acts"><button data-a="gopl" data-pid="${d.id}">Buka di Content Plan</button><button data-a="copy">Salin link</button></div></div></div>`;
 }
+const syncOpen=box=>$(box).querySelectorAll(".dc.pcx").forEach(c=>c.classList.toggle("open",planOpen.has(+(c.dataset.pid||c.dataset.id))));
+const LH={d:"",p:""}; // HTML terakhir List Desain / Content Plan, supaya tidak digambar ulang kalau tidak berubah
 function renderDraf(){
   if(!role) return;
   $("dtitle").textContent=role==="drafter"?"Draf Desain":"List Desain";
@@ -1583,7 +1587,7 @@ function renderDraf(){
   $("dTypeBar").innerHTML=(tk.length>1||typeFilter)?`<button type="button" class="jchip${!typeFilter?" on":""}" data-t="">Semua (${base.length})</button>`+tk.map(k=>`<button type="button" class="jchip${nkey(k)===nkey(typeFilter)?" on":""}" data-t="${esc(k)}">${esc(k)} (${tc[k]})</button>`).join(""):"";
   const list=typeFilter?base.filter(d=>nkey(tkey(d))===nkey(typeFilter)):base;
   $("dcount").textContent=list.length;
-  if(!list.length){ $("dList").innerHTML=`<div class="empty"><b>✏️</b>${role==="admin"?"Belum ada draf dari Drafter.":role==="drafter"?"Belum ada draf. Tekan tombol “Buat draf” untuk menambah.":"Belum ada desain."}</div>`; return; }
+  if(!list.length){ LH.d=""; $("dList").innerHTML=`<div class="empty"><b>✏️</b>${role==="admin"?"Belum ada draf dari Drafter.":role==="drafter"?"Belum ada draf. Tekan tombol “Buat draf” untuk menambah.":"Belum ada desain."}</div>`; return; }
   let out="";
   const newest=ev=>Math.max(...list.filter(d=>nkey(d.event)===nkey(ev)).map(d=>Number(d.id)||0));
   uniqNames(list.map(d=>d.event)).sort((a,b)=>newest(b)-newest(a)||cmp(a,b)).forEach(ev=>{ // event dengan draf terbaru di atas
@@ -1598,7 +1602,7 @@ function renderDraf(){
         <div class="acts">${d.link?'<button data-a="copy">Salin link</button>':""}${(d.flyer||d.cert)?'<button data-a="copyb">Salin brief</button>':""}<span class="dronly" style="display:contents"><button data-a="edit">Edit</button><button class="del" data-a="del">Hapus</button></span></div></div></div>`;
     });
   });
-  $("dList").innerHTML=out;
+  { const k=out.replace(/ open(?=")/g,""); if(LH.d!==k){ $("dList").innerHTML=out; LH.d=k; } else syncOpen("dList"); }
 }
 function copyText(t){
   if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t);
@@ -2278,8 +2282,8 @@ function renderPlan(){
   const list=base.filter(p=>(!fDs||p.picDs===fDs)&&(!fSt||p.status===fSt)&&(fSiap!=="siap"||isSiap(p))&&(fSiap!=="belum"||isBelum(p))&&(!q||[p.judul,p.status,p.type,p.brand,p.platform,p.pillar,p.picCw,p.picDs,p.concept,p.caption,p.link].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(sm?rankOf(a,sm)-rankOf(b,sm):0)||dk(a).localeCompare(dk(b))||cmp(a.judul,b.judul));
   $("pcount").textContent=list.length;
-  if(!list.length){ $("pList").innerHTML=`<div class="empty"><b>🗓️</b>${plans.length?"Tidak ada konten yang cocok.":ed?"Belum ada content plan. Isi form di atas untuk menambah.":"Belum ada content plan."}</div>`; return; }
-  if(planMode==="tbl"){ $("pList").innerHTML=planTable(list,ed); return; }
+  if(!list.length){ LH.p=""; $("pList").innerHTML=`<div class="empty"><b>🗓️</b>${plans.length?"Tidak ada konten yang cocok.":ed?"Belum ada content plan. Isi form di atas untuk menambah.":"Belum ada content plan."}</div>`; return; }
+  if(planMode==="tbl"){ LH.p=""; $("pList").innerHTML=planTable(list,ed); return; }
   let cur="", out="";
   list.forEach(p=>{
     let mk;
@@ -2288,7 +2292,7 @@ function renderPlan(){
     if(mk!==cur){ cur=mk; out+=`<h3 class="mh">${esc(mk)}<span class="mhc">${list.filter(x=>{ if(sm) return RLABEL[isBelum(x)?0:isSiap(x)?1:2]===mk; const d=dayOf(x.upload||x.deadline||x.draft); return (d?MON[d.getMonth()]+" "+d.getFullYear():"Tanpa tanggal")===mk; }).length}</span></h3>`; }
     out+=planCard(p,ed);
   });
-  $("pList").innerHTML=out;
+  { const k=out.replace(/ open(?=")/g,""); if(LH.p!==k){ $("pList").innerHTML=out; LH.p=k; } else syncOpen("pList"); }
 }
 /* ---- baris link (URL File & Link hasil video) ---- */
 function lkAdd(box,v){
