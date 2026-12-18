@@ -1283,12 +1283,97 @@ body.rd:not(.k-done) :is(#flyerView .card,#certView .card){animation:kUp .55s cu
 .rd .nav .brand img.plogo{max-width:150px}
 .rd .nav [data-v=cert],.rd .nav [data-v=flyer]{display:flex!important}
 .rd .nav>button{padding-right:30px}
+
+/* ===== Leads Monitoring ===== */
+#leadsView{display:none}
+.v-leads #leadsView{display:block}
+.v-leads .hero,.v-leads .grid,.v-leads #confirmNew,.v-leads .evback,.v-leads #dashView,.v-leads #drafView,.v-leads #planView,.v-leads #badgeView,.v-leads #flyerView,.v-leads #certView{display:none!important}
+#leadsView .card>h2{margin:-20px -20px 18px;padding:20px 24px;border-radius:22px 22px 0 0;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:radial-gradient(300px 200px at 95% 0%,rgba(214,51,95,.6),transparent 70%),linear-gradient(120deg,#0b1330,#22336e)}
+#leadsView .dhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#leadsView .card>h2 .btn{padding:8px 14px;font-size:13px;background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important}
+.lsync{font-size:12.5px;font-weight:600;color:rgba(225,231,250,.8)}
+.lset{display:grid;gap:14px;padding:16px;margin:0 0 16px;border:1px dashed var(--line);border-radius:16px;background:var(--field)}
+.lset[hidden]{display:none}
+.lsg>b{display:block;font-size:13px;margin-bottom:8px}
+.lsr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lsr label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--mute)}
+.lsr label.w2{grid-column:span 3}
+.lsr input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+.lfil{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.lrange{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.lrange button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mute);padding:8px 12px;border-radius:9px;cursor:pointer}
+.lrange button.on{background:linear-gradient(120deg,#9d1a3e,#d6335f);color:#fff}
+.lcust{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.lcust[hidden]{display:none}
+.lfil input[type=date],.lfil select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink)}
+.lperiod{font-size:13px;color:var(--mute);margin:0 0 12px}.lperiod b{color:var(--ink)}
+.ldup{color:#b45309;font-weight:700}.lnone{color:#b45309;font-weight:700}.lhv .lst.none{color:#cbd5e1;font-weight:600}.lpb.none i{width:0!important}
+.lhero{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:14px}
+.lhv{border-radius:18px;padding:18px 20px;color:#fff;background:radial-gradient(240px 160px at 100% 0%,rgba(214,51,95,.55),transparent 70%),linear-gradient(130deg,#0b1330,#22336e)}
+.lhv>span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(225,231,250,.75)}
+.lhv>b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;margin:4px 0 10px}
+.lhv .lpb{background:rgba(255,255,255,.16)}
+.lst{display:block;margin-top:8px;font-size:12.5px;font-weight:700}
+.lhv .lst.ok{color:#86efac}.lhv .lst.warn{color:#fcd34d}.lhv .lst.bad{color:#fca5a5}
+.lpb{position:relative;height:10px;border-radius:99px;background:var(--field);overflow:visible}
+.lpb i{display:block;height:100%;border-radius:99px;min-width:2px}
+.lpb.ok i{background:#16a34a}.lpb.warn i{background:#f59e0b}.lpb.bad i{background:#dc2626}
+.lpb em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px rgba(11,19,48,.5)}
+.lpb.sm{height:8px;min-width:90px}
+.lks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lk{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;min-width:0}
+.lk span{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.lk b{display:block;font-size:22px;font-weight:800;color:var(--ink);margin:2px 0}
+.lk small{font-size:12px;color:var(--mute)}
+.lk.up small{color:#15803d;font-weight:700}.lk.down small{color:#b91c1c;font-weight:700}
+#leadsView .mh small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
+.ltw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+.lt{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.lt th{text-align:left;font-size:12px;font-weight:800;color:var(--mute);padding:11px 12px;background:var(--field);border-bottom:1px solid var(--line);white-space:nowrap}
+.lt td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.lt td:nth-child(n+3),.lt th:nth-child(n+3){text-align:right}
+.lt td:last-child{text-align:left}
+.lt tr.sub td{background:#f8f9fd;font-weight:700}
+.lt tr.tot td{background:#eef1fb;font-weight:800;border-bottom:0}
+.lt.lh td:not(:first-child),.lt.lh th:not(:first-child){text-align:right}
+.lt.lh td:first-child{text-align:left}
+.lcharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lch{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;min-width:0}
+.lch h4{font-size:14px;font-weight:800;margin:0 0 8px;color:var(--ink)}
+.lsvg{display:block;width:100%;height:auto}
+.lsvg .lgrid{stroke:#e5e8f2;stroke-width:1}
+.lsvg .lax{font-size:11px;fill:#6b7390}
+.lsvg .lbar{fill:#2f4a9e}.lsvg .lbar:hover{fill:#22336e}
+.lsvg .lline{fill:none;stroke:#2f4a9e;stroke-width:2.5;stroke-linejoin:round}
+.lsvg .ldot{fill:#2f4a9e;stroke:#fff;stroke-width:2}
+.lsvg .ltgt{stroke:#9aa3bd;stroke-width:2;stroke-dasharray:6 5}
+.lsvg .llab{font-size:12px;font-weight:700;fill:#6b7390}.lsvg .llab.b{fill:#141a33}
+.lsvg .lhit{fill:transparent}.lsvg .lhit:hover{fill:rgba(47,74,158,.08)}
+.lleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}
+.lleg i,.lspl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c1{background:#2f4a9e}.c2{background:#d6335f}.c0{background:#e5e8f2}.cg{background:#dfe3ef}.ct{background:repeating-linear-gradient(90deg,#9aa3bd 0 5px,transparent 5px 8px);height:3px!important;vertical-align:3px!important}
+.lbul{display:grid;gap:12px}
+.lbr{display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:10px;font-size:13px}
+.lbr span{font-weight:700;color:var(--ink)}.lbr b{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lbt{position:relative;height:14px;border-radius:4px;background:transparent}
+.lbt em{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#dfe3ef}
+.lbt i{position:absolute;left:0;top:3px;bottom:3px;border-radius:4px}
+.lsp{margin:4px 0 16px}
+.lspt{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.lspt span{color:var(--mute)}
+.lspb{display:flex;gap:2px;height:16px}
+.lspb i{display:block;height:100%;border-radius:4px}
+.lspl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12.5px;color:var(--mute);margin-top:6px}.lspl b{color:var(--ink)}
+.ltip{position:fixed;z-index:60;pointer-events:none;background:#0b1330;color:#fff;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:9px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:280px}
+.ltip.on{opacity:1;transform:none}
+@media(max-width:900px){.lhero{grid-template-columns:1fr}.lcharts{grid-template-columns:1fr}.lsr{grid-template-columns:repeat(2,minmax(0,1fr))}.lsr label.w2{grid-column:span 2}}
+@media(max-width:560px){.lks{grid-template-columns:repeat(2,minmax(0,1fr))}.lbr{grid-template-columns:1fr auto}.lbr .lbt{grid-column:1/-1;grid-row:2}.lhv>b{font-size:34px}}
+@media(prefers-color-scheme:dark){.lk,.ltw,.lch{background:var(--card)}.lt tr.sub td{background:rgba(255,255,255,.03)}.lt tr.tot td{background:rgba(255,255,255,.06)}.lsr input,.lfil input[type=date],.lfil select{background:var(--field)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="who" id="who"></div>
-  <div class="nav" id="nav"><div class="brand"><img class="plogo" src="logo-posi.jpg" alt="POSI - Pusat Olimpiade Sains Indonesia" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-posi.png'}else if(this.dataset.f==1){this.dataset.f=2;this.src='/logo-posi.png'}"><span>Workspace Digital Marketing</span></div><button data-v="home">Riwayat</button><button data-v="prep">Persiapan</button><button data-v="draf">List Desain</button><button data-v="flyer">Flyer</button><button data-v="cert">Sertifikat &amp; Piagam</button><button data-v="plan">Content Plan</button><button data-v="badge">Lencana</button></div>
+  <div class="nav" id="nav"><div class="brand"><img class="plogo" src="logo-posi.png" alt="POSI - Pusat Olimpiade Sains Indonesia" onerror="this.onerror=null;this.src='/logo-posi.png'"><span>Workspace Digital Marketing</span></div><button data-v="home">Riwayat</button><button data-v="prep">Persiapan</button><button data-v="draf">List Desain</button><button data-v="flyer">Flyer</button><button data-v="cert">Sertifikat &amp; Piagam</button><button data-v="plan">Content Plan</button><button data-v="leads">Leads</button><button data-v="badge">Lencana</button></div>
   <section class="hero">
     <div>
       <h1>Checklist Desain Kompetisi</h1>
@@ -1392,6 +1477,23 @@ body.rd:not(.k-done) :is(#flyerView .card,#certView .card){animation:kUp .55s cu
     <div id="pSum" class="psum"></div>
     <div id="pList"></div>
   </div></section>
+  <section id="leadsView"><div class="card lvcard">
+    <h2><span>Leads Monitoring</span><span class="dhd"><span class="lsync" id="lSync">Belum sinkron</span><button type="button" class="btn ghost" id="lRefresh">Refresh Data</button><button type="button" class="btn ghost" id="lSetBtn" hidden>Pengaturan</button></span></h2>
+    <form class="lset" id="lSet" hidden>
+      <div class="lsg"><b>Target leads</b>
+        <div class="lsr"><label>Online · Guru<input type="number" min="0" step="1" data-t="online|guru" placeholder="0"></label><label>Online · Siswa<input type="number" min="0" step="1" data-t="online|siswa" placeholder="0"></label><label>Luar Sumut · Guru<input type="number" min="0" step="1" data-t="luar|guru" placeholder="0"></label><label>Luar Sumut · Siswa<input type="number" min="0" step="1" data-t="luar|siswa" placeholder="0"></label></div></div>
+      <div class="lsg"><b>Periode target</b><div class="lsr"><label>Tanggal awal<input type="date" id="lStart"></label><label>Tenggat<input type="date" id="lEnd"></label></div></div>
+      <div class="lsg"><b>Sumber Google Spreadsheet</b><div class="lsr"><label class="w2">ID atau link spreadsheet (kosongkan = spreadsheet List Desain)<input type="text" id="lSs" placeholder="https://docs.google.com/spreadsheets/d/…"></label><label>Nama tab<input type="text" id="lTab" placeholder="Leads"></label></div><p class="dhint" id="lSrc"></p></div>
+      <div class="drow"><button type="submit" class="btn pri" id="lSave">Simpan pengaturan</button><button type="button" class="btn ghost" id="lCancel">Tutup</button></div>
+    </form>
+    <div class="lfil" id="lFil">
+      <div class="lrange" role="group" aria-label="Rentang waktu"><button type="button" data-r="period" class="on">Periode target</button><button type="button" data-r="day">Harian</button><button type="button" data-r="week">Mingguan</button><button type="button" data-r="month">Bulanan</button><button type="button" data-r="custom">Rentang</button></div>
+      <span class="lcust" id="lCust" hidden><input type="date" id="lFrom" aria-label="Dari tanggal"><span>s.d.</span><input type="date" id="lTo" aria-label="Sampai tanggal"></span>
+      <select id="lSeg" aria-label="Filter segmen"><option value="">Semua segmen</option><option value="online">Online</option><option value="luar">Luar Sumut</option></select>
+      <select id="lKat" aria-label="Filter kategori"><option value="">Semua kategori</option><option value="guru">Guru</option><option value="siswa">Siswa</option></select>
+    </div>
+    <div id="lBody"><div class="empty"><b>📈</b>Memuat data leads…</div></div>
+  </div></section>
   <section id="badgeView"><div class="card">
     <h2><span>Lencana &amp; Penghargaan</span><button type="button" class="btn ghost" id="bRefresh" style="padding:8px 14px;font-size:13px">Muat ulang</button></h2>
     <div id="bMe"></div><div id="bTiers"></div><div id="bTeam"></div>
@@ -1429,7 +1531,7 @@ body.rd:not(.k-done) :is(#flyerView .card,#certView .card){animation:kUp .55s cu
   </div>
 </div>
 <div class="login" id="login"><div class="lside" aria-hidden="true"><div class="lsx"><span class="lchip">WORKSPACE DIGITAL MARKETING</span><h1>Ruang kerja <em>Drafter</em></h1><p>Siapkan brief desain, flyer, sertifikat, dan content plan untuk tim desain dari satu tempat.</p><ul><li>Kirim brief desain ke Editor</li><li>Susun flyer dan sertifikat</li><li>Kumpulkan EXP dan lencana</li></ul></div><svg class="lart" viewBox="0 0 420 300"><defs><linearGradient id="lP1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d1a3e"/><stop offset="1" stop-color="#e04b72"/></linearGradient><linearGradient id="lP2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3f86"/><stop offset="1" stop-color="#1a2a5c"/></linearGradient></defs><g transform="rotate(-9 150 160)"><rect x="70" y="50" width="160" height="210" rx="16" fill="url(#lP2)" stroke="#fff" stroke-opacity=".16"/><rect x="90" y="72" width="120" height="80" rx="9" fill="#3b5bb5" opacity=".55"/><circle cx="124" cy="110" r="17" fill="#f4b740"/><rect x="90" y="170" width="96" height="10" rx="5" fill="#fff" opacity=".7"/><rect x="90" y="190" width="68" height="8" rx="4" fill="#fff" opacity=".35"/><rect x="90" y="224" width="52" height="20" rx="10" fill="#d6335f"/></g><g transform="rotate(7 300 150)"><rect x="215" y="30" width="176" height="226" rx="18" fill="url(#lP1)" stroke="#fff" stroke-opacity=".2"/><circle cx="356" cy="72" r="28" fill="#f4b740"/><rect x="236" y="132" width="124" height="13" rx="6.5" fill="#fff"/><rect x="236" y="155" width="90" height="13" rx="6.5" fill="#fff" opacity=".85"/><rect x="236" y="182" width="110" height="7" rx="3.5" fill="#fff" opacity=".45"/><rect x="236" y="197" width="84" height="7" rx="3.5" fill="#fff" opacity=".45"/><rect x="236" y="222" width="64" height="18" rx="9" fill="#16244f"/></g><path d="M258 214 l0 28 l7 -6 l6 12 l5 -2 l-6 -12 l9 -1 z" fill="#fff" stroke="#16244f" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="lbox">
-  <div class="lbrand"><img class="plogo" src="logo-posi.jpg" alt="POSI - Pusat Olimpiade Sains Indonesia" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-posi.png'}else if(this.dataset.f==1){this.dataset.f=2;this.src='/logo-posi.png'}"><small>Workspace Digital Marketing</small></div>
+  <div class="lbrand"><img class="plogo" src="logo-posi.png" alt="POSI - Pusat Olimpiade Sains Indonesia" onerror="this.onerror=null;this.src='/logo-posi.png'"><small>Workspace Digital Marketing</small></div>
   <h2>Masuk sebagai Drafter</h2>
   <p>Silakan masukkan username dan password Drafter.</p>
     <form id="adminForm" autocomplete="on">
@@ -2988,6 +3090,7 @@ $("bRefresh").addEventListener("click",()=>{ loadStats(); toast("Memuat ulang le
 $("who").addEventListener("click",e=>{ if(e.target.closest("#meBadge")) setView("badge"); });
 
 const MI={
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
  mega:'<path d="M3 10v4l11 5V5L3 10zM14 8a4 4 0 010 8M6 14l1 6h3l-1-5"/>',
  cert:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="M15.5 19.5L15 23l2-1 2 1-.5-3.5"/>',
  layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>',
@@ -3006,7 +3109,7 @@ const MI={
  trophy:'<path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6"/>'
 };
 const msv=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
-let clkT=null; const MDLOGO=document.querySelector("#nav .brand img.plogo").outerHTML;
+let clkT=null; const MDLOGO=document.querySelector(".lbrand img.plogo").outerHTML;
 function decorateWho(){
   const w=$("who"), f=w.firstElementChild; if(f) f.classList.add("edwho");
   const nm=esc(String(myNama||cap(user)).split(" ")[0]);
@@ -3022,7 +3125,7 @@ function decorateWho(){
     card.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ location.href=b.dataset.go; }));
     card.querySelector(".npo").addEventListener("click",logout); }
 }
-(function(){ const m={home:"hist",prep:"list",draf:"pal",flyer:"mega",cert:"cert",plan:"cal",badge:"trophy"}; document.querySelectorAll("#nav button[data-v]").forEach(b=>{ if(!b.querySelector(".ni")) b.innerHTML=`<span class="ni">${msv(m[b.dataset.v])}</span><span class="nl">${b.textContent}</span>`; }); })();
+(function(){ const m={home:"hist",prep:"list",draf:"pal",flyer:"mega",cert:"cert",plan:"cal",leads:"chart",badge:"trophy"}; document.querySelectorAll("#nav button[data-v]").forEach(b=>{ if(!b.querySelector(".ni")) b.innerHTML=`<span class="ni">${msv(m[b.dataset.v])}</span><span class="nl">${b.textContent}</span>`; }); })();
 let pending=PAGE_ROLE;
 function enter(r,pw,res){
   pass=pw||""; user=(res&&res.user)||user; myNama=(res&&res.nama)||cap(user);
@@ -3043,6 +3146,133 @@ function tryLogin(){
   }).catch(e=>{ pass=prevP; user=prevU; $("pwGo").disabled=false; $("lerr").textContent = e.message==="unauthorized"?"Username atau password salah.":e.message==="wrongrole"?"Akun ini bukan akun Drafter. Silakan masuk lewat halaman Editor.":e.message==="old"?"Apps Script belum diperbarui ke versi terbaru.":"Gagal terhubung ke server."; });
 }
 $("adminForm").addEventListener("submit",e=>{ e.preventDefault(); tryLogin(); });
+
+/* ===================== LEADS MONITORING ===================== */
+// Data dari tab "Leads" di Google Spreadsheet (lewat Apps Script action leads_get). Sinkron otomatis tiap 60 detik saat menu Leads dibuka.
+const LSEG={online:"Online",luar:"Luar Sumut"}, LKAT={guru:"Guru",siswa:"Siswa"}, LKEYS=["online|guru","online|siswa","luar|guru","luar|siswa"];
+const lPut=typeof putHTML==="function"?putHTML:(el,h)=>{ if(el.__lh!==h){ el.innerHTML=h; el.__lh=h; } };
+let LD=null, lPoll=null, lBusy=false, lRange="period", lErr="";
+const nf=n=>Number(Math.round(n)||0).toLocaleString("id-ID");
+const lpf=x=>(isFinite(x)?(Math.round(x*1000)/10).toLocaleString("id-ID",{maximumFractionDigits:1}):"0")+"%";
+const wibIso=(d=new Date())=>d.toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"});
+const addD=(iso,n)=>{ const d=new Date(iso+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const dDiff=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5);
+const dShort=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("id-ID",{day:"numeric",month:"short",timeZone:"UTC"});
+const dLong=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+function loadLeads(manual){
+  if(lBusy) return; lBusy=true; if(manual) $("lSync").textContent="Menyinkronkan…";
+  api({action:"leads_get"}).then(r=>{ if(!r||!Array.isArray(r.rows)||!r.cfg) throw new Error("Apps Script belum diperbarui ke versi dengan fitur Leads"); LD=r; lErr=""; LD.at=new Date(); renderLeads(); if(manual) toast("Data leads diperbarui"); })
+    .catch(e=>{ lErr=errMsg(e); renderLeads(); })
+    .finally(()=>{ lBusy=false; });
+}
+function lRangeOf(cfg,td){
+  if(lRange==="day") return [td,td];
+  if(lRange==="week"){ const wd=(new Date(td+"T00:00:00Z").getUTCDay()+6)%7; return [addD(td,-wd),td]; }
+  if(lRange==="month") return [td.slice(0,8)+"01",td];
+  if(lRange==="custom"){ const a=$("lFrom").value||cfg.start||td.slice(0,8)+"01", b=$("lTo").value||td; return a<=b?[a,b]:[b,a]; }
+  return [cfg.start, cfg.end<td?cfg.end:td];
+}
+function lPick(){ const s=$("lSeg").value, k=$("lKat").value; return LKEYS.filter(x=>(!s||x.startsWith(s+"|"))&&(!k||x.endsWith("|"+k))); }
+function lStatus(pct,pace){ if(pct>=pace-0.0001) return ["ok","Sesuai target"]; if(pct>=pace*0.8) return ["warn","Sedikit tertinggal"]; return ["bad","Tertinggal"]; }
+function renderLeads(){
+  const box=$("lBody"); if(!box) return;
+  const canSet=role==="drafter"; $("lSetBtn").hidden=!canSet; // hanya Drafter yang bisa mengatur; Editor dan User Biasa hanya melihat
+  if(!LD){ lPut(box, lErr?`<div class="empty"><b>⚠️</b>Gagal memuat data leads: ${esc(lErr)}</div>`:`<div class="empty"><b>📈</b>Memuat data leads…</div>`); return; }
+  const td=wibIso(), keys=lPick(), ks=new Set(keys), cfg0=LD.cfg, noP=!cfg0.start||!cfg0.end||cfg0.end<cfg0.start;
+  const d0=LD.rows.reduce((m,r)=>r.t<m?r.t:m,td.slice(0,8)+"01"), cfg=noP?Object.assign({},cfg0,{start:d0,end:td}):cfg0;
+  $("lSync").textContent=(lErr?"Gagal sinkron · ":"")+"Sinkron terakhir "+LD.at.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).replace(".",":")+" WIB";
+  const rows=LD.rows.filter(r=>ks.has(r.s+"|"+r.k));
+  const sumBy=(f)=>{ const o={}; LKEYS.forEach(k=>o[k]=0); rows.forEach(r=>{ if(f(r)) o[r.s+"|"+r.k]+=r.n; }); return o; };
+  const endC=cfg.end<td?cfg.end:td, inP=r=>r.t>=cfg.start&&r.t<=endC;
+  const akumK=sumBy(inP), todayK=sumBy(r=>r.t===td), yest=addD(td,-1), yK=sumBy(r=>r.t===yest);
+  const tot=o=>keys.reduce((a,k)=>a+(o[k]||0),0);
+  const target=keys.reduce((a,k)=>a+(+cfg.target[k]||0),0), akum=tot(akumK), tdy=tot(todayK), ytd=tot(yK);
+  const totalDays=Math.max(1,dDiff(cfg.start,cfg.end)+1), started=td>=cfg.start;
+  const runDays=started?Math.min(totalDays,dDiff(cfg.start,endC)+1):0, leftDays=td>cfg.end?0:Math.max(1,dDiff(td<cfg.start?cfg.start:td,cfg.end)+1);
+  const pct=target?akum/target:0, sisa=Math.max(target-akum,0), avg=runDays?akum/runDays:0, need=leftDays?sisa/leftDays:0, pace=runDays/totalDays;
+  const grow=ytd?(tdy-ytd)/ytd:null, ready=!noP&&target>0, [st,stL]=ready?lStatus(pct,pace):["none","Target belum diatur"];
+  const noteSet=canSet?"Atur lewat tombol <b>Pengaturan</b> di atas.":"Target dan periode diatur oleh Drafter.";
+  const kpi=(l,v,s,c)=>`<div class="lk${c?" "+c:""}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
+  let html=`<div class="lperiod">${noP?`<span class="lnone">Periode target belum diatur.</span>${target?"":` <span class="lnone">Target belum diatur.</span>`} ${noteSet}`:`Periode target <b>${esc(dLong(cfg.start))}</b> s.d. <b>${esc(dLong(cfg.end))}</b> · hari ke-${nf(runDays)} dari ${nf(totalDays)}${target?"":` · <span class="lnone">Target belum diatur.</span> ${noteSet}`}`}${LD.dup?` · <span class="ldup">${nf(LD.dup)} baris dobel di Spreadsheet tidak dihitung dua kali</span>`:""}${LD.skip?` · <span class="ldup">${nf(LD.skip)} baris belum lengkap dilewati</span>`:""}</div>
+  <div class="lhero"><div class="lhv"><span>Pencapaian target</span><b>${ready?lpf(pct):"—"}</b><div class="lpb ${st}"><i style="width:${ready?Math.min(100,pct*100):0}%"></i>${ready?`<em style="left:${Math.min(100,pace*100)}%" title="Seharusnya ${lpf(pace)} hari ini"></em>`:""}</div><small class="lst ${st}">${ready?`${stL} · seharusnya ${lpf(pace)} di hari ini`:stL}</small></div>
+  <div class="lks">${kpi("Total target",target?nf(target):"—",target?"":"belum diatur")}${kpi("Leads hari ini",nf(tdy),grow===null?"Kemarin 0":`${grow>=0?"▲":"▼"} ${lpf(Math.abs(grow))} dari kemarin (${nf(ytd)})`,grow===null?"":grow>=0?"up":"down")}${kpi("Akumulasi leads",nf(akum),noP?"semua data":"sejak "+dShort(cfg.start))}${kpi("Masih dibutuhkan",target?nf(sisa):"—",!target?"belum ada target":sisa?"untuk mencapai target":"Target tercapai")}${kpi("Rata-rata harian",nf(avg),"leads per hari")}${kpi("Kebutuhan harian",ready?nf(need):"—",!ready?"belum ada target & periode":leftDays?`${nf(leftDays)} hari tersisa`:"periode selesai")}</div></div>`;
+  // tabel per kategori
+  const segs=["online","luar"].filter(s=>keys.some(k=>k.startsWith(s)));
+  const line=(lbl,kat,t,a,b,cls)=>{ const p=t?a/t:0, [c,cl]=t&&!noP?lStatus(p,pace):["none","Target belum diatur"]; return `<tr class="${cls||""}"><td>${lbl}</td><td>${kat}</td><td>${t?nf(t):"—"}</td><td>${nf(b)}</td><td>${nf(a)}</td><td>${t?nf(Math.max(t-a,0)):"—"}</td><td><b>${t?lpf(p):"—"}</b></td><td><div class="lpb sm ${c}" title="${cl}"><i style="width:${Math.min(100,p*100)}%"></i></div></td></tr>`; };
+  let tb="";
+  segs.forEach(s=>{ const kk=keys.filter(k=>k.startsWith(s)); kk.forEach((k,i)=>{ tb+=line(i?"":LSEG[s],LKAT[k.split("|")[1]],+cfg.target[k]||0,akumK[k],todayK[k]); });
+    if(kk.length>1){ tb+=line("","Subtotal "+LSEG[s],kk.reduce((a,k)=>a+(+cfg.target[k]||0),0),kk.reduce((a,k)=>a+akumK[k],0),kk.reduce((a,k)=>a+todayK[k],0),"sub"); } });
+  tb+=line("Total","",target,akum,tdy,"tot");
+  html+=`<h3 class="mh">Monitoring per kategori</h3><div class="ltw"><table class="lt"><thead><tr><th>Segmen</th><th>Kategori</th><th>Target</th><th>Hari ini</th><th>Terkumpul</th><th>Sisa target</th><th>Capaian</th><th>Progress</th></tr></thead><tbody>${tb}</tbody></table></div>`;
+  // rentang tampilan
+  const [ra,rb]=lRangeOf(cfg,td), inR=r=>r.t>=ra&&r.t<=rb;
+  const days=[]; for(let d=ra; d<=rb && days.length<400; d=addD(d,1)) days.push(d);
+  const perDay={}; days.forEach(d=>perDay[d]=0); rows.forEach(r=>{ if(inR(r)) perDay[r.t]+=r.n; });
+  const sumR=f=>rows.reduce((a,r)=>a+(inR(r)&&f(r)?r.n:0),0);
+  const gG=sumR(r=>r.k==="guru"), gS=sumR(r=>r.k==="siswa"), sO=sumR(r=>r.s==="online"), sL=sumR(r=>r.s==="luar");
+  html+=`<h3 class="mh">Grafik perkembangan <small>${esc(dShort(ra))} – ${esc(dShort(rb))} ${rb.slice(0,4)}</small></h3><div class="lcharts">
+    <div class="lch"><h4>Perolehan leads harian</h4>${lBars(days,perDay)}</div>
+    <div class="lch"><h4>${ready?"Akumulasi leads vs target":"Akumulasi leads"}</h4>${lCum(cfg,rows,ready?target:0,td)}</div>
+    <div class="lch"><h4>Target vs realisasi per kategori</h4>${lBullet(keys,cfg,akumK)}</div>
+    <div class="lch"><h4>Perbandingan</h4>${lSplit("Guru vs Siswa",["Guru",gG],["Siswa",gS])}${lSplit("Online vs Luar Sumut",["Online",sO],["Luar Sumut",sL])}<p class="dhint">Dihitung dari leads pada rentang ${esc(dShort(ra))} – ${esc(dShort(rb))}.</p></div></div>`;
+  // riwayat per tanggal
+  const hist=[...new Set(rows.filter(inR).map(r=>r.t))].sort().reverse();
+  const cell=(d,k)=>rows.filter(r=>r.t===d&&r.s+"|"+r.k===k).reduce((a,r)=>a+r.n,0);
+  html+=`<h3 class="mh">Riwayat perolehan leads</h3>${hist.length?`<div class="ltw"><table class="lt lh"><thead><tr><th>Tanggal</th>${keys.map(k=>`<th>${LSEG[k.split("|")[0]]} ${LKAT[k.split("|")[1]]}</th>`).join("")}<th>Total</th></tr></thead><tbody>${hist.slice(0,120).map(d=>`<tr><td>${esc(dLong(d))}</td>${keys.map(k=>`<td>${nf(cell(d,k))}</td>`).join("")}<td><b>${nf(perDay[d]||0)}</b></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><b>🗓️</b>Belum ada leads di rentang ini.</div>`}
+  <p class="dhint">Sumber: <a href="${esc(LD.sumber.url)}" target="_blank" rel="noopener">${esc(LD.sumber.nama)} › tab ${esc(LD.sumber.tab)}</a>. Tambah atau ubah data langsung di Spreadsheet, website ikut memperbarui dalam 60 detik.</p>`;
+  lPut(box,html);
+}
+function lBars(days,perDay){
+  if(!days.length) return `<div class="mnone">Tidak ada data.</div>`;
+  const W=600,H=220,P={l:44,r:10,t:12,b:26}, iw=W-P.l-P.r, ih=H-P.t-P.b, mx=Math.max(1,...days.map(d=>perDay[d])), y=lNice(mx);
+  const bw=iw/days.length, g=Math.min(2,bw*0.2);
+  let s=lGrid(W,P,ih,y);
+  days.forEach((d,i)=>{ const v=perDay[d], h=v/y.max*ih, x=P.l+i*bw+g/2, w=Math.max(1,bw-g); s+=`<rect class="lbar" x="${x.toFixed(1)}" y="${(P.t+ih-h).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="${Math.min(4,w/2)}" data-tip="${esc(dLong(d))}: ${nf(v)} leads"/>`; });
+  const step=Math.max(1,Math.ceil(days.length/6)); days.forEach((d,i)=>{ if(i%step===0) s+=`<text class="lax" x="${(P.l+i*bw+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle">${esc(dShort(d))}</text>`; });
+  return `<svg class="lsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik leads harian">${s}</svg>`;
+}
+function lCum(cfg,rows,target,td){
+  const end=cfg.end<td?cfg.end:td; if(end<cfg.start) return `<div class="mnone">Periode belum dimulai.</div>`;
+  const W=600,H=220,P={l:52,r:12,t:12,b:26}, iw=W-P.l-P.r, ih=H-P.t-P.b, tot=Math.max(1,dDiff(cfg.start,cfg.end)), n=dDiff(cfg.start,end);
+  const per={}; rows.forEach(r=>{ if(r.t>=cfg.start&&r.t<=end) per[r.t]=(per[r.t]||0)+r.n; });
+  const pts=[]; let acc=0; for(let i=0;i<=n;i++){ const d=addD(cfg.start,i); acc+=per[d]||0; pts.push([d,acc]); }
+  const y=lNice(Math.max(target,acc,1)), X=i=>P.l+i/tot*iw, Y=v=>P.t+ih-v/y.max*ih;
+  let s=lGrid(W,P,ih,y,true);
+  if(target) s+=`<line class="ltgt" x1="${X(0)}" y1="${Y(0)}" x2="${X(tot)}" y2="${Y(target)}"/><text class="llab" x="${X(tot)-4}" y="${Y(target)-6}" text-anchor="end">Target ${nf(target)}</text>`;
+  s+=`<path class="lline" d="${pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")}"/>`;
+  const last=pts[pts.length-1]; s+=`<circle class="ldot" cx="${X(n)}" cy="${Y(last[1])}" r="5"/><text class="llab b" x="${Math.min(X(n)+8,W-P.r-60)}" y="${Y(last[1])-8}">Realisasi ${nf(last[1])}</text>`;
+  const step=Math.max(1,Math.ceil(pts.length/40)); pts.forEach((p,i)=>{ if(i%step===0||i===n) s+=`<rect class="lhit" x="${(X(i)-Math.max(3,iw/tot/2)).toFixed(1)}" y="${P.t}" width="${Math.max(6,iw/tot).toFixed(1)}" height="${ih}" data-tip="${esc(dLong(p[0]))}: akumulasi ${nf(p[1])}${target?` · target seharusnya ${nf(target*i/tot)}`:""}"/>`; });
+  [[0,cfg.start],[tot,cfg.end]].forEach(([i,d],j)=>s+=`<text class="lax" x="${X(i)}" y="${H-8}" text-anchor="${j?"end":"start"}">${esc(dShort(d))}</text>`);
+  return `<svg class="lsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik akumulasi leads dan target">${s}</svg><div class="lleg"><span><i class="c1"></i>Realisasi</span>${target?`<span><i class="ct"></i>Target (garis laju)</span>`:""}</div>`;
+}
+function lBullet(keys,cfg,akumK){
+  return `<div class="lbul">`+keys.map(k=>{ const t=+cfg.target[k]||0, a=akumK[k]||0, mx=Math.max(t,a,1); return `<div class="lbr" data-tip="${LSEG[k.split("|")[0]]} ${LKAT[k.split("|")[1]]}: ${nf(a)}${t?` dari target ${nf(t)} (${lpf(a/t)})`:" · target belum diatur"}"><span>${LSEG[k.split("|")[0]]} · ${LKAT[k.split("|")[1]]}</span><div class="lbt"><em style="width:${t/mx*100}%"></em><i class="${k.endsWith("guru")?"c1":"c2"}" style="width:${a/mx*100}%"></i></div><b>${nf(a)} / ${t?nf(t):"—"}</b></div>`; }).join("")+`</div><div class="lleg"><span><i class="c1"></i>Guru</span><span><i class="c2"></i>Siswa</span><span><i class="cg"></i>Target</span></div>`;
+}
+function lSplit(title,a,b){
+  const t=a[1]+b[1], pa=t?a[1]/t:0;
+  return `<div class="lsp"><div class="lspt"><b>${title}</b><span>${nf(t)} leads</span></div><div class="lspb" data-tip="${a[0]} ${nf(a[1])} (${lpf(pa)}) · ${b[0]} ${nf(b[1])} (${lpf(t?1-pa:0)})">${t?`<i class="c1" style="width:${pa*100}%"></i><i class="c2" style="width:${(1-pa)*100}%"></i>`:`<i class="c0" style="width:100%"></i>`}</div><div class="lspl"><span><i class="c1"></i>${a[0]} <b>${nf(a[1])}</b> · ${lpf(pa)}</span><span><i class="c2"></i>${b[0]} <b>${nf(b[1])}</b> · ${lpf(t?1-pa:0)}</span></div></div>`;
+}
+function lNice(mx){ if(mx<4) return {max:4,step:1}; const p=Math.pow(10,Math.floor(Math.log10(mx))), f=mx/p, s=(f<=1?1:f<=2?2:f<=5?5:10)*p; const step=s/4; return {max:s,step}; }
+function lGrid(W,P,ih,y){ let s=""; for(let v=0; v<=y.max+1e-9; v+=y.step){ const yy=P.t+ih-v/y.max*ih; s+=`<line class="lgrid" x1="${P.l}" x2="${W-P.r}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text class="lax" x="${P.l-6}" y="${(yy+4).toFixed(1)}" text-anchor="end">${v>=1e6?(v/1e6).toLocaleString("id-ID")+" jt":v>=1e3?(v/1e3).toLocaleString("id-ID")+" rb":nf(v)}</text>`; } return s; }
+function lFillSet(){ const c=LD&&LD.cfg; if(!c) return; document.querySelectorAll("#lSet [data-t]").forEach(i=>i.value=+c.target[i.dataset.t]||""); $("lStart").value=c.start||""; $("lEnd").value=c.end||""; $("lSs").value=c.ssId||""; $("lTab").value=c.tab||"Leads"; $("lSrc").innerHTML=LD.sumber?`Sumber sekarang: <a href="${esc(LD.sumber.url)}" target="_blank" rel="noopener">${esc(LD.sumber.nama)} › ${esc(LD.sumber.tab)}</a>`:""; }
+$("lRefresh").addEventListener("click",()=>loadLeads(true));
+$("lSetBtn").addEventListener("click",()=>{ const f=$("lSet"); f.hidden=!f.hidden; if(!f.hidden) lFillSet(); });
+$("lCancel").addEventListener("click",()=>{ $("lSet").hidden=true; });
+$("lSet").addEventListener("submit",e=>{ e.preventDefault();
+  const t={}; document.querySelectorAll("#lSet [data-t]").forEach(i=>t[i.dataset.t]=+i.value||0);
+  const cfg={target:t,start:$("lStart").value,end:$("lEnd").value,ssId:$("lSs").value.trim(),tab:$("lTab").value.trim()||"Leads"};
+  $("lSave").disabled=true; $("lSave").textContent="Menyimpan…";
+  api({action:"leads_cfg",cfg}).then(()=>{ toast("Pengaturan leads disimpan"); $("lSet").hidden=true; LD=null; loadLeads(); })
+    .catch(e=>toast("Gagal menyimpan: "+errMsg(e),3500)).finally(()=>{ $("lSave").disabled=false; $("lSave").textContent="Simpan pengaturan"; });
+});
+$("lFil").addEventListener("click",e=>{ const b=e.target.closest("[data-r]"); if(!b) return; lRange=b.dataset.r; document.querySelectorAll("#lFil [data-r]").forEach(x=>x.classList.toggle("on",x===b)); $("lCust").hidden=lRange!=="custom"; if(lRange==="custom"&&LD){ if(!$("lFrom").value) $("lFrom").value=LD.cfg.start||wibIso().slice(0,8)+"01"; if(!$("lTo").value) $("lTo").value=wibIso(); } renderLeads(); });
+["lSeg","lKat","lFrom","lTo"].forEach(id=>$(id).addEventListener("change",renderLeads));
+// tooltip untuk grafik
+const ltip=document.createElement("div"); ltip.className="ltip"; document.body.appendChild(ltip);
+$("lBody").addEventListener("mousemove",e=>{ const t=e.target.closest("[data-tip]"); if(!t){ ltip.classList.remove("on"); return; } ltip.textContent=t.dataset.tip; ltip.classList.add("on"); const x=Math.min(e.clientX+14,innerWidth-ltip.offsetWidth-8); ltip.style.left=x+"px"; ltip.style.top=(e.clientY+16)+"px"; });
+$("lBody").addEventListener("mouseleave",()=>ltip.classList.remove("on"));
+// menu Leads: sinkron saat dibuka + tiap 60 detik
+{ const sv0=setView; setView=function(v){ document.body.classList.remove("v-leads"); sv0(v); clearInterval(lPoll); lPoll=null; if(v==="leads"){ renderLeads(); loadLeads(); lPoll=setInterval(()=>{ if(!document.hidden) loadLeads(); },60000); } }; }
 
 load();
 $("nama").value=state.nama; $("tgl").value=state.tgl;
