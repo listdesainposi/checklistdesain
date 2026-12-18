@@ -3263,9 +3263,12 @@ html.dk body :is(#nav,#xoSheet) .xo-th button.on{background:linear-gradient(135d
 /* tulisan di bawah logo kiri atas (permintaan Syah) */
 html body .xo-cap{display:block!important;margin-top:-4px;font:700 10.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(220,226,250,.8);text-align:center;white-space:nowrap}
 html body #nav .brand,html body #nav .sidelogo{flex-direction:column!important;align-items:center!important}
-.dtop .mlogo,.edlogo{display:inline-flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0}
 html body .dtop .mlogo .xo-cap,html body .edlogo .xo-cap{margin-top:4px;font-size:7.5px;letter-spacing:.07em;color:var(--mute);text-align:left}
 html body .dtop .mlogo .xo-cap{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;margin-top:-6px!important;height:auto!important;min-height:0!important}
+
+/* logo di header konten (sebelah tanggal/jam) dihapus di semua halaman, logo hanya di sidebar */
+html body .dtop .mlogo,html body .edlogo{display:none!important}
+@media(max-width:899px){html body #who.who::before{content:""!important;display:block!important;flex:0 0 100%!important;height:0!important;order:7!important;margin:0!important;padding:0!important;background:none!important}}
 
 /* XO: mode malam otomatis dari warna halaman */
 html.dk body{background:var(--bg);color:var(--ink)}
@@ -4101,7 +4104,7 @@ thMark();
   const fix=()=>document.querySelectorAll("img.plogo").forEach(i=>{ if(i.dataset.xk||i.closest(".lbrand,.login,.xo-paper,#xoDoc")) return; i.dataset.xk="1";
     i.onerror=function(){ this.onerror=function(){ this.onerror=null; this.src="/logo-posi.png"; }; this.src="logo-posi.png"; }; i.src=NEW; });
   const CAP="Workspace Digital Marketing";
-  const cap=()=>document.querySelectorAll("#nav .brand,#nav .sidelogo,.dtop .mlogo,.edlogo").forEach(c=>{ if(!c.querySelector(":scope>.xo-cap")) c.insertAdjacentHTML("beforeend",`<span class="xo-cap">${CAP}</span>`); });
+  const cap=()=>document.querySelectorAll("#nav .brand,#nav .sidelogo").forEach(c=>{ if(!c.querySelector(":scope>.xo-cap")) c.insertAdjacentHTML("beforeend",`<span class="xo-cap">${CAP}</span>`); });
   const run=()=>{ fix(); cap(); };
   run(); new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
 })();
