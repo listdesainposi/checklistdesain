@@ -1851,11 +1851,13 @@ const FSCHEMA=[
   {g:"tema",l:"Gambar Konsep Visual (opsional, contoh gaya / moodboard)"}]},
  {t:"2. Timeline, Lokasi, dan Bidang",f:[
   {s:"Timeline Kegiatan (kosongkan tanggal akhir jika hanya satu hari)"},
-  {k:"daftar",l:"Periode Pendaftaran",r:1,nd:1},
+  {k:"daftar",l:"Periode Pendaftaran",r:1,nd:1,off:1},
   {k:"laksana",l:"Tanggal Pelaksanaan",r:1},
   {k:"umum",l:"Tanggal Pengumuman",d:1},
   {k:"lok_umum",l:"Lokasi Pengumuman",ph:"mis. Website resmi / Instagram @posi / grup WhatsApp peserta"},
   {k:"jenis_lomba",l:"Jenis Kompetisi",o:["Offline","Online"]},
+  {k:"kolektif",l:"Pendaftaran Kolektif",on:1,ph:"mis. 1 - 15 Januari 2027 (didaftarkan sekolah / guru pendamping)"},
+  {k:"mandiri",l:"Pendaftaran Mandiri",on:1,ph:"mis. 1 - 20 Januari 2027 (didaftarkan sendiri oleh peserta)"},
   {k:"lokasi",l:"Lokasi Pelaksanaan",ph:"mis. Gedung Serbaguna / Online via Zoom"},
   {k:"alamat",l:"Alamat Lokasi",a:1},
   {s:"Jenjang dan Bidang Lomba (klik tombol di bawah untuk menambah jenjang lain)"},
@@ -1902,7 +1904,7 @@ function buildFlyerForm(){
     else if(x.a) inp=`<div class="ptools" role="group" aria-label="Poin untuk ${esc(x.l)}"><button type="button" data-p="b" title="Ubah baris jadi bullet point">\u2022 Bullet</button><button type="button" data-p="n" title="Ubah baris jadi nomor">1. Nomor</button></div><textarea id="${id}" rows="${x.rows||2}" placeholder="${ph}" maxlength="1500"></textarea>`;
     else if(x.gr) inp=`<div class="gwrap"><input type="text" id="${id}" placeholder="${ph}" maxlength="300"><button type="button" class="gbtn" data-g="${id}" aria-pressed="false">Gratis</button></div>`;
     else inp=`<input type="text" id="${id}" placeholder="${ph}" maxlength="300">`;
-    return `<div class="dfield${x.a?" full":""}"><label for="${id}">${esc(x.l)}</label>${inp}</div>`;
+    return `<div class="dfield${x.a?" full":""}"${x.on?' data-on="1" style="display:none"':""}${x.off?' data-off="1"':""}><label for="${id}">${esc(x.l)}</label>${inp}</div>`;
   }).join("")+`</div>`).join("");
 }
 const syncRest=()=>{ $("dRest").style.display=$("dJenis").value.trim()?"grid":"none"; };
@@ -1917,9 +1919,16 @@ function toggleFlyer(){
   ["dFotoLbl","dFotos","dAddFoto"].forEach(id=>{ $(id).style.display=cert?"none":""; });
   try{ updFotoUI(); }catch(e){}
 }
+/* Jenis Kompetisi = Online: Kolektif & Mandiri muncul, Periode Pendaftaran disembunyikan */
+function syncOnline(){
+  const e=$("ff_jenis_lomba"), on=!!e&&e.value==="Online";
+  document.querySelectorAll("#flyerForm [data-on]").forEach(el=>{ el.style.display=on?"":"none"; });
+  document.querySelectorAll("#flyerForm [data-off]").forEach(el=>{ el.style.display=on?"none":""; });
+}
 function collectFlyer(ev){
   const o={}; flyerFields().forEach(x=>flyerKeys(x).forEach(k=>{ const e=$("ff_"+k), v=e?e.value.trim():""; if(v) o[k]=v; }));
   if(!o.nama) o.nama=ev;
+  if(o.jenis_lomba!=="Online"){ delete o.kolektif; delete o.mandiri; } else { delete o.daftar; delete o.daftar_2; }
   Object.assign(o,flyerLegacy);
   const pool=[...formFotos], ref=img=>{ if(!img) return -1; pool.push(img); return pool.length-1; };
   const jb=jbRows.map(r=>({j:r.j.trim(),b:r.b.trim()})).filter(r=>r.j||r.b); if(jb.length) o.jb=jb;
@@ -1931,7 +1940,7 @@ function collectFlyer(ev){
 }
 function setFlyer(o,pool){
   o=o||{}; pool=Array.isArray(pool)?pool:[];
-  flyerFields().forEach(x=>flyerKeys(x).forEach(k=>{ const e=$("ff_"+k); if(e) e.value=o[k]||""; })); syncGratis();
+  flyerFields().forEach(x=>flyerKeys(x).forEach(k=>{ const e=$("ff_"+k); if(e) e.value=o[k]||""; })); syncGratis(); syncOnline();
   flyerLegacy={}; LEGACY_KEEP.forEach(([k])=>{ if(o[k]&&typeof o[k]!=="object") flyerLegacy[k]=o[k]; });
   const used=new Set(), pick=i=>{ if(Number.isInteger(i)&&i>=0&&i<pool.length){ used.add(i); return pool[i]; } return ""; };
   jbRows=Array.isArray(o.jb)?o.jb.map(r=>({j:String(r&&r.j||""),b:String(r&&r.b||"")})):LEGACY_B.filter(([k])=>o[k]).map(([k,l])=>({j:l,b:String(o[k])}));
@@ -1997,6 +2006,7 @@ function flyerText(d){
   return "BRIEF FLYER – "+(d.flyer&&d.flyer.nama||d.event)+"\n\n"+flyerRows(d).map(s=>s.t+"\n"+s.rows.map(r=>"- "+r[0]+": "+r[1].replace(/\n/g,"\n  ")).join("\n")).join("\n\n");
 }
 buildFlyerForm();
+{ const j=$("ff_jenis_lomba"); if(j) j.addEventListener("change",syncOnline); }
 setLinkRows([]);
 function docBlock(d){
   const ls=draftLinks(d);
