@@ -3941,6 +3941,52 @@ html body .dtop .mlogo .xo-cap{background:none!important;border:0!important;padd
 /* logo di header konten (sebelah tanggal/jam) dihapus di semua halaman, logo hanya di sidebar */
 html body .dtop .mlogo,html body .edlogo{display:none!important}
 @media(max-width:899px){html body #who.who::before{content:""!important;display:block!important;flex:0 0 100%!important;height:0!important;order:7!important;margin:0!important;padding:0!important;background:none!important}}
+/* XO: member online */
+.xo-av{position:relative}
+.xo-av.on::after{content:"";position:absolute;right:3px;bottom:3px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:3px solid var(--card);box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:xoPulse 2s infinite}
+.xo-onl{display:inline-flex;align-items:center;gap:5px;margin:4px auto 0;font-size:11px;font-weight:800;color:#15803d}
+.xo-onl i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+html.dk .xo-onl{color:#4ade80}
+@keyframes xoPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+html body .xo-onw{margin:10px 0 2px;padding:10px 10px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:#e6ebfa;text-align:left}
+html body .xo-onw[hidden]{display:none}
+html body .xo-onw .xo-oh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;font-size:12px;color:inherit}
+html body .xo-onw .xo-oh:focus-visible{outline:2px solid #8fb0ff;outline-offset:3px;border-radius:6px}
+.xo-onw .xo-oh b{flex:1;font-weight:700;letter-spacing:.01em}
+.xo-od{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:xoPulse 2s infinite;flex:none}
+.xo-on{min-width:20px;padding:1px 7px;border-radius:99px;background:rgba(34,197,94,.18);color:#86efac;font-size:11px;font-weight:800;text-align:center}
+.xo-os{display:flex;align-items:center;margin-top:8px;padding-left:6px;cursor:pointer;min-height:30px}
+.xo-os small{font-size:11.5px;color:rgba(214,222,248,.55);margin-left:-6px}
+.xo-oa{position:relative;width:30px;height:30px;border-radius:50%;margin-left:-6px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#2c4386,#9b1b3b);border:2px solid #16224a;flex:none}
+.xo-oa em{font-style:normal;font-size:10.5px;font-weight:800;color:#fff}
+.xo-oa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xo-oa.xo-more2{background:rgba(255,255,255,.14)}
+.xo-ol{margin-top:8px;display:grid;gap:2px;max-height:240px;overflow:auto}
+.xo-or{display:flex;align-items:center;gap:9px;padding:5px 4px;border-radius:9px}
+.xo-or:hover{background:rgba(255,255,255,.05)}
+.xo-or .xo-oa{margin:0;width:28px;height:28px}
+.xo-or .xo-oa::after{content:"";position:absolute;right:0;bottom:0;width:8px;height:8px;border-radius:50%;background:#22c55e;border:2px solid #16224a}
+.xo-or>span:not(.xo-oa){display:flex;flex-direction:column;min-width:0;flex:1}
+.xo-or b{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xo-or small{font-size:10.5px;color:rgba(214,222,248,.6)}
+.xo-me2{font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:rgba(214,51,95,.25);color:#ffb3c6}
+#xoSheet .xo-onw{margin-top:8px}
+html body :is(#nav,#xoSheet) .xo-onw .xo-oh{color:#e6ebfa!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;font-weight:400!important;flex-direction:row!important;gap:8px!important;justify-content:flex-start!important;text-align:left!important;white-space:nowrap!important;box-shadow:none!important;min-height:0!important;width:100%!important;border-radius:6px!important}
+.xo-ol[hidden]{display:none!important}
+
+/* online widget v2: rapi, tanpa scroll samping */
+html body .xo-onw{overflow:hidden;min-width:0}
+.xo-ochev{width:14px;height:14px;flex:none;opacity:.6}
+.xo-os{justify-content:flex-start}
+.xo-oc{margin-left:auto!important;font-size:11px!important;color:rgba(214,222,248,.5)!important}
+.xo-ol{overflow-x:hidden!important;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;margin-top:8px;gap:4px}
+.xo-ol::-webkit-scrollbar{width:4px}.xo-ol::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px}
+.xo-or{min-width:0;padding:4px 2px}
+.xo-ot{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
+.xo-ot b{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xo-ot small{font-size:10.5px;color:rgba(214,222,248,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xo-me2{font-style:normal;font-weight:800;color:#ffb3c6;background:none;padding:0}
+html body .xo-onw{flex:none!important}
 
 /* XO: mode malam otomatis dari warna halaman */
 html.dk body{background:var(--bg);color:var(--ink)}
@@ -4841,7 +4887,7 @@ const STR_DEF={tim:"Digital Marketing",anggota:[
   {user:"ica",nama:"Marissa Dinda Aulia",jabatan:"Staff Digital Marketing",atasan:"liza"},
   {user:"nayla",nama:"Nayla Qafisah Putri",jabatan:"Staff Digital Marketing",atasan:"liza"},
   {user:"tri",nama:"Tri Emilia Sari Meliala",jabatan:"Staff Digital Marketing",atasan:"liza"}]};
-let STR=null, strBusy=false;
+let STR=null, strBusy=false, ONL=new Set();
 const fotoSrc=id=>!id?"":String(id).startsWith("data:")||/^https?:/.test(id)?id:"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w400";
 const ini=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const myU=()=>{ try{ return typeof user==="string"?user:""; }catch(e){ return ""; } };
@@ -4853,8 +4899,8 @@ function strRender(){
   let pf=""; try{ if(typeof PF==="object"&&PF&&PF.u===me) pf=PF.foto||""; }catch(e){}
   const card=(p,lead)=>{ const foto=p.user===me&&pf?pf:p.foto, n=a.filter(x=>x.atasan&&x.atasan===p.user).length, up=p.atasan&&by[p.atasan];
     return `<div class="xo-pc${lead?" lead":""}${p.user&&p.user===me?" me":""}">${p.user&&p.user===me?'<span class="xo-me">Anda</span>':""}
-      <div class="xo-av">${foto?`<img src="${E(fotoSrc(foto))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${ini(p.nama)}'}))">`:`<span>${E(ini(p.nama))}</span>`}</div>
-      <div class="xo-nm" title="${E(p.nama)}">${E(p.nama)}</div><div class="xo-jb">${E(p.jabatan||"")}</div>
+      <div class="xo-av${ONL.has(p.user)?" on":""}"${ONL.has(p.user)?' title="Sedang online"':""}>${foto?`<img src="${E(fotoSrc(foto))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${ini(p.nama)}'}))">`:`<span>${E(ini(p.nama))}</span>`}</div>
+      <div class="xo-nm" title="${E(p.nama)}">${E(p.nama)}</div>${ONL.has(p.user)?'<div class="xo-onl"><i></i>Online</div>':""}<div class="xo-jb">${E(p.jabatan||"")}</div>
       <div class="xo-ft">${!p.atasan?`<span>${sv(IC.star)}Pimpinan tim</span>${n?`<span class="xo-chip">${sv(IC.users)}${n} anggota tim</span>`:""}`:`<span>${sv(IC.up)}${E(up?up.nama:p.atasan)}</span>`}</div></div>`; };
   const leads=a.filter(p=>!p.atasan), staff=a.filter(p=>p.atasan);
   g("xoStrN").textContent=a.length; g("xoStrSub").textContent="Susunan tim "+(s.tim||"Digital Marketing");
@@ -4966,6 +5012,36 @@ if(pm){
   if(c) c.after(l); else pm.appendChild(l);
   pm.addEventListener("click",e=>{ const b=e.target.closest(".mc"); if(b) vmSet("p",b.dataset.m); });
   const v0=vmGet("p"); if(v0==="list"){ try{ planMode=v0; }catch(e){} pm.querySelectorAll(".mc").forEach(b=>b.classList.toggle("on",b.dataset.m===v0)); }
+}
+
+/* ---------- 8. Member online (Editor & Drafter) ----------
+   Tiap 20 detik selama tab terbuka halaman mengirim "online" ke Apps Script dan menerima daftar yang online.
+   Tab ditutup / disembunyikan -> langsung dikabari offline. Hilang otomatis 60 detik setelah kiriman terakhir. */
+if(TEAM){
+  const RL={admin:"Editor",drafter:"Drafter"};
+  let onl=[], fotos={}, busy=false, dead=false, open=false, last=0;
+  const full=u=>{ const s=(STR||STR_DEF).anggota||[]; const p=s.find(x=>x.user===u); return p&&p.nama; };
+  const av=(o,c)=>{ const f=fotos[o.user]; return `<span class="xo-oa${c?" "+c:""}" title="${E(full(o.user)||o.nama)}">${f?`<img src="${E(fotoSrc(f))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<em>${E(ini(full(o.user)||o.nama))}</em></span>`; };
+  function html(){ const me=myU(), a=onl.slice().sort((x,y)=>(y.user===me)-(x.user===me)||String(x.nama).localeCompare(y.nama));
+    const stack=a.slice(0,5).map(o=>av(o)).join("")+(a.length>5?`<span class="xo-oa xo-more2"><em>+${a.length-5}</em></span>`:"");
+    return `<button type="button" class="xo-oh" aria-expanded="${open}"><span class="xo-od"></span><b>Online sekarang</b><span class="xo-on">${a.length}</span><svg class="xo-ochev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${open?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button>
+      ${!a.length?'<div class="xo-os"><small>Belum ada yang online</small></div>':open?`<div class="xo-ol">${a.map(o=>`<div class="xo-or">${av(o,"xo-sm")}<span class="xo-ot"><b>${E(full(o.user)||o.nama)}</b><small>${E(o.roles.map(r=>RL[r]||r).join(" & "))}${o.user===me?' · <i class="xo-me2">Anda</i>':""}</small></span></div>`).join("")}</div>`:`<div class="xo-os">${stack}<small class="xo-oc">Lihat</small></div>`}`; }
+  function render(){ if(dead) return; const h=html();
+    if(nav&&!g("xoOn")){ const th=nav.querySelector(".xo-th"); const d=document.createElement("div"); d.id="xoOn"; d.className="xo-onw"; if(th) th.before(d); else nav.appendChild(d); }
+    const sg=g("xoSG"); if(sg&&!g("xoOnM")){ sg.insertAdjacentHTML("afterend",'<div class="xo-lbl">Tim</div><div id="xoOnM" class="xo-onw"></div>'); }
+    ["xoOn","xoOnM"].forEach(id=>{ const el=g(id); if(el&&el.__h!==h){ el.innerHTML=h; el.__h=h; } });
+    const sub=g("chSub"); if(sub) sub.textContent="Editor & Drafter · "+onl.length+" online";
+    if(document.body.classList.contains("v-str")) strRender(); }
+  document.addEventListener("click",e=>{ const b=e.target.closest(".xo-onw .xo-oh,.xo-onw .xo-os"); if(!b) return; open=!open; render(); });
+  function ping(off){ if(dead||!myU()) return; if(!off&&busy) return; busy=!off; last=Date.now();
+    api(off?{action:"online",off:1}:{action:"online"}).then(r=>{ if(off) return; onl=Array.isArray(r.online)?r.online:[]; fotos=r.fotos||{}; ONL=new Set(onl.map(o=>o.user)); render(); })
+      .catch(e=>{ if(/akses ditolak|unauthorized/i.test(e.message||"")){ dead=true; ["xoOn","xoOnM"].forEach(id=>{ const el=g(id); if(el) el.hidden=true; }); console.warn("Fitur online butuh Apps Script versi draf-v26-online"); } })
+      .finally(()=>{ if(!off) busy=false; }); }
+  const vis=()=>document.visibilityState==="visible";
+  setInterval(()=>{ if(!myU()){ if(onl.length){ onl=[]; ONL=new Set(); render(); } return; } if(vis()&&Date.now()-last>=19000) ping(); },2000);
+  document.addEventListener("visibilitychange",()=>{ if(!myU()) return; vis()?ping():ping(true); });
+  addEventListener("pagehide",()=>ping(true));
+  render();
 }
 
 /* ---------- 7. Emoji di chat ---------- */
