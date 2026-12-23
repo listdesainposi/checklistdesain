@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="only light">
 <script>try{if(localStorage.getItem("mdTheme")==="dark")document.documentElement.classList.add("dk")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Cinzel:wght@700&family=League+Spartan:wght@800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Poppins:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Allura&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@400..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Great+Vibes&family=Inter:ital,wght@0,100..900;1,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=League+Spartan:wght@100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&family=Oswald:wght@200..700&family=Pacifico&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:wdth,wght@25..151,100..1000&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eceef5;--card:#fff;--ink:#121d42;--mute:#5b6483;--line:#d5d9e6;--navy:#121d42;--mar:#9d1a3e;--mar2:#d6335f;--field:#fff;--link:#9d1a3e}
 html.dk{color-scheme:dark;--bg:#0b1126;--card:#141d3d;--ink:#eef1fb;--mute:#a6b0d0;--line:#2c3866;--field:#0f1732;--link:#ff8fae}
@@ -63,6 +63,16 @@ h3{font-size:14px;margin:18px 0 10px}#form h3:first-child{margin-top:0}
 .sty{margin-top:6px}.sty summary{font-size:13px;font-weight:600;color:var(--mute);min-height:28px;display:flex;align-items:center;gap:8px}.sty summary i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
 .sty>div{border:1px solid var(--line);border-radius:12px;padding:6px 12px 12px;margin-top:4px}.ln{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px}.ln label{margin:0}
 input[type=color]{width:52px;height:40px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--field);cursor:pointer}
+dialog{width:min(560px,calc(100vw - 28px));max-height:85vh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:18px 20px 20px;overflow:auto}dialog::backdrop{background:rgba(10,16,38,.55)}
+.tkh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.tkh h2{margin:0;font-size:18px;overflow-wrap:anywhere}#tkisi{margin-top:12px}
+.tkb{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:11px 14px;margin-bottom:8px;font:inherit;cursor:pointer}.tkb:hover{border-color:var(--mar2)}.tkb b,.tkb small{display:block;overflow-wrap:anywhere}.tkb small{color:var(--mute);font-size:13px}
+.tkr{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.tkr span{color:var(--mute)}.tkr b{white-space:pre-line;overflow-wrap:anywhere}.tkr.no b{font-weight:500;color:var(--mute)}#tkisi .row{margin-top:14px}.tkw{border-left:4px solid var(--mar2);padding:2px 0 2px 12px;margin:12px 0;font-size:14px;font-weight:600}@media(max-width:480px){.tkr{grid-template-columns:1fr}}
+textarea.one{field-sizing:content;resize:none;overflow:hidden}
+.sty select,.sty input[type=number]{border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;min-height:40px;padding:0 8px;min-width:0;width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:8px 0}.g2 label,.nr label{font-size:12px;font-weight:600;color:var(--mute);margin:0}.g2 .wide{grid-column:1/-1}
+.tb{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.tb button{min-width:40px;height:40px;padding:0 8px;border:2px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}.tb [aria-pressed=true]{border-color:var(--mar2);color:var(--mar2)}.tb svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.nr{display:grid;grid-template-columns:1fr 78px;gap:0 10px;align-items:center;margin-top:8px}.nr label{grid-column:1/-1}
+.sub{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:40px;padding:0 13px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}.seg [aria-pressed=true]{border-color:var(--mar2)}
 .slot .ic{padding:0;width:36px}
 [hidden]{display:none!important}
@@ -89,6 +99,7 @@ input[type=color]{width:52px;height:40px;padding:3px;border:1px solid var(--line
       <button class="btn dl" id="zip">Semua PNG (ZIP)</button><button class="btn dl" id="pdfall">Semua PDF (6 halaman)</button></div>
   </div>
   <div class="panel">
+    <section id="tariksec"><button class="btn p" id="tarik" style="width:100%">Ambil dari List Desain</button><p class="hint">Mengisi nama event, nomor, jenjang, lokasi, tanggal, dan penanda tangan.</p></section>
     <section><details open><summary>Background</summary>
       <div class="row"><button class="btn" id="pick">Ganti background</button><button class="btn" id="bgreset">Hapus background</button></div>
       <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -97,9 +108,8 @@ input[type=color]{width:52px;height:40px;padding:3px;border:1px solid var(--line
     </details></section>
     <section><details open><summary>Font judul dan gaya teks</summary>
       <div class="fonts" id="fonts" role="group" aria-label="Font judul"></div>
-      <h3>Stroke semua teks</h3>
-      <div class="seg"><button type="button" data-all="on">Nyalakan</button><button type="button" data-all="off">Matikan</button><button type="button" data-all="miter">Sudut lancip</button><button type="button" data-all="round">Sudut tumpul</button></div>
-      <p class="hint">Untuk satu teks saja, buka "Warna dan stroke" di bawah kolom teksnya.</p>
+      <h3>Semua teks sekaligus</h3><div id="allsty"></div>
+      <p class="hint">Untuk satu teks saja, buka "Gaya teks" di bawah kolom teksnya.</p>
       <button class="btn" id="styreset" style="margin-top:12px">Kembalikan gaya awal</button>
     </details></section>
     <section id="sigsec"><details open><summary>Tanda tangan</summary><div id="sigs"></div><div id="sigsty"></div>
@@ -114,11 +124,18 @@ input[type=color]{width:52px;height:40px;padding:3px;border:1px solid var(--line
       <div id="roundbox"><label for="round" style="margin-top:12px">Lengkung sudut rectangle</label><input type="range" id="round" min="0" max="100" step="5"></div></details></section>
     <section id="slotsec"><details open><summary>QR Scan Me</summary><div id="slots"></div>
       <div id="scanbox"><h3>Posisi Scan Me</h3><div class="row"><button class="btn" id="scanside">Pindah ke kiri</button><button class="btn" id="scanreset">Posisi awal</button></div><p class="hint">Bisa juga digeser langsung di sertifikat, atau dengan tombol panah.</p></div></details><input type="file" id="sfile" accept="image/png,image/jpeg,image/webp" hidden></section>
-    <section><details open id="txt"><summary>Isi teks</summary><p class="hint" style="margin:0 0 14px">Apit kata dengan bintang untuk menebalkan, contoh: *Kabupaten Dairi*. Kosongkan kolom untuk menghilangkan teksnya.</p><div id="form"></div>
+    <section id="footsec"><details open><summary>Pita bawah</summary>
+      <div class="ln"><label class="chk">Pita medsos<input type="color" data-foot="band"></label><label class="chk">Ikon medsos<input type="color" data-foot="icon"></label><label class="chk">Teks medsos<input type="color" data-foot="tsos"></label></div>
+      <div class="ln"><label class="chk">Pita legalitas<input type="color" data-foot="legal"></label><label class="chk">Teks legalitas<input type="color" data-foot="tleg"></label></div>
+      <button class="btn" id="footreset" style="margin-top:12px">Kembalikan warna awal</button>
+      <p class="hint">Berlaku untuk keenam dokumen sekaligus.</p></details></section>
+    <section><details open id="txt"><summary>Isi teks</summary><p class="hint" style="margin:0 0 14px">Apit kata dengan bintang untuk menebalkan, contoh: *Kabupaten Dairi*. Tekan Enter untuk baris baru. Kosongkan kolom untuk menghilangkan teksnya.</p><div id="form"></div>
       <div class="row" style="margin-top:16px"><button class="btn" id="reset">Kembalikan teks awal</button></div>
     </details></section>
   </div>
 </main>
+<dialog id="tk" aria-labelledby="tkjudul"><div class="tkh"><h2 id="tkjudul">Ambil dari List Desain</h2><button type="button" class="btn" id="tktutup">Tutup</button></div>
+  <input type="text" id="tkcari" placeholder="Cari event" aria-label="Cari event"><div id="tkisi"></div></dialog>
 <div id="msg" role="status" hidden></div>
 <script>
 {
@@ -132,8 +149,8 @@ input[type=color]{width:52px;height:40px;padding:3px;border:1px solid var(--line
 const POP="Poppins,sans-serif",MON="Montserrat,sans-serif",SANS="'Plus Jakarta Sans',sans-serif";
 const NAVY="#121d42",MAR="#9d1a3e",GREY="#46506f",BLK="#000",HIJAU=["#28702a","#073a2d"],KREM="#fdf0cf";
 /* Gambar tetap yang sama di semua event, ditanam di sini supaya halaman ini cukup satu file */
-const IMG={ikon1:"data:image/webp;base64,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",
-ikon2:"data:image/webp;base64,UklGRpIFAABXRUJQVlA4TIYFAAAvQ0ATAA0oattIUtL+lj/iexlE9H8C+C6Mi0ouUE+6y86VCaC40wAdZ4F6ZMAjLJijluTIMu9oWSab/YNZrsJt7p4OIEeSpEjy52Jb7B7qL2vD2UnguJEkRYplOjIhD/y3755wG0lyJIdTPDoVd/dM/P5PAP0hAjsZEf/x64+2gxoFHQwAIpVlRBQxRPPhRLy9JpHNMgFRXFwifMTsMj+bIYtoFCL9z8wrEYmQAK1V8+txjkhi2DCvy4LyiKAQ0YXLbDjDoQi/yQCX/XrxNXsTRBEBhI9ZJpH3py+iyCJmFKEniKLR5HI7dPr2ftzecRBBEVtZBP1DCa39/wzJTnX3YO09sW3bdq7s5BUkLyDvwHd5cmfbtu2sbZ8znunprqC6dqo7vPuGiyPIkSRJUjyKU39tEIovL3ZSQiRJjiR59Jy+50/lqenOmIDrf37yp6dDXTVscU+oindSlsVnUVv4cYF2xoawl+mg8ftD7/8T5yzFIIq7svtondE5fYhotWw0tqtTh8gWtq4KsHTZ+j86DCSgsYiyj1OqnYkUDVIdRrSaRnU80UqW6jdsmQzTjDA3C0rbWhbRxH8tamenTmPqJixiOn738mOGLFTYqga2nqk/4VhbXzC865fAZJ99S75C0MTE5ZdAnaitd8Xo5TKNAre+I7EZy2INEGOvzp7Ptkwz9WxksSXWZZ4JvqH/Alm15WLq7f9/AJevA4vKv4+9gVVDMpSrVwEr8RtGz95A6lHzMPPO66bB5Uuj0l49nQ+stS5YO3KibRGYSqcZKdXXgq8oULE37a1dvwTb6Do5uXZsoKMkJlK7uQ03d7roF1//MxTL2Y3fs6Loil8CauqGRRMtwBwFTOSsGNgarbS9xicp3hGbQFStTnzuMVcCeHW3B2icmBGjMZCmhImiPATUdTRSvGJfJFsCdXMdgVv4pKqXBjt1Jy6BTfWCPGVMeJtXkCTI33qZBN2h8sGGn1uJB1zbYKJ85EBiN8C5JAKgbna6s+Xm1mT1qzRA3JKgTgAbZEx4Dx9woqpRewG1HHvnikkAZOb522dWQsC2D7GpnDvgb3JM/NyR6uABsrUdCVBKvuTuLsTY91I5wNKSKRHF0h7AxsKG5rOuKDhZKlmwhGkxCj9VocwH8UpnoX1YYmMrqULpmWKUwgjY8w26S9sAEylsCgsQ85cp9ew9wDamxR4LmEHhAD6bTP2lKA6QQK8xQPpS2PeAhzBTIoo2gLV39BYAWlBYwJKUKXUGoI+DR+urA06WFIDNajh8thD02PnSmWCmCdhNKIWBVRbhkLW9wUztPDGCytxhRWDvUUlAlDWmlhWc3HEANiyp1tUDbldBzRwk1Uawa4MJO1aB2FXRy2bg+3xtO5I8YuXyResP4NfEEWg4Y2PClgWUFeDVAhuBdNWRxE9RLkCBBZfAEmDfY8lEPE5B4QpgtZnqQrNV9R2C/Qc4Y5WJpRiQ2w1C1pHabQJsDrTdRbBUEYh7HJlI3omVgHWjAcwwkEnmykmrtqmdprHQ3JABaonHxL9JYOzt6FW0vC0AjSRjom5rB8a3MUx1XKmCbW4JTFh1bBd8Ho2LmbXbIyY22AsLE0huG7CybYuXkV0EPIsEs98wAixlZqIqN8QLz4Axxi5Md0UM8KU96PbY9k5sE8g7Fv9oLMmyNly6eF7TG1BIL5j3TAZgGMChBh1ylEFtk3hGGF+yd5MBg/bWxpYhlGKbq8H2UfXhU6l9OIatShDefCZnraXwp0TKLxmdWtXgqJGmbNGp2gS/ecVES5YqrWjlSjVHtFKoaolUebNR0ZEovWcEPrzlE53VG1vQ2jy+SaLicfvpIwh25RKnlUhMWh70k5yuPdiy4xAyl3G+tSlYvFXJWg1VuUpI+HMc"};
+const IMG={ikon1:"data:image/webp;base64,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",
+ikon2:"data:image/webp;base64,UklGRqADAABXRUJQVlA4TJQDAAAvQ0ATEAUkSXLjRv9/dc4CwGpg1luEBEiSTNuqe66ebXzbtm3btm3btm3btm2b5/kgzp0JwP8np1iFlVmtoCiO1+R0nknW0+wXO+MwVBo5SdVuZDI5q9NAEeYdqviG4gk57GgjllxmclXKniLSV9rdUqrS/5bqPx6aT06boavqCgh9UQF19LHQXT9YW3gcU1IYnqaIVdPTHT5pR0GUj+nUDQqj5aekEnPZK7ApSY/5ozAAbg0tc8lHGnlZsldOmasMGwB1paTMB8BtBwlazgFQnA/5Jwrg4zCJmg5ATnrGBADakqcZhgpQ0DVClwuAQxEp8gG8JDxmBgVQQArxlAPQk5XwWiygKplL8s4jT32QVqgMQCiVSJQFUM2/hJuCAUNGvusvmIuTk0u0mZIJIaYAkEcaoSsPKOBLwlm+gFkD3/QSilZ6E6URpj7yqOosISx1ARm8STjGBVjW+Sg3xmpJIq3mgEgvEg5RABsaP+QEAGEaGm2QmvwAQKNOJ0CIZwl7ANhWMdQHINQkyYQQ4odufAGYxFPpAQjwJGVXZTsAOEpqlu0AuD2u9Ab4e5yyp2CpCnDbRoaGswHGDvjF7CoYAgEVGBMfhQHyLLK9cB2AmWTKUgUAtdAH4OvRDlsAODEiZgBwuzAQ4HY/ZVthGQAXZzYDcLQwDKDEbC+cAmD7zBQAnhSGA3B3h98A9JgpBHCxOop7O5hyArJKmnjEH1CddJzu7+DRDoCOjI6mPAALK0MBrpgtBfGUE4BOtMpXVQEI9qPSH+DjYcJ+CmBzRSzlBiDKNu/88dsr8/gAEOAsqfUA+HuScIgDsKZhGAYAbMJllF4IPltHWu0AoZ4mnOYDWNAQYolgDGV0jPRaACK9SLguEDB2wEPTsOEwnEF6lrqADN4kPBUF6DgghHhpnSEaaWGUXb6QKU0JQGHfEn7IAig8e5QqGlBXUoKlJsDhXsoONsAEngRxFICSUjI+CgTgBomwFAco+mTUBaACK0PspwDQzOPn3FAVgED3SIjoxQYAijkjiU6nM5hDBp1Op9olJwBQzCMxosunklOU6Ck3Wi7LyAJigvDmWYpcLpEVPN7YojLHY+o4SiU7PlNdtsMCs03UQ7epUWZbYJcbEsmDic1fin63VKs0v6VIpdgtMZWwU9I4Kjh2yVK0Yql3vOHXQRvWFbrymKrg3Q335MOcn5nuMbZJcd0oTrxOESh0NX8K/skB"};
 /* letak judul, nomor, dan pemberi pada piagam */
 const PIAGAM={judul:{y:741,s:304,ls:12.5,w:4100},nomor:{y:881},pemberi:{y:997}};
 const TPL={
@@ -187,6 +204,20 @@ const TPL={
 /* Pilihan font judul: [nama, font, ketebalan]. Ukurannya disamakan menurut tinggi huruf kapital. */
 const FONTS=[["Poppins",POP,700],["Montserrat",MON,800],["League Spartan","'League Spartan',sans-serif",800],["Oswald","Oswald,sans-serif",700],["Anton","Anton,sans-serif",400],["Cinzel","Cinzel,serif",700],["Playfair Display","'Playfair Display',serif",800],["Abril Fatface","'Abril Fatface',serif",400],["Alfa Slab One","'Alfa Slab One',serif",400]];
 
+/* Semua font yang bisa dipilih. w: dua angka = variable font (tebalnya bebas di antara keduanya), daftar = ketebalan yang tersedia. it = punya italic asli, wd = rentang lebar huruf */
+const W19=[100,200,300,400,500,600,700,800,900];
+const FAM=[["Sans serif",[["Poppins",W19,1],["Montserrat",[100,900],1],["Plus Jakarta Sans",[200,800],1],["Archivo",[100,900],1,[62,125]],["Inter",[100,900],1],["Lato",[100,300,400,700,900],1],["League Spartan",[100,900]],["Nunito",[200,1000],1],["Open Sans",[300,800],1,[75,100]],["Raleway",[100,900],1],["Roboto Flex",[100,1000],0,[25,151]]]],
+  ["Judul",[["Alfa Slab One",[400]],["Anton",[400]],["Bebas Neue",[400]],["Oswald",[200,700]]]],
+  ["Serif",[["Abril Fatface",[400]],["Cinzel",[400,900]],["Cormorant Garamond",[300,700],1],["EB Garamond",[400,800],1],["Libre Baskerville",[400,700],1],["Lora",[400,700],1],["Playfair Display",[400,900],1]]],
+  ["Tulisan tangan",[["Allura",[400]],["Dancing Script",[400,700]],["Great Vibes",[400]],["Pacifico",[400]],["Pinyon Script",[400]]]]]
+  .flatMap(([c,a])=>a.map(([n,w,it,wd])=>({n,c,w,it,wd,v:w.length===2,css:{Poppins:POP,Montserrat:MON,"Plus Jakarta Sans":SANS}[n]||(/ /.test(n)?`'${n}'`:n)+(c==="Serif"?",serif":c==="Tulisan tangan"?",cursive":",sans-serif")})));
+const famOf=n=>FAM.find(f=>f.n===n),famName=css=>(FAM.find(f=>f.css===css)||FAM[0]).n;
+const NAMEW={100:"Thin",200:"Extra Light",300:"Light",400:"Regular",500:"Medium",600:"Semi Bold",700:"Bold",800:"Extra Bold",900:"Black",1000:"Extra Black"};
+/* pilihan tebal. Font yang hanya punya satu ketebalan tetap bisa ditebalkan oleh browser */
+const weights=f=>f.v?Object.keys(NAMEW).map(Number).filter(w=>w>=f.w[0]&&w<=f.w[1]):f.w.length>1?f.w:[f.w[0],700];
+const nearW=(f,w)=>f.v?Math.min(f.w[1],Math.max(f.w[0],w)):weights(f).reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a);
+const WIDTHS=[[25,"ultra-condensed"],[50,"ultra-condensed"],[62.5,"extra-condensed"],[75,"condensed"],[87.5,"semi-condensed"],[100,"normal"],[112.5,"semi-expanded"],[125,"expanded"],[150,"extra-expanded"]].slice(1);
+
 /* Bentuk kotak putih di belakang logo */
 function platePath(g,{x,y,w,h},shape,round){
   g.beginPath();
@@ -195,11 +226,12 @@ function platePath(g,{x,y,w,h},shape,round){
   else g.roundRect(x,y,w,h,shape==="rect"?round/100*h/2:h/2);
 }
 /* Bagian tetap template Offline: kotak logo, kotak QR, dan pita bawah */
-function frameOffline(g,k,has,scan,plate,shape,round){
+const FOOT={band:"#297027",icon:"#ffffff",legal:"#ffffff"};
+function frameOffline(g,k,has,scan,plate,shape,round,foot){
   g.fillStyle="#fff";
   if(plate){platePath(g,plate,shape,round);g.fill()}
   if(has("scan")){g.save();g.shadowColor="rgba(0,0,0,.45)";g.shadowBlur=16*k;g.shadowOffsetX=6*k;g.shadowOffsetY=2*k;g.beginPath();g.roundRect(4139+scan.dx,1938+scan.dy,388,468,42);g.fill();g.restore()}
-  g.fillStyle="#297027";g.fillRect(0,3129,4750,118);g.fillStyle="#fff";g.fillRect(0,3247,4750,112);
+  g.fillStyle=foot.band;g.fillRect(0,3129,4750,118);g.fillStyle=foot.legal;g.fillRect(0,3247,4750,112);
 }
 
 /* Background contoh */
@@ -233,11 +265,13 @@ function build(saved){
 for(const t in TPL){
   const T=TPL[t],o=(saved.st||{})[t]||{},y=o.style||{};T.docs=T.docs||[{k:"satu",l:"Sertifikat",v:{}}];
   const S=st[t]=st[t]||{def:{main:null,p:null},sdef:{},small:{}};Object.assign(S,{shared:{},docs:{},sig:[],doc:T.docs.some(d=>d.k===o.doc)?o.doc:T.docs[0].k,bg:{main:null,p:null},slot:{},
-    style:{font:FONTS.some(f=>f[0]===y.font)?y.font:""},sty:{},logos:[],plate:{shape:"capsule",round:20}});
-  const isHex=c=>/^#[0-9a-f]{6}$/i.test(c);
-  for(const k in o.sty||{}){const a=o.sty[k]||{},b=S.sty[k]={};if(isHex(a.c1))b.c1=a.c1;if(a.c2===null||isHex(a.c2))b.c2=a.c2;if(typeof a.so==="boolean")b.so=a.so;if(isHex(a.sc))b.sc=a.sc;if(a.sw>0&&a.sw<=200)b.sw=+a.sw;if(["miter","round","soft"].includes(a.r))b.r=a.r}
+    style:{font:FONTS.some(f=>f[0]===y.font)?y.font:""},sty:{},logos:[],plate:{shape:"capsule",round:20},foot:{...FOOT}});
+  const isHex=c=>/^#[0-9a-f]{6}$/i.test(c),num=(a,b)=>v=>typeof v==="number"&&v>=a&&v<=b,yn=v=>typeof v==="boolean",of=(...a)=>v=>a.includes(v);
+  const TY={ff:v=>str(v)&&!!famOf(v),w:num(100,1000),it:of("","italic","oblique"),ul:yn,sk:yn,sz:num(.2,4),ls:num(-200,1000),ws:num(-300,2000),lh:num(.6,4),kern:yn,al:of("left","center","right","justify"),tc:of("","upper","lower","cap"),sm:yn,bs:num(-100,100),cr:num(-180,180),vt:yn,wd:num(50,150)};
+  for(const k in o.sty||{}){const a=o.sty[k]||{},b=S.sty[k]={};if(isHex(a.c1))b.c1=a.c1;if(a.c2===null||isHex(a.c2))b.c2=a.c2;if(typeof a.so==="boolean")b.so=a.so;if(isHex(a.sc))b.sc=a.sc;if(a.sw>0&&a.sw<=200)b.sw=+a.sw;if(["miter","round","soft"].includes(a.r))b.r=a.r;for(const p in TY)if(TY[p](a[p]))b[p]=a[p]}
   if(!o.sty&&T.sig)for(const [k,on,w] of[["judul",y.sj,44],["event",y.se,18]]){const b={};if(on===false)b.so=false;if(y.sw>=25&&y.sw!==100)b.sw=w*y.sw/100;if(Object.keys(b).length)S.sty[k]=b} /* dari versi lama */
   if(T.logos)S.logos=Array.isArray(o.logos)?o.logos.filter(id=>str(id)&&(!/^logo[123]$/.test(id)||(((saved.files||{})[t]||{}).slot||{})[id])):[];
+  for(const k in FOOT)if(isHex((o.foot||{})[k]))S.foot[k]=o.foot[k];
   if(o.plate){if(["capsule","rect","squircle"].includes(o.plate.shape))S.plate.shape=o.plate.shape;if(o.plate.round>=0&&o.plate.round<=100)S.plate.round=+o.plate.round}
   for(const f of T.fields)if(!f.per)S.shared[f.k]=o.shared&&str(o.shared[f.k])?o.shared[f.k]:f.v;
   for(const d of T.docs){const p=o.docs&&o.docs[d.k]||{},v=S.docs[d.k]={};for(const f of T.fields)if(f.per)v[f.k]=str(p[f.k])?p[f.k]:first(f,d)}
@@ -251,7 +285,7 @@ for(const t in TPL){
 function first(f,d){return f.k in d.v?d.v[f.k]:f.v}
 /* isi desain tanpa posisi menu. local = gambar baru yang belum ada di Drive */
 const usedIds=t=>[...st[t].sig.map(p=>p.id),...st[t].logos,...TPL[t].imgs.filter(o=>o.l).map(o=>o.k)];
-function data(){const o={},files={};for(const t in st){const S=st[t],{shared,docs,sig,style,scan,sty,logos,plate}=S;o[t]={shared,docs,sig,style,scan,sty,logos,plate};
+function data(){const o={},files={};for(const t in st){const S=st[t],{shared,docs,sig,style,scan,sty,logos,plate}=S;o[t]={shared,docs,sig,style,scan,sty,logos,plate};if(Object.keys(FOOT).some(k=>S.foot[k]!==FOOT[k]))o[t].foot={...S.foot};
   const F=files[t]={bg:{},slot:{}},ref=x=>x.fid?{fid:x.fid,...(x.name?{name:x.name}:{})}:x.none?{none:1}:{local:1};
   for(const g of["main","p"])if(S.bg[g])F.bg[g]=ref(S.bg[g]);
   for(const k of usedIds(t))if(S.slot[k])F.slot[k]=ref(S.slot[k])}return{v:1,st:o,files}}
@@ -266,21 +300,46 @@ function save(){if(gone)return;const v=data();v.tab=tab;v.meta=meta;if(pend)v.lo
 function nomor(t,d){const i=TPL[t].docs.findIndex(x=>x.k===d);return st[t].shared.nomor.replace(/\d+/,n=>String(+n+i).padStart(n.length,"0"))}
 function value(t,d,f){return f.val!==undefined?f.val:f.per?st[t].docs[d][f.k]:f.k==="nomor"&&TPL[t].docs.length>1?nomor(t,d):st[t].shared[f.k]}
 let caps={};
-function capOf(f,b){const k=b+f;if(!caps[k]){const g=document.createElement("canvas").getContext("2d");g.font=`${b} 1000px ${f}`;caps[k]=g.measureText("E").actualBoundingBoxAscent/1000||.7}return caps[k]}
+function capOf(f,b){const k=b+f;if(!caps[k]){ask(`${b} 40px ${f}`);const g=document.createElement("canvas").getContext("2d");g.font=`${b} 1000px ${f}`;caps[k]=g.measureText("E").actualBoundingBoxAscent/1000||.7}return caps[k]}
 /* Gaya tiap teks (warna, gradasi, stroke), sama untuk semua dokumen. so = stroke nyala, sc/sw/r = warna, tebal, sudut. */
 const hex=c=>c.length===4?"#"+[...c.slice(1)].map(x=>x+x).join(""):c;
-const SIGF={nama:{k:"nama",s:52.8,c:BLK},jab:{k:"jab",s:30.8,c:BLK}};
+const SIGF={nama:{k:"nama",s:52.8,c:BLK,f:POP,b:700,lh0:1.12},jab:{k:"jab",s:30.8,c:BLK,f:POP,b:400,lh0:1.12}};
 function baseSty(f){const a=Array.isArray(f.c);return{c1:hex(a?f.c[0]:f.c),c2:a?hex(f.c[1]):null,so:!!(f.st||f.gl),sc:f.st?hex(f.st[0]):f.gl||(f.c==="#fff"?"#123d18":"#ffffff"),sw:f.st?f.st[1]:f.gl?8:Math.max(4,Math.round(f.s*.12)),r:f.gl?"soft":"miter"}}
-function styOf(t,f){return{...baseSty(f),...st[t].sty[f.k]}}
+/* Bawaan tipografi. sz = skala ukuran, ls dan ws = seperseribu ukuran huruf, bs = persen ukuran huruf */
+const ROWLH=1.376;
+function baseTy(f){return{ff:famName(f.f),w:f.b,it:"",ul:false,sk:false,sz:1,ls:Math.round((f.ls||0)/f.s*1000),ws:0,lh:f.lh0||(f.row?ROWLH:1.45),kern:!f.ls,al:f.al||"center",tc:"",sm:false,bs:0,cr:0,vt:false,wd:100}}
+const titleFont=(t,f)=>f.k==="judul"&&st[t].style.font&&!(st[t].sty.judul||{}).ff?FONTS.find(x=>x[0]===st[t].style.font):null;
+function styOf(t,f){const y={...baseSty(f),...baseTy(f)},tf=titleFont(t,f);if(tf){y.ff=tf[0];y.w=tf[2]}return Object.assign(y,st[t].sty[f.k])}
 function dress(t,f,r,scale=1){const y=styOf(t,f);r.c=y.c2?[y.c1,y.c2]:y.c1;r.st=y.so?[y.sc,y.sw*scale,y.r]:null;delete r.gl;return r}
+/* font yang dipakai dimuat saat pertama kali dibutuhkan, lalu gambar diperbarui */
+const asked=new Map();let adv=new Map();
+function ask(spec){if(!asked.has(spec))asked.set(spec,document.fonts.load(spec).catch(()=>{}).then(()=>{caps={};adv=new Map();spots();draw()}))}
+/* menerapkan tipografi ke satu teks. r.cus = perlu digambar huruf demi huruf */
+function typo(t,f,r){
+  const own=st[t].sty[f.k]||{},y=styOf(t,f),F=famOf(y.ff),W=TPL[t].W,H=TPL[t].H;
+  r.f=F.css;r.b=y.w===f.b&&y.ff===famName(f.f)?f.b:nearW(F,y.w);if(titleFont(t,f))r.one=1;
+  r.it=y.it==="italic";r.ob=y.it==="oblique";
+  if(F.wd&&y.wd!==100){const wd=Math.min(F.wd[1],Math.max(F.wd[0],y.wd));r.sx=WIDTHS.reduce((a,b)=>Math.abs(b[0]-wd)<Math.abs(a[0]-wd)?b:a)[1]}
+  r.s=f.s*y.sz;if(y.ff!==famName(f.f))r.s*=capOf(f.f,f.b)/capOf(r.f,r.b);
+  r.sz=y.sz;r.ls=own.ls===undefined?(f.ls||0)*y.sz:y.ls/1000*r.s;r.ws=y.ws/1000*r.s;r.bs=y.bs/100*r.s;
+  if(own.lh!==undefined)r.lhx=y.lh;
+  r.al0=f.al;r.al=y.al;r.tc=y.tc;r.sm=y.sm;r.cr=y.cr;r.vt=y.vt;r.ul=y.ul;r.sk=y.sk;r.kern=y.kern;
+  if(y.sz>1&&f.y&&!f.al&&f.w>W*.3){r.w=Math.max(f.w,W*.94);r.pw=f.w} /* teks yang diperbesar boleh selebar kertas */
+  if(r.vt){r.w=H*.6;r.pw=f.w}
+  r.cus=!!(r.ws||r.sm||r.cr||r.vt||r.ob||r.al==="justify"||r.kern!==!r.ls);
+  ask(font(r,40));ask(font(r,40,1));return r}
+/* huruf besar, kecil, atau kapital di awal kata */
+function tcase(m,x){if(m==="upper")return x.toLocaleUpperCase("id");if(m==="lower")return x.toLocaleLowerCase("id");
+  if(m==="cap"){if(!/\p{Ll}/u.test(x))x=x.toLocaleLowerCase("id");return x.replace(/(^|[\s*\-\/(])(\p{L})/gu,(a,b,c)=>b+c.toLocaleUpperCase("id"))}return x}
+const runs=(f,p)=>parse(tcase(f.tc,p));
 /* Daftar teks dan gambar yang berlaku sekarang, termasuk tanda tangan yang posisinya dihitung */
 function fields(t,d){
-  const T=TPL[t],S=st[t],y=S.style,pos=T.docs.find(x=>x.k===d).pos||{},out=T.fields.map(f0=>{const f={...f0,...pos[f0.k]},r={...f};
-    if(f.k==="judul"&&y.font){const [,ff,b]=FONTS.find(x=>x[0]===y.font);r.s=f.s*capOf(f.f,f.b)/capOf(ff,b);r.f=ff;r.b=b;r.one=1}
-    if(f.img==="scan"){r.x+=S.scan.dx;r.y+=S.scan.dy}dress(t,f,r);return r});
+  const T=TPL[t],S=st[t],pos=T.docs.find(x=>x.k===d).pos||{},out=T.fields.map(f0=>{const f={...f0,...pos[f0.k]},r=typo(t,f,{...f});
+    if(f.img==="scan"){r.x+=S.scan.dx;r.y+=S.scan.dy}dress(t,f,r,r.sz);return r});
   /* baris di bawah nama event: baris kosong dilewati, dan tanggal turun sedikit bila ada tiga baris */
-  let n=0;for(const f of out)if(f.row&&value(t,d,f).trim())f.y=2167+93*n++;
-  if(n>2)out.find(f=>f.k==="tanggal").y=2503;
+  let n=0,last=0;for(const f of out)if(f.row&&value(t,d,f).trim()){const step=93*f.sz*(f.lhx?f.lhx/ROWLH:1);
+    f.y=n++?last+step:2167+Math.max(0,f.sz-1)*48;f.down=1;f.step=step;last=f.y+(f.vt?0:value(t,d,f).trim().split("\n").length-1)*step}
+  if(n){const f=out.find(f=>f.k==="tanggal");f.y=Math.max(f.y,Math.min(last+150,Math.max(2520,last+100)))}
   if(T.sig)out.push(...sigLayout(t).text);
   return out}
 /* Tata letak tanda tangan. Lebar kolom mengikuti jumlahnya. Nama atau jabatan yang panjang mengecil sampai 80%,
@@ -288,16 +347,16 @@ function fields(t,d){
 const scratch=document.createElement("canvas").getContext("2d");
 function sigLayout(t){
   const T=TPL[t],S=st[t],N=S.sig.length;if(!N)return{text:[],img:[]};
-  const w=T.sig.w[N],row=(key,s,b)=>{
-    const f={w,s,f:POP,b,n:1},two=S.sig.some(p=>measure(scratch,f,s,parse(p[key].trim()))*.8>w);if(two)f.n=2;
-    const size=Math.min(...S.sig.map(p=>fit(scratch,f,p[key]).s)),lines=S.sig.map(p=>p[key].trim()?fit(scratch,{...f,s:size},p[key]).lines.length:0);
-    return{size,n:f.n,lines,lh:size*(two?1.12:1.2)}},
-    A=row("nama",52.8,700),B=row("jab",30.8,400),
-    extra=Math.max(...S.sig.map((p,i)=>Math.max(0,A.lines[i]-1)*A.lh+Math.max(0,B.lines[i]-1)*B.lh)),q=376-extra,text=[],img=[];
+  const w=T.sig.w[N],row=(key,F)=>{
+    const f=typo(t,F,{w,s:F.s,f:F.f,b:F.b,n:1}),two=!f.vt&&S.sig.some(p=>measure(scratch,f,f.s,runs(f,p[key].trim()))*.8>w);if(two)f.n=2;
+    const size=Math.min(...S.sig.map(p=>fit(scratch,f,p[key]).s)),lines=S.sig.map(p=>p[key].trim()?fit(scratch,{...f,s:size,ls:f.ls*size/f.s,ws:f.ws*size/f.s},p[key]).lines.length:0),k=size/f.s;
+    return{f:{...f,s:size,ls:f.ls*k,ws:f.ws*k,bs:f.bs*k},size,lines,lh:size*(f.lhx||(two?1.12:1.2)),up:Math.max(0,size/F.s-1),k:size/F.s}},
+    A=row("nama",SIGF.nama),B=row("jab",SIGF.jab),upA=A.up*38,gap=52*(1+Math.max(A.up*.5,B.up*.75)), /* huruf yang diperbesar mendorong QR mengecil */
+    extra=upA+gap-52+B.up*8+Math.max(...S.sig.map((p,i)=>Math.max(0,A.lines[i]-1)*A.lh+Math.max(0,B.lines[i]-1)*B.lh)),q=Math.max(120,376-extra),text=[],img=[];
   S.sig.forEach((p,i)=>{
-    const x=T.sig.at[N][i]+p.dx,y=2585+p.dy,yn=y+q+73,yj=yn+Math.max(0,A.lines[i]-1)*A.lh+52,c={x,w,f:POP,c:BLK,top:1};
+    const x=T.sig.at[N][i]+p.dx,y=2585+p.dy,yn=y+q+73+upA,yj=yn+Math.max(0,A.lines[i]-1)*A.lh+gap,c={x,c:BLK,top:1};
     img.push({k:p.id,l:"gambar tanda tangan",sig:1,x:x-q/2,y,w:q,h:q});
-    text.push(dress(t,SIGF.nama,{...c,k:"nama-"+p.id,l:"nama penanda tangan",val:p.nama,y:yn,s:A.size,b:700,n:A.n,lh:A.lh},A.size/52.8),dress(t,SIGF.jab,{...c,k:"jab-"+p.id,l:"jabatan",val:p.jab,y:yj,s:B.size,b:400,n:B.n,lh:B.lh},B.size/30.8))});
+    text.push(dress(t,SIGF.nama,{...A.f,...c,k:"nama-"+p.id,l:"nama penanda tangan",val:p.nama,y:yn,lh:A.lh},A.k),dress(t,SIGF.jab,{...B.f,...c,k:"jab-"+p.id,l:"jabatan",val:p.jab,y:yj,lh:B.lh},B.k))});
   return{text,img}}
 /* Bagian gambar yang benar-benar terisi, tanpa pinggiran putih atau transparan */
 const trims=new WeakMap();
@@ -332,11 +391,20 @@ function idb(mode,fn){return new Promise((ok,no)=>{const r=indexedDB.open("mdSer
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
 
 /* ============ MENGGAMBAR ============ */
-const font=(f,s,b)=>`${b&&!f.one?Math.max(700,f.b):f.b} ${s}px ${f.f}`;
+const font=(f,s,b)=>`${f.it?"italic ":""}${b&&!f.one?Math.max(700,f.b):f.b} ${f.sx?f.sx+" ":""}${s}px ${f.f}`;
 /* "*tebal*" menjadi potongan teks {t,b} */
 function parse(p){const out=[];let i=0;for(const m of p.matchAll(/\*([^*]+)\*/g)){if(m.index>i)out.push({t:p.slice(i,m.index)});out.push({t:m[1],b:1});i=m.index+m[0].length}
   if(i<p.length)out.push({t:p.slice(i)});return out}
-function measure(g,f,s,line){let w=0;const ls=(f.ls||0)*s/f.s;for(const p of line){g.font=font(f,s,p.b);
+function width(g,spec,x){const k=spec+"|"+x;let v=adv.get(k);if(v===undefined){g.font=spec;adv.set(k,v=g.measureText(x).width)}return v}
+/* letak tiap huruf dalam satu baris (atau satu kolom untuk teks vertikal) */
+function glyphs(g,f,s,line){const q=s/f.s,ls=(f.ls||0)*q,ws=(f.ws||0)*q,out=[];let x=0,pr=null;
+  for(const p of line){const spec=font(f,1000,p.b);for(const c0 of p.t){
+    const up=c0.toUpperCase(),low=f.sm&&c0!==up&&up.length===1,c=low?up:c0,m=low?.8:1,a=width(g,spec,c)/1000*s*m;
+    if(f.vt){const h=(c===" "?.5:1.08*m)*s;out.push({c,x,a,h,m,b:p.b});x+=h+ls+(c===" "?ws:0);continue}
+    if(pr&&f.kern&&pr.spec===spec&&pr.m===m)x+=(width(g,spec,pr.c+c)-width(g,spec,pr.c)-width(g,spec,c))/1000*s*m;
+    out.push({c,x,a,m,b:p.b});x+=a+ls+(c===" "?ws:0);pr={spec,m,c}}}
+  return{out,w:out.length?x-ls:0}}
+function measure(g,f,s,line){if(f.cus)return glyphs(g,f,s,line).w;let w=0;const ls=(f.ls||0)*s/f.s;for(const p of line){g.font=font(f,s,p.b);
   p.w=ls?[...p.t].reduce((a,c)=>a+g.measureText(c).width+ls,0):g.measureText(p.t).width;w+=p.w}return w-(line.length?ls:0)}
 function wrap(g,f,s,segs){
   const toks=segs.flatMap(p=>p.t.split(/(\s+)/).filter(Boolean).map(t=>({t,b:p.b}))),lines=[];let cur=[];
@@ -347,23 +415,41 @@ function wrap(g,f,s,segs){
     cur.push(t)}
   lines.push(join(trim(cur)));return lines}
 function fit(g,f,text){
-  const paras=(f.n>1?text.split("\n"):[text]).map(p=>parse(p.trim()));const min=f.s*.32;
+  const paras=text.trim().split("\n").map(p=>runs(f,p.trim()));const min=f.s*.32;
   for(let s=f.s;;s=Math.max(min,s-f.s*.02)){
-    const lines=f.n>1?paras.flatMap(p=>wrap(g,f,s,p)):paras,ws=lines.map(l=>measure(g,f,s,l));
-    const ok=lines.length<=f.n&&ws.every(w=>w<=f.w);if(ok||s<=min)return{s,lines,ws,ok}}
+    const lines=f.n>1&&!f.vt?paras.flatMap(p=>wrap(g,f,s,p)):paras,ws=lines.map(l=>measure(g,f,s,l));
+    const ok=(f.n===1||lines.length<=f.n)&&ws.every(w=>w<=f.w);if(ok||s<=min)return{s,lines,ws,ok}}
 }
 function text(g,f,r,k){
-  const q=r.s/f.s,ls=(f.ls||0)*q;
+  const q=r.s/f.s,ls=(f.ls||0)*q,L=r.lines.length,bw=f.vt?f.pw:Math.min(f.w,Math.max(f.pw||f.w,...r.ws)),bl=f.al0==="left"?f.x:f.x-bw/2,br=bl+bw,H=cvH;
   r.lines.forEach((line,i)=>{
-    const y=f.y-(f.s-r.s)*.35+(f.top?i*f.lh:(i-(r.lines.length-1)/2)*r.s*1.45),x0=f.al==="left"?f.x:f.x-r.ws[i]/2;
-    const each=fn=>{let x=x0;for(const p of line){g.font=font(f,r.s,p.b);
-      if(ls)for(const c of p.t){fn(c,x,y);x+=g.measureText(c).width+ls}else{fn(p.t,x,y);x+=p.w}}};
+    const G=f.cus?glyphs(g,f,r.s,line):null;let w=r.ws[i];
+    let y=f.y-(f.s-r.s)*.35+(f.vt?0:f.top?i*f.lh:f.down?i*f.step:(i-(L-1)/2)*r.s*(f.lhx||1.45))-(f.bs||0)*q,x0,X=0,Y=0;
+    if(f.vt){const gap=r.s*(f.lhx||1.3),wide=(L-1)*gap;X=(f.al==="left"?bl+r.s/2:f.al==="right"?br-r.s/2-wide:(bl+br-wide)/2)+i*gap;
+      Y=Math.max(w/2+40,Math.min(H-w/2-40,y-r.s*.35))-w/2}
+    else{if(f.al==="justify"){const n=G.out.filter(o=>o.c===" ").length;if(n&&w<br-bl){const e=(br-bl-w)/n;let c=0;for(const o of G.out){o.x+=c;if(o.c===" ")c+=e}w=br-bl}}
+      x0=f.al==="left"||f.al==="justify"&&w>=br-bl?bl:f.al==="right"?br-w:(bl+br)/2-w/2}
+    const A=f.vt?[0,Y]:[x0,0],B=f.vt?[0,Y+w]:[x0+w,0]; /* arah gradasi */
+    const ink=(a,b)=>{if(!Array.isArray(f.c))return f.c;const h=g.createLinearGradient(a[0],a[1],b[0],b[1]);f.c.forEach((c,j)=>h.addColorStop(j,c));return h};
+    const each=(fn,fill)=>{
+      if(G){for(const o of G.out)if(o.c!==" "){const cx=f.vt?X:x0+o.x+o.a/2,cy=f.vt?Y+o.x+o.h/2:y-r.s*o.m*.35,t=(f.cr||0)*Math.PI/180,C=Math.cos(t),S=Math.sin(t),inv=([a,b])=>[(a-cx)*C+(b-cy)*S,(b-cy)*C-(a-cx)*S];
+          g.save();g.font=font(f,r.s*o.m,o.b);g.translate(cx,cy);if(t)g.rotate(t);if(f.ob)g.transform(1,0,-.21,1,0,0);if(fill)g.fillStyle=ink(inv(A),inv(B));fn(o.c,-o.a/2,r.s*o.m*.35);g.restore()}return}
+      let x=x0;for(const p of line){g.font=font(f,r.s,p.b);
+        if(ls)for(const c of p.t){fn(c,x,y);x+=g.measureText(c).width+ls}else{fn(p.t,x,y);x+=p.w}}};
+    /* garis bawah dan garis coret */
+    const th=Math.max(1,r.s*.065),caps0=!line.some(p=>/\p{Ll}/u.test(p.t)),bars=[];
+    if(w){if(f.ul)bars.push(f.vt?[X+r.s*.58,Y,th,w]:[x0,y+r.s*.12,w,th]);if(f.sk)bars.push(f.vt?[X-th/2,Y,th,w]:[x0,y-r.s*(caps0?.38:.29),w,th])}
     if(f.st){const [col,w,r0]=f.st,lw=w*q;g.save();g.strokeStyle=col;g.lineWidth=lw;g.lineJoin=r0==="miter"?"miter":"round";g.miterLimit=3;
-      if(r0==="soft"){g.shadowColor=col;g.shadowBlur=lw*2.75*k}each((t,x,y)=>g.strokeText(t,x,y));g.restore()}
-    if(Array.isArray(f.c)){const h=g.createLinearGradient(x0,0,x0+r.ws[i],0);f.c.forEach((c,j)=>h.addColorStop(j,c));g.fillStyle=h}else g.fillStyle=f.c;
-    each((t,x,y)=>g.fillText(t,x,y))});
+      if(r0==="soft"){g.shadowColor=col;g.shadowBlur=lw*2.75*k}for(const b of bars)g.strokeRect(...b);each((t,x,y)=>g.strokeText(t,x,y));g.restore()}
+    g.fillStyle=ink(A,B);for(const b of bars)g.fillRect(...b);
+    each((t,x,y)=>g.fillText(t,x,y),1)});
 }
+let cvH=0;
 function slotImg(t,k){const o=st[t].slot[k];return o?o.img:st[t].sdef[k]||null}
+/* ikon media sosial diwarnai ulang; bagian dalamnya tembus ke warna pita */
+const tints=new Map();
+function tint(img,c){if(c==="#ffffff")return img;const old=tints.get(img);if(old&&old.c===c)return old.cv;
+  const n=document.createElement("canvas"),g=n.getContext("2d");n.width=img.width;n.height=img.height;g.drawImage(img,0,0);g.globalCompositeOperation="source-in";g.fillStyle=c;g.fillRect(0,0,n.width,n.height);tints.set(img,{c,cv:n});return n}
 function contain(g,img,o){const r=Math.min(o.w/img.width,o.h/img.height),w=img.width*r,h=img.height*r;g.drawImage(img,o.x+(o.w-w)/2,o.y+(o.h-h)/2,w,h)}
 function cover(g,img,W,H){g.fillStyle="#fff";g.fillRect(0,0,W,H);const r=Math.max(W/img.width,H/img.height),w=img.width*r,h=img.height*r;g.drawImage(img,(W-w)/2,(H-h)/2,w,h)}
 /* background yang berlaku: piagam memakai yang khusus bila ada, selain itu ikut background utama */
@@ -375,12 +461,12 @@ function paint(c,t,d,k,edit){
   const T=TPL[t],{W,H}=T;c.width=Math.round(W*k);c.height=Math.round(H*k);const g=c.getContext("2d");g.scale(k,k);g.imageSmoothingQuality="high";
   const img=W*k<=1600&&small(t,d)||bgOf(t,d),has=n=>!!slotImg(t,n)||!!edit&&n==="scan"&&!st[t].slot.scan;
   if(img)cover(g,img,W,H);else T.draw(g);
-  if(T.over)T.over(g,k,has,st[t].scan,T.logos?logoLayout(t).plate:null,st[t].plate.shape,st[t].plate.round);
-  for(const o of images(t)){if(o.logo){const {b,img:m}=o.logo;g.drawImage(m,b.x,b.y,b.w,b.h,o.x,o.y,o.w,o.h);continue}const i=slotImg(t,o.k);if(i&&!(o.need&&!st[t].shared[o.need].trim()))contain(g,i,o);
+  if(T.over)T.over(g,k,has,st[t].scan,T.logos?logoLayout(t).plate:null,st[t].plate.shape,st[t].plate.round,st[t].foot);
+  for(const o of images(t)){if(o.logo){const {b,img:m}=o.logo;g.drawImage(m,b.x,b.y,b.w,b.h,o.x,o.y,o.w,o.h);continue}const i=slotImg(t,o.k);if(i&&!(o.need&&!st[t].shared[o.need].trim()))contain(g,o.need?tint(i,st[t].foot.icon):i,o);
     else if(edit&&(o.sig||o.k==="scan"&&has("scan")))hole(g,o.x,o.y,o.w,o.h,o.sig?["Klik untuk","isi QR / ttd"]:["Klik untuk","isi QR"],o.w*.122)}
   if(edit&&T.logos&&!st[t].logos.length)hole(g,LOGOBOX.x,LOGOBOX.y,LOGOBOX.w,LOGOBOX.h,["Klik untuk tambah logo"],72);
   if(edit&&!img&&T.bgp)hole(g,BGBOX.x,BGBOX.y,BGBOX.w,BGBOX.h,["Klik untuk isi background","Kotak ini tidak ikut diunduh"],72);
-  g.textAlign="left";g.textBaseline="alphabetic";const over=[];
+  g.textAlign="left";g.textBaseline="alphabetic";cvH=H;const over=[];
   for(const f of fields(t,d)){const v=value(t,d,f);if(!v.trim()||(f.img&&!has(f.img)))continue;
     const r=fit(g,f,v);if(!r.ok)over.push(f.k);text(g,f,r,k)}
   return over;
@@ -433,32 +519,93 @@ $("sfile").onchange=e=>{const f=e.target.files[0];if(f&&want)setSlot(want[0],wan
 const mkBtn=(x,label,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=x;b.setAttribute("aria-label",label);b.onclick=fn;return b};
 /* satu kolom isian */
 function input(f,val,set){
-  const d=document.createElement("div"),l=document.createElement("label"),i=document.createElement(f.n>1?"textarea":"input");
-  d.className="f";l.textContent=f.l;l.htmlFor=i.id="f-"+f.k;if(f.n>1)i.rows=3;else i.type="text";i.value=val;
+  const d=document.createElement("div"),l=document.createElement("label"),i=document.createElement("textarea");
+  d.className="f";l.textContent=f.l;l.htmlFor=i.id="f-"+f.k;i.rows=f.n>1?3:1;if(f.n===1)i.className="one";i.value=val;
   i.oninput=()=>{set(i.value);save();if(f.row){spots();setActive(f.k)}draw()};i.onfocus=()=>setActive(f.k);i.onblur=()=>setActive(null);d.append(l,i,warn(f.k),styleBox(f));return d}
 function warn(k){const w=document.createElement("p");w.className="warn";w.id="w-"+k;w.hidden=true;w.textContent="Teks terlalu panjang untuk tempatnya. Coba dipersingkat.";return w}
-/* pengatur warna dan stroke untuk satu teks */
+/* ---- panel gaya teks: satu teks (f) atau semua teks sekaligus (f = null) ---- */
+const panels=()=>{document.querySelectorAll(".sty").forEach(b=>b.paint&&b.paint());fontUi()};
+const ICO=(...l)=>`<svg viewBox="0 0 20 20" aria-hidden="true">${l.map(([a,b],i)=>`<path d="M${a} ${4+i*4}H${b}"/>`).join("")}</svg>`;
 function styleBox(f){
-  const t=tab,box=document.createElement("details"),sum=document.createElement("summary"),sw=document.createElement("i"),body=document.createElement("div"),mk=(tag,p={})=>Object.assign(document.createElement(tag),p);
-  box.className="sty";box.dataset.sty=f.k;sum.append(sw,"Warna dan stroke");box.append(sum,body);
-  const set=p=>{st[t].sty[f.k]={...st[t].sty[f.k],...p};save();paintUi();draw()},line=(...x)=>{const d=mk("div",{className:"ln"});d.append(...x);return d},
-    lab=(x,i)=>{const l=mk("label",{className:"chk"});l.append(...(i.type==="checkbox"?[i,x]:[x,i]));return l},
-    c1=mk("input",{type:"color"}),c2=mk("input",{type:"color"}),gr=mk("input",{type:"checkbox"}),so=mk("input",{type:"checkbox"}),sc=mk("input",{type:"color"}),
-    w=mk("input",{type:"range",min:1,max:Math.max(12,Math.round(f.s*.3)),step:1}),seg=mk("div",{className:"seg"}),stroke=mk("div");
-  c2.setAttribute("aria-label","Warna kedua");
-  c1.oninput=()=>set({c1:c1.value});c2.oninput=()=>set({c2:c2.value});gr.onchange=()=>set({c2:gr.checked?c2.value:null});
-  so.onchange=()=>set({so:so.checked});sc.oninput=()=>set({sc:sc.value});w.oninput=()=>set({sw:+w.value});
-  for(const [k,x] of[["miter","Lancip"],["round","Tumpul"],["soft","Lembut"]]){const b=mk("button",{type:"button",textContent:x});b.dataset.r=k;b.onclick=()=>set({r:k});seg.append(b)}
-  const wl=mk("label",{textContent:"Tebal"});wl.append(w);stroke.append(line(lab("Warna stroke",sc)),wl,mk("label",{textContent:"Sudut"}),seg);
-  body.append(line(lab("Warna",c1),lab("Gradasi",gr),c2),line(lab("Stroke",so)),stroke);
-  function paintUi(){const y=styOf(t,f);c1.value=y.c1;gr.checked=!!y.c2;c2.hidden=!y.c2;c2.value=y.c2||c2.dataset.v||y.c1;so.checked=y.so;stroke.hidden=!y.so;sc.value=y.sc;w.value=y.sw;
-    sw.style.background=y.c2?`linear-gradient(90deg,${y.c1},${y.c2})`:y.c1;for(const b of seg.children)b.setAttribute("aria-pressed",b.dataset.r===y.r)}
-  paintUi();return box}
+  const t=tab,all=!f,F=f||{k:"*",s:67.6,c:BLK,f:POP,b:400},box=document.createElement("details"),sum=document.createElement("summary"),sw=document.createElement("i"),body=document.createElement("div"),
+    mk=(tag,p={},...ch)=>{const e=Object.assign(document.createElement(tag),p);e.append(...ch);return e};
+  box.className="sty";box.dataset.sty=F.k;sum.append(sw,all?"Atur semua teks":"Gaya teks");box.append(sum,body);
+  const keys=()=>all?styFields(t):[f];
+  /* nilai sekarang. Untuk semua teks, nilai yang berbeda-beda menjadi undefined */
+  const get=()=>{if(!all)return styOf(t,f);const a=keys().map(x=>styOf(t,x)),o={};for(const k in a[0])if(a.every(y=>y[k]===a[0][k]))o[k]=a[0][k];return o};
+  const set=p=>{const S=st[t],n={...S.sty};for(const x of keys()){const c=n[x.k]={...n[x.k],...p};
+      if("ff"in p&&!("w"in p)){delete c.w;delete c.wd}} /* ganti font: tebal dan lebar kembali ke bawaan */
+    S.sty=n;save();panels();footUi();spots();draw()};
+  let paint=null;
+  const swatch=()=>{const y=get();sw.style.background=y.c1?y.c2?`linear-gradient(90deg,${y.c1},${y.c2})`:y.c1:"conic-gradient(#c00a00,#28702a,#121d42,#c00a00)"};
+  function make(){
+    const ups=[],line=(...x)=>mk("div",{className:"ln"},...x),chk=(x,i)=>mk("label",{className:"chk"},...(i.type==="checkbox"?[i,x]:[x,i]));
+    const lab=(x,c,cl="")=>mk("label",{className:cl},x,c);
+    /* pilihan */
+    const sel=(name,key,opts,put,wide)=>{const s=mk("select");s.onchange=()=>{if(s.value!=="?")put(s.value)};
+      ups.push(y=>{const v=y[key],list=opts(y);s.replaceChildren(...(v===undefined?[mk("option",{value:"?",textContent:"Campuran"})]:[]),...list);s.value=v===undefined?"?":String(v)});return lab(name,s,wide?"wide":"")};
+    /* angka dengan penggeser */
+    const num=(name,key,min,max,step,o={})=>{const r=mk("input",{type:"range",min,max,step}),n=mk("input",{type:"number",min,max,step});r.setAttribute("aria-label",name);n.setAttribute("aria-label",name+", angka");
+      const out=o.out||(v=>v),inn=o.in||(v=>v),put=v=>{if(v===""||!isFinite(v))return;set({[key]:inn(Math.min(max,Math.max(min,+v)))})};
+      r.oninput=()=>put(r.value);n.onchange=()=>put(n.value);
+      const row=mk("div",{className:"nr"},mk("label",{textContent:name}),r,n);
+      ups.push(y=>{const v=y[key]===undefined?undefined:out(y[key]);r.value=v===undefined?o.mid||0:v;if(document.activeElement!==n||!n.matches(":focus"))n.value=v===undefined?"":Math.round(v*100)/100;else n.value=v===undefined?n.value:Math.round(v*100)/100;if(o.up)o.up(y,r,n,row)});return row};
+    /* tombol nyala dan mati */
+    const tog=(html,name,on,put)=>{const b=mk("button",{type:"button",innerHTML:html,title:name});b.setAttribute("aria-label",name);b.onclick=()=>put(on(get()));ups.push(y=>b.setAttribute("aria-pressed",!!on(y)));return b};
+    const opt=(v,x)=>mk("option",{value:v,textContent:x});
+    const fam=y=>[...new Set(FAM.map(f=>f.c))].map(c=>mk("optgroup",{label:c},...FAM.filter(f=>f.c===c).map(f=>opt(f.n,f.n+(f.v?" (variable)":"")))));
+    const wts=y=>{const F0=y.ff&&famOf(y.ff),a=F0?[...weights(F0)]:[...W19];if(y.w!==undefined&&!a.includes(y.w))a.push(y.w);return a.sort((a,b)=>a-b).map(w=>opt(w,NAMEW[w]?`${NAMEW[w]} ${w}`:String(w)))};
+    const basePt=()=>{const d=st[t].doc,sig=!TPL[t].fields.some(x=>x.k===F.k),b=typo(t,F,{...F,...(sig?{}:((TPL[t].docs.find(x=>x.k===d).pos||{})[F.k]||{}))}),s0=sig?F.s:((TPL[t].docs.find(x=>x.k===d).pos||{})[F.k]||{}).s||F.s;return b.s/st0(F)/F.s*s0*841.89/TPL[t].W};
+    const st0=x=>styOf(t,x).sz;
+    body.append(
+      mk("div",{className:"g2"},sel("Font Family","ff",fam,v=>set({ff:v}),1),
+        sel("Font Style","it",()=>[opt("","Normal"),opt("italic","Italic"),opt("oblique","Oblique")],v=>set({it:v})),sel("Font Weight","w",wts,v=>set({w:+v}))),
+      all?num("Font Size (% dari ukuran template)","sz",20,300,1,{out:v=>v*100,in:v=>v/100,mid:100}):
+        num("Font Size (pt)","sz",2,200,.5,{out:v=>v*basePt(),in:v=>Math.min(4,Math.max(.2,v/basePt())),up:(y,r,n)=>{const b=basePt();r.min=Math.ceil(b*.2*2)/2;r.max=Math.min(200,Math.ceil(b*3));r.value=y.sz*b}}),
+      mk("div",{className:"tb",role:"group"},
+        tog("<b>B</b>","Bold",y=>y.w>=700,on=>set({w:on?400:700})),tog("<i style='font-family:Georgia,serif'>I</i>","Italic",y=>y.it==="italic",on=>set({it:on?"":"italic"})),
+        tog("<u>U</u>","Underline",y=>y.ul,on=>set({ul:!on})),tog("<s>S</s>","Strikethrough",y=>y.sk,on=>set({sk:!on}))),
+      mk("div",{className:"tb",role:"group"},...[["left","Rata kiri",[[3,17],[3,11],[3,17],[3,11]]],["center","Rata tengah",[[3,17],[6,14],[3,17],[6,14]]],["right","Rata kanan",[[3,17],[9,17],[3,17],[9,17]]],["justify","Rata kiri dan kanan",[[3,17],[3,17],[3,17],[3,17]]]].map(([v,n,l])=>tog(ICO(...l),n,y=>y.al===v,()=>set({al:v})))),
+      mk("div",{className:"tb",role:"group"},...[["upper","AA","Uppercase"],["lower","aa","Lowercase"],["cap","Aa","Capitalize"]].map(([v,x,n])=>tog(x,n,y=>y.tc===v,on=>set({tc:on?"":v}))),tog("<span>A<small>A</small></span>","Small Caps",y=>y.sm,on=>set({sm:!on}))));
+    /* warna dan stroke */
+    const c1=mk("input",{type:"color"}),c2=mk("input",{type:"color"}),gr=mk("input",{type:"checkbox"}),so=mk("input",{type:"checkbox"}),sc=mk("input",{type:"color"}),seg=mk("div",{className:"seg"}),
+      w=mk("input",{type:"range",min:1,max:Math.max(12,Math.round(F.s*.3)),step:1}),stroke=mk("div");
+    c2.setAttribute("aria-label","Warna kedua");c1.oninput=()=>set({c1:c1.value});c2.oninput=()=>set({c2:c2.value});gr.onchange=()=>set({c2:gr.checked?c2.value:null});
+    so.onchange=()=>set({so:so.checked});sc.oninput=()=>set({sc:sc.value});w.oninput=()=>set({sw:+w.value});
+    for(const [k,x] of[["miter","Lancip"],["round","Tumpul"],["soft","Lembut"]]){const b=mk("button",{type:"button",textContent:x,onclick:()=>set({r:k})});b.dataset.r=k;seg.append(b)}
+    stroke.append(line(chk("Warna stroke",sc)),lab("Tebal stroke",w),mk("label",{textContent:"Sudut"}),seg);
+    ups.push(y=>{c1.value=y.c1||"#000000";gr.checked=!!y.c2;c2.hidden=!y.c2;c2.value=y.c2||y.c1||"#000000";so.checked=!!y.so;so.indeterminate=y.so===undefined;stroke.hidden=y.so===false;sc.value=y.sc||"#ffffff";w.value=y.sw||8;for(const b of seg.children)b.setAttribute("aria-pressed",b.dataset.r===y.r)});
+    body.append(line(chk("Warna",c1),chk("Gradasi",gr),c2),line(chk("Stroke",so)),stroke);
+    /* yang jarang dipakai */
+    const kern=mk("input",{type:"checkbox"}),vt=mk("input",{type:"checkbox"});kern.onchange=()=>set({kern:kern.checked});vt.onchange=()=>set({vt:vt.checked});
+    ups.push(y=>{kern.checked=!!y.kern;kern.indeterminate=y.kern===undefined;vt.checked=!!y.vt;vt.indeterminate=y.vt===undefined});
+    const sub=(x,...c)=>mk("details",{className:"sub"},mk("summary",{textContent:x}),...c);
+    const vn=mk("p",{className:"hint"});
+    ups.push(y=>{const F0=y.ff&&famOf(y.ff);vn.textContent=!F0?"Pilih satu Font Family dulu untuk memakai Variable Font.":F0.v?`${F0.n}: tebal ${F0.w[0]} sampai ${F0.w[1]}${F0.wd?`, lebar ${F0.wd[0]}% sampai ${F0.wd[1]}%`:""}.`:`${F0.n} bukan variable font. Pilih font bertanda (variable).`});
+    body.append(
+      sub("Spasi dan posisi huruf",num("Letter Spacing / Tracking (per 1000 em)","ls",-100,600,5),num("Word Spacing (per 1000 em)","ws",-200,1500,10),num("Line Height / Leading","lh",.6,3,.05,{mid:1.4}),num("Baseline Shift (% ukuran huruf)","bs",-100,100,1),line(chk("Kerning",kern))),
+      sub("Rotasi, vertikal, dan variable font",num("Character Rotation (derajat)","cr",-180,180,1),line(chk("Vertical Text",vt)),
+        num("Variable Font: tebal","w",100,1000,1,{mid:400,up:(y,r,n)=>{const F0=y.ff&&famOf(y.ff);r.disabled=n.disabled=!(F0&&F0.v);if(F0&&F0.v){r.min=F0.w[0];r.max=F0.w[1];r.value=y.w===undefined?400:y.w}}}),
+        num("Variable Font: lebar (%)","wd",50,150,12.5,{mid:100,up:(y,r,n)=>{const F0=y.ff&&famOf(y.ff);r.disabled=n.disabled=!(F0&&F0.wd);if(F0&&F0.wd){r.min=Math.max(50,F0.wd[0]);r.max=Math.min(150,F0.wd[1]);r.value=y.wd===undefined?100:y.wd}}}),vn));
+    if(!all){const rs=mk("button",{type:"button",className:"btn",textContent:"Kembalikan teks ini",onclick:()=>{const S=st[t],old=[S.sty,S.style.font],n={...S.sty};delete n[f.k];S.sty=n;if(f.k==="judul")S.style.font="";restyle();msg("Gaya teks ini kembali ke awal.",()=>{[S.sty,S.style.font]=old;restyle()})}});rs.style.marginTop="12px";
+      ups.push(()=>rs.disabled=!Object.keys(st[t].sty[f.k]||{}).length&&!(f.k==="judul"&&st[t].style.font));body.append(rs)}
+    paint=()=>{const y=get();for(const u of ups)u(y)};
+  }
+  box.paint=()=>{swatch();if(box.open){if(!paint)make();paint()}};
+  box.ontoggle=()=>box.paint();swatch();return box}
 const styFields=t=>[...TPL[t].fields,...(TPL[t].sig?[SIGF.nama,SIGF.jab]:[])];
-function restyle(){save();form();sigs();draw()}
-document.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const a=b.dataset.all,p=a==="on"?{so:true}:a==="off"?{so:false}:{r:a},S=st[tab];
-  for(const f of styFields(tab))S.sty[f.k]={...S.sty[f.k],...p};restyle();msg({on:"Stroke semua teks dinyalakan.",off:"Stroke semua teks dimatikan.",miter:"Sudut stroke dibuat lancip.",round:"Sudut stroke dibuat tumpul."}[a])});
+function restyle(){save();panels();footUi();spots();draw()}
 $("styreset").onclick=()=>{const S=st[tab],old=[S.sty,S.style.font];S.sty={};S.style.font="";restyle();styleUi();spots();msg("Gaya teks kembali ke awal.",()=>{[S.sty,S.style.font]=old;restyle();styleUi();spots()})};
+/* warna pita bawah. Warna teksnya sama dengan "Gaya teks" di kolom teks masing-masing */
+const FTEXT={tsos:["sosmed1","sosmed2"],tleg:["legal"]},ftext=k=>TPL.offline.fields.find(f=>f.k===FTEXT[k][0]);
+function footUi(){$("footsec").hidden=!TPL[tab].over;if(!TPL[tab].over)return;const S=st[tab];
+  for(const i of document.querySelectorAll("[data-foot]")){const k=i.dataset.foot;i.value=FTEXT[k]?styOf(tab,ftext(k)).c1:S.foot[k]}
+  $("footreset").disabled=Object.keys(FOOT).every(k=>S.foot[k]===FOOT[k])&&Object.keys(FTEXT).every(k=>styOf(tab,ftext(k)).c1===baseSty(ftext(k)).c1)}
+document.querySelectorAll("[data-foot]").forEach(i=>i.oninput=()=>{const S=st[tab],k=i.dataset.foot;
+  if(FTEXT[k]){for(const f of FTEXT[k])S.sty[f]={...S.sty[f],c1:i.value,c2:null};panels()}else S.foot[k]=i.value;save();footUi();draw()});
+$("footreset").onclick=()=>{const S=st[tab],old=[S.foot,S.sty],put=(f,y)=>{S.foot=f;S.sty=y;save();panels();footUi();draw()},y={...S.sty};
+  for(const f of Object.values(FTEXT).flat())if(y[f]){y[f]={...y[f]};delete y[f].c1;delete y[f].c2}
+  put({...FOOT},y);msg("Warna pita bawah kembali ke awal.",()=>put(...old))};
 /* daftar logo */
 function logos(){
   const t=tab,S=st[t];$("logosec").hidden=!TPL[t].logos;if(!TPL[t].logos)return;
@@ -500,8 +647,11 @@ function spots(){
     const scan=o.k==="scan",b=scan?spot(o.x-27,o.y-100,388,468,"Geser untuk memindahkan, klik untuk mengganti QR Scan Me",()=>pickSlot(o.k),"img move"):
       spot(o.x,o.y,o.w,o.h,o.sig?"Geser untuk memindahkan, klik untuk mengganti gambar tanda tangan":"Ganti "+o.l,()=>pickSlot(o.k),"img"+(o.sig?" move":""));
     if(scan||o.sig)movable(b,t,scan?st[t].scan:st[t].sig.find(p=>p.id===o.k),scan);return b}),...fields(t,st[t].doc).map(f=>{
-    const h=f.n>1?f.n*f.s*1.45:f.s*1.35,w=f.w,b=spot(f.al==="left"?f.x:f.x-w/2,f.y-f.s*.35-h/2,w,h,"Ubah "+f.l.toLowerCase(),()=>{const i=$("f-"+f.k);i.closest("details").open=true;i.focus();i.select()},"");
-    if(f.top)b.style.top=(f.y-f.s*1.05)/H*100+"%";if(f.img==="scan")b.style.pointerEvents="none";b.dataset.k=f.k;return b}));
+    const ln=value(t,st[t].doc,f).trim().split("\n"),x0=f.al0==="left"?f.x:f.x-(f.pw||f.w)/2,step=f.step||f.s*(f.lhx||1.45);
+    let w=f.pw||f.w,h=f.n>1?f.n*f.s*1.45:f.s*1.35+(ln.length-1)*step,x=x0,y=f.y-f.s*.35-h/2+(f.down?(ln.length-1)*step/2:0);
+    if(f.vt){w=Math.min(w,f.s*1.4*ln.length);h=Math.min(f.w,Math.max(...ln.map(l=>l.length))*f.s*1.08);x=f.al==="left"?x0:f.al==="right"?x0+f.pw-w:x0+(f.pw-w)/2;y=Math.max(40,Math.min(H-h-40,f.y-f.s*.35-h/2))}
+    const b=spot(x,y,w,h,"Ubah "+f.l.toLowerCase(),()=>{const i=$("f-"+f.k);i.closest("details").open=true;i.focus();i.select()},"");
+    if(f.top&&!f.vt)b.style.top=(f.y-f.s*1.05)/H*100+"%";if(f.img==="scan")b.style.pointerEvents="none";b.dataset.k=f.k;return b}));
 }
 /* memindahkan kotak SCAN ME atau satu tanda tangan: seret, atau pakai tombol panah */
 function movable(b,t,p,scan){
@@ -534,10 +684,13 @@ function form(){
   $("form").replaceChildren(...(many?[h("Khusus "+T.docs.find(d=>d.k===S.doc).l),...own,h("Sama di keenam dokumen")]:own),...all);
   $("form").querySelectorAll(".sty").forEach(x=>x.open=open.includes(x.dataset.sty));
 }
+function fontUi(){const n=styOf(tab,TPL[tab].fields[0]).ff;for(const b of $("fonts").children)b.setAttribute("aria-pressed",b.dataset.n===n)}
 function styleUi(){
-  const t=tab,y=st[t].style,base=TPL[t].fields[0].f===POP?"Poppins":"";
+  $("tariksec").hidden=!TPL[tab].sig;
+  footUi();
+  const t=tab,S=st[t],y=S.style,j=TPL[t].fields[0],base=j.f===POP?"Poppins":"";$("allsty").replaceChildren(styleBox(null));
   $("fonts").replaceChildren(...FONTS.map(([n,f,b])=>{const e=document.createElement("button");e.type="button";e.textContent="Sertifikat";const nm=document.createElement("small");nm.textContent=n;e.append(nm);e.setAttribute("aria-label",n);e.style.fontFamily=f;e.style.fontWeight=b;
-    e.setAttribute("aria-pressed",(y.font||base)===n);e.onclick=()=>{y.font=n===base?"":n;save();[...$("fonts").children].forEach(x=>x.setAttribute("aria-pressed",x===e));spots();draw()};return e}));
+    e.dataset.n=n;e.onclick=()=>{y.font=n===base?"":n;if(S.sty.judul){const o={...S.sty.judul};delete o.ff;delete o.w;S.sty.judul=o}restyle()};return e}));fontUi();
 }
 function pickDoc(d){st[tab].doc=d;save();[...$("docs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===d));form();spots();draw()}
 function show(t){
@@ -615,6 +768,7 @@ async function out(kind){
   try{
     await fonts;if(!await ready[t]){msg("Template belum termuat lengkap. Muat ulang halaman lalu coba lagi.");return}
     const all=kind==="zip"||kind==="pdfall",list=all?T.docs.map(d=>d.k):[st[t].doc],c=document.createElement("canvas"),res=[];
+    for(let i=0;i<2;i++){for(const d of list)paint(c,t,d,.05);await Promise.all(asked.values())} /* pastikan semua font sudah termuat */
     for(const d of list){
       if(all){msg(`Menyiapkan ${res.length+1} dari ${list.length}...`);await new Promise(r=>setTimeout(r,30))}
       paint(c,t,d,T.out);
@@ -701,6 +855,69 @@ async function simpan(force){
 }
 $("simpan").onclick=()=>simpan();
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();simpan()}});
+/* ============ AMBIL DARI LIST DESAIN ============
+   Teks diambil dari brief SERTIFIKAT & PIAGAM yang diisi Drafter. Gambar, posisi, dan gaya teks tidak diubah. */
+const satu=x=>String(x==null?"":x).replace(/\s+/g," ").replace(/\*/g,"").trim(),kunci=x=>satu(x).toLowerCase(),gabung=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" dan "+a[a.length-1];
+/* baris brief milik dokumen yang mana, sesuai urutan nomor paket */
+function dokumen(r){const u=kunci(r.u),piagam=/piagam/.test(kunci(r.j)+" "+u);
+  if(/panitia/.test(u))return 1;if(/guru|pembimbing/.test(u))return 2;if(/sekolah/.test(u))return 3;if(/juara/.test(u))return 5;if(/peserta/.test(u))return piagam?4:0;return-1}
+function bacaBrief(x){
+  const m=(()=>{try{return JSON.parse(x.isi)||{}}catch(e){return{}}})(),c=m.c||{},arr=v=>Array.isArray(v)?v.filter(Boolean):[],rows=arr(c.rows),out={teks:{},ttd:[],catatan:[]};
+  const ev=satu(x.event);if(ev&&ev!=="Tanpa Event")out.teks.event=ev.toLocaleUpperCase("id");
+  /* nomor dokumen pertama dihitung mundur dari nomor yang ada. Rentang seperti 966-971 dibaca angka depannya */
+  const rapi=n=>satu(n).replace(/^(\D*\d+)\s*(?:-|–|s\/d|sampai)\s*\d+/i,"$1"),nos=[];
+  if(rows.some(r=>satu(r.n)))for(const r of rows){const d=dokumen(r),n=rapi(r.n),a=n.match(/\d+/);if(n)nos.push({d:d<0?0:d,n,a:a?+a[0]:null})}
+  else arr(c.nos).map(rapi).filter(Boolean).forEach((n,i)=>{const a=n.match(/\d+/);nos.push({d:arr(c.nos).length===rows.length&&rows[i]&&dokumen(rows[i])>=0?dokumen(rows[i]):i,n,a:a?+a[0]:null})});
+  if(nos.length){const p=nos.reduce((a,b)=>b.d<a.d?b:a);let n=p.n;
+    if(p.a!==null&&p.a-p.d>0)n=n.replace(/\d+/,v=>String(p.a-p.d).padStart(v.length,"0"));
+    out.teks.nomor=/^no(mor|\.|\s|:)/i.test(n)?n:"Nomor: "+n;
+    if(nos.length>1&&nos.some(q=>q.a!==null&&p.a!==null&&q.a-q.d!==p.a-p.d))out.catatan.push("Nomor di brief tidak berurut seperti paket ini. Cek lagi nomor tiap dokumen.")}
+  const jj=[...new Set([...rows.map(r=>r.jj),...arr(c.jjs)].flatMap(v=>satu(v).split(/\s*[,;&]\s*|\s+dan\s+/i)).filter(Boolean))];
+  if(jj.length)out.teks.tingkat="Tingkat Siswa Jenjang "+gabung(jj);
+  if(satu(c.lok))out.teks.lokasi=`yang dilaksanakan secara *luring* di *${satu(c.lok)}*`;
+  const t=String(c.tgl||"").match(/^(\d{4})-(\d\d)-(\d\d)/),tgl=t?new Date(+t[1],t[2]-1,+t[3]).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):satu(c.tgl);
+  if(satu(c.kota)&&tgl)out.teks.tanggal=satu(c.kota)+", "+tgl;else if(tgl||satu(c.kota))out.catatan.push(tgl?"Kota belum diisi di brief, jadi tempat dan tanggal tidak diganti.":"Tanggal belum diisi di brief, jadi tempat dan tanggal tidak diganti.");
+  const tt=arr(c.ttd).map(r=>({nama:satu(r.n),jab:satu(r.j)})).filter(r=>r.nama||r.jab);out.ttd=tt.slice(0,5);if(tt.length>5)out.catatan.push(`Ada ${tt.length} penanda tangan di brief, yang diambil 5 pertama.`);
+  return out}
+/* penanda tangan baru. Gambar QR hanya dipertahankan untuk orang yang sama, atau bila namanya masih contoh bawaan */
+function ttdBaru(S,list){
+  const old=[...S.sig],contoh=new Set(TPL.offline.sig.def.map(d=>kunci(d.nama)).concat(kunci("Nama Penanda Tangan"))),pakai=new Set(),hasil=list.map(p=>{const o=old.find(q=>!pakai.has(q)&&kunci(q.nama)===kunci(p.nama)&&p.nama);if(o)pakai.add(o);return o});
+  const sama=old.length===list.length;let copot=0;
+  const sig=list.map((p,i)=>{let o=hasil[i];if(!o&&old[i]&&!pakai.has(old[i])&&(contoh.has(kunci(old[i].nama))||!old[i].nama.trim())){o=old[i];pakai.add(o)}
+    return{id:o?o.id:"sig"+Date.now()+"x"+i,nama:p.nama,jab:p.jab,dx:o&&sama?o.dx:0,dy:o&&sama?o.dy:0}});
+  for(const o of old)if(!pakai.has(o)&&(S.slot[o.id]||{}).img)copot++;
+  return{sig,copot}}
+let brief=null;const LABEL={event:"Nama event",nomor:"Nomor dokumen pertama",tingkat:"Baris 1",lokasi:"Baris 2",tanggal:"Tempat dan tanggal"};
+const el=(tag,p={},...c)=>{const e=Object.assign(document.createElement(tag),p);e.append(...c);return e};
+$("tarik").onclick=()=>{if(!cred()){msg("Masuk dulu lewat halaman Editor supaya bisa mengambil data.",()=>{location.href=$("back").href},"Buka Editor");return}
+  $("tkcari").value="";$("tk").showModal();muatBrief()};
+$("tktutup").onclick=()=>$("tk").close();$("tk").onclick=e=>{if(e.target===$("tk"))$("tk").close()};
+async function muatBrief(){
+  brief=null;daftar("Memuat List Desain...");
+  try{const r=await api({action:"draf_list"});brief=(r.draf||[]).filter(x=>kunci(x.jenis)==="sertifikat & piagam");daftar()}catch(e){console.error(e);daftar("List Desain belum bisa dimuat. "+(e.message||e))}}
+function daftar(info){
+  $("tkcari").hidden=false;$("tkjudul").textContent="Ambil dari List Desain";const q=kunci($("tkcari").value),L=(brief||[]).filter(x=>kunci(x.event).includes(q));
+  if(!info&&!L.length)info=brief&&brief.length?"Tidak ada event yang cocok.":"Belum ada desain SERTIFIKAT & PIAGAM di List Desain.";
+  $("tkisi").replaceChildren(...(info?[el("p",{className:"hint",textContent:info})]:L.map(x=>{const b=bacaBrief(x),st=(()=>{try{return JSON.parse(x.isi).s}catch(e){return""}})(),n=Object.keys(b.teks).length+(b.ttd.length?1:0);
+    return el("button",{type:"button",className:"tkb",onclick:()=>pratinjau(x)},el("b",{textContent:satu(x.event)||"Tanpa Event"}),el("small",{textContent:[{siap:"Siap",batal:"Cancel"}[st]||"Proses",b.teks.tanggal,n>1?"":"brief belum diisi"].filter(Boolean).join(" · ")}))})))}
+$("tkcari").oninput=()=>{if(brief)daftar()};
+function pratinjau(x){
+  const t="offline",S=st[t],b=bacaBrief(x),T=TPL[t],bersih=v=>v.replace(/\*/g,"");$("tkcari").hidden=true;$("tkjudul").textContent=satu(x.event)||"Tanpa Event";
+  const baris=(l,v)=>el("div",{className:"tkr"+(v?"":" no")},el("span",{textContent:l}),el("b",{textContent:v||"Kosong di List Desain, teks sekarang tidak diganti"}));
+  const ubahan=Object.keys(b.teks).filter(k=>{const s=S.shared[k].trim(),f=T.fields.find(f=>f.k===k);return s&&s!==f.v&&s!==b.teks[k]}).map(k=>LABEL[k]),r=b.ttd.length?ttdBaru(S,b.ttd):null,
+    awal=new Set(T.sig.def.map(d=>d.nama+"|"+d.jab));
+  if(r&&S.sig.some(p=>!awal.has(p.nama+"|"+p.jab))&&JSON.stringify(S.sig.map(p=>[p.nama,p.jab]))!==JSON.stringify(r.sig.map(p=>[p.nama,p.jab])))ubahan.push("Tanda tangan");
+  const cat=[...b.catatan];if(ubahan.length)cat.unshift("Teks yang sudah kamu isi akan diganti: "+gabung(ubahan)+".");if(r&&r.copot)cat.push(`${r.copot} gambar tanda tangan dilepas karena penanda tangannya berganti.`);
+  if(b.teks.tingkat&&/ se-/.test(S.shared.tingkat))cat.push("Wilayah (misalnya se-Kabupaten Dairi) tidak ada di brief. Tambahkan sendiri di Baris 1 kalau perlu.");
+  const ada=Object.keys(b.teks).length||b.ttd.length;
+  $("tkisi").replaceChildren(...Object.keys(LABEL).map(k=>baris(LABEL[k],b.teks[k]&&bersih(b.teks[k]))),baris("Tanda tangan",b.ttd.map(p=>[p.nama,p.jab].filter(Boolean).join(", ")).join("\n")),
+    ...cat.map(c=>el("p",{className:"tkw",textContent:c})),el("p",{className:"hint",textContent:"Background, logo, QR Scan Me, dan gaya teks tidak berubah."}),
+    el("div",{className:"row"},el("button",{type:"button",className:"btn p",textContent:"Isi ke sertifikat",disabled:!ada,onclick:()=>isi(b)}),el("button",{type:"button",className:"btn",textContent:"Kembali",onclick:()=>daftar()})));
+  $("tkisi").querySelector(".btn.p").focus()}
+function isi(b){
+  const S=st.offline,old={shared:{...S.shared},sig:S.sig.map(p=>({...p}))},pasang=(sh,sig)=>{Object.assign(S.shared,sh);S.sig=sig;if(tab==="offline"){form();refresh()}else show("offline")};
+  pasang(b.teks,b.ttd.length?ttdBaru(S,b.ttd).sig:S.sig);$("tk").close();msg("Teks diisi dari List Desain.",()=>pasang(old.shared,old.sig))}
+
 /* membuka isi desain ke layar */
 function open(v,m){meta=m||{};gone=false;pend=hasLocal(v);build(v);tab=v.tab==="online"?"online":"offline";show(tab);return loadImages().then(()=>{if(pend){pend=false;save()}})}
 async function fromServer(){
@@ -718,7 +935,7 @@ async function start(){
   if(Q.get("baru")){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
     if(dirty())msg("Melanjutkan draf yang belum disimpan.",async()=>{await clearDraft(lsKey(),"");await open({},{});save()},"Mulai dari awal")}
 }
-start();fonts.then(()=>{caps={};spots();draw()});
+start();fonts.then(()=>{caps={};adv=new Map();spots();draw()});
 new ResizeObserver(draw).observe(sheet);
 }
 </script>
