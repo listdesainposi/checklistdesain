@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Pembuat tabel jawara</title>
-<meta name="claude:search" content="Alat pembuat tabel peringkat (leaderboard) dengan medali emas, perak, perunggu dan skor. Isi data secara manual, pilih satu dari tujuh gaya tabel, atur warna, paskan ukurannya ke ruang kosong pada desain, lalu unduh sebagai gambar PNG transparan.">
+<meta name="claude:search" content="Alat pembuat tabel peringkat (leaderboard) dengan medali emas, perak, perunggu dan skor. Isi data secara manual atau pilih baris dari file Excel, pilih satu dari tujuh gaya tabel, atur warna, paskan ukurannya ke ruang kosong pada desain, lalu unduh sebagai gambar PNG transparan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@600&family=Poppins:wght@400;600;700&display=swap">
 <style>
@@ -65,6 +65,28 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 details p{font-size:14px;color:var(--soft);margin:4px 0 10px}
 </style>
 <section id="edit">
+<style>
+#xl{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin:10px 0}#xl p{padding:0 14px}
+label.xr{display:grid;grid-template-columns:24px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink);cursor:pointer}label.xr:first-child{border:0}
+.xr:has(:checked){background:color-mix(in srgb,var(--hot) 13%,transparent)}
+.xr b,.xr small{display:block;overflow-wrap:anywhere}.xr small{font-size:13px;color:var(--soft)}.xr strong{text-align:right;font-size:17px}.md{white-space:nowrap}.md .dot{margin-left:6px}
+@media(max-width:600px){label.xr{grid-template-columns:24px minmax(0,1fr) 44px}.md{grid-column:2;grid-row:2}.xr strong{grid-column:3;grid-row:1}}
+#xm{font-size:14px;margin:10px 0}
+</style>
+<h2>Ambil data dari Excel</h2>
+<div style="margin:14px 0 30px">
+<label>File Excel (.xlsx, .xls) atau .csv<input type="file" id="xf" accept=".xlsx,.xls,.xlsm,.csv"></label>
+<p id="xm" role="status">Kolom yang dikenali: Nama, Sekolah, Provinsi, Emas, Perak, Perunggu, Skor, Jenjang atau Kelas, dan Bidang. File hanya dibaca di perangkat Anda.</p>
+<div id="xp" hidden>
+<details id="xk"><summary>Pilih kolom</summary><p>Kolom dicocokkan otomatis dari judulnya. Pilih "Jangan dimasukkan" untuk kolom yang tidak diperlukan.</p><div class="g" id="xc"></div></details>
+<div class="g"><label>Sheet<select id="xs"></select></label><label>Jenjang<select id="xj"></select></label><label>Bidang<select id="xb"></select></label><label>Urutan<select id="xo"><option value="s">Skor tertinggi</option><option value="f">Sesuai file</option></select></label></div>
+<label>Cari<input id="xq" type="search" placeholder="Nama, sekolah, atau provinsi"></label>
+<div class="bar" style="margin-top:10px"><select id="xn" aria-label="Jumlah teratas" style="width:auto"><option value="3">Top 3</option><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option><option value="50">Top 50</option></select><button id="xtop">Pilih teratas</button><button id="xall">Pilih semua yang tampil</button><button id="xnone">Kosongkan pilihan</button></div>
+<label class="ck"><input type="checkbox" id="xonly">Tampilkan yang dipilih saja</label>
+<div id="xl"></div><button id="xmore" hidden></button>
+<p id="xc1" style="margin:8px 0;font-weight:600"></p>
+<div class="bar"><button class="go" id="xrep"></button><button id="xadd"></button></div>
+</div></div>
 <h2>Gaya tabel</h2><div id="sty"></div>
 <details open style="margin-bottom:26px"><summary>Ukuran dan posisi</summary>
 <label class="ck"><input type="checkbox" id="fit">Paskan tabel ke ruang kosong desain</label>
@@ -195,7 +217,7 @@ function full(){
   $('rows').innerHTML=S.rows.map((r,i)=>{const a=(f,l,v,t='text',x='')=>`<input id="r${i}${f}" data-i="${i}" data-f="${f}" type="${t}" ${x} aria-label="${l} ${i+1}" placeholder="${l}" value="${esc(v)}">`;
    return `<div class="r"><b>${rankOf(i)}</b><div class="n">${a('n','Nama',r.n)}</div><div style="grid-column:2/5">${a('k','Sekolah',r.k)}</div><div style="grid-column:5/-1">${a('p','Provinsi',r.p)}</div>`+
    MN.map((n,j)=>`<div class="m" style="grid-column:${j+2}"><span><i class="dot" style="background:${M[j]}"></i>${n}</span>${a(j,n,r.m[j],'number','min="0"')}</div>`).join('')+
-   `<div class="s" style="grid-column:5/-1"><span>Skor</span>${a('s','Skor',score(r),'number',S.auto?'disabled':'step="any"')}</div><div class="a"><button data-a="up" data-i="${i}" ${i?'':'disabled'}>Naik</button><button data-a="dn" data-i="${i}" ${i<S.rows.length-1?'':'disabled'}>Turun</button><button data-a="cp" data-i="${i}">Salin</button><button data-a="rm" data-i="${i}">Hapus</button></div></div>`}).join('')||'<p>Belum ada data. Tambah jawara untuk mulai.</p>';
+   `<div class="s" style="grid-column:5/-1"><span>Skor</span>${a('s','Skor',score(r),'number',S.auto?'disabled':'step="any"')}</div><div class="a"><button data-a="up" data-i="${i}" ${i?'':'disabled'}>Naik</button><button data-a="dn" data-i="${i}" ${i<S.rows.length-1?'':'disabled'}>Turun</button><button data-a="cp" data-i="${i}">Salin</button><button data-a="rm" data-i="${i}">Hapus</button></div></div>`}).join('')||'<p>Belum ada data. Tambah jawara atau ambil dari Excel untuk mulai.</p>';
   $('undo').disabled=!hist.length;show();keep()}
 
 $('sty').innerHTML=Object.entries(ST).map(([i,v])=>`<button data-s="${i}"><canvas id="t-${i}"></canvas>${v[0]}</button>`).join('');
@@ -222,6 +244,77 @@ $('prev').onclick=()=>{page--;show()};$('next').onclick=()=>{page++;show()};
 
 $('file').onchange=e=>{const b=e.target.files[0];if(!b)return;const m=new Image;m.onload=()=>{const c=document.createElement('canvas'),z=Math.min(1,1080/m.width);c.width=m.width*z;c.height=m.height*z;c.getContext('2d').drawImage(m,0,0,c.width,c.height);refUrl=c.toDataURL('image/jpeg',.85);try{localStorage.setItem(KEY+'-ref',refUrl)}catch{}
   act(()=>{S.ref=true;S.cw=1080;S.ch=Math.round(1080*m.height/m.width)})};m.src=URL.createObjectURL(b)};
+// ---- Impor Excel ----
+const LV=[['SD/MI',/\b(SD|SDN|SDS|SDIT|SDK|SDI|MI|MIN|MIS|MIT|SEKOLAH DASAR|IBTIDAIYAH)\b/i],['SMP/MTs',/\b(SMP|SMPN|SMPS|SMPIT|SMPK|MTS|MTSN|MTSS|TSANAWIYAH)\b/i],['SMA/MA/SMK',/\b(SMA|SMAN|SMAS|SMAIT|SMAK|SMK|SMKN|SMKS|MA|MAN|MAS|ALIYAH)\b/i],['TK/PAUD',/\b(TK|PAUD|RA)\b/i]];
+const level=t=>{let b=-1,at=1e9;LV.forEach(([,r],i)=>{const m=r.exec(String(t).replace(/(\D)(\d)/g,'$1 $2').replace(/_/g,' '));if(m&&m.index<at){at=m.index;b=i}});return b};
+const ROM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12};
+const kelas=t=>{const l=level(t);if(l>=0)return l;const m=/\d+/.exec(t)||/\b[IVX]+\b/.exec(String(t).toUpperCase()),v=m?+m[0]||ROM[m[0]]:0;return v>=1&&v<=6?0:v>=7&&v<=9?1:v>=10&&v<=13?2:-1};
+const XF=[['k','Sekolah',/sekolah|madrasah|instansi/i],['p','Provinsi',/prov/i],['0','Emas',/emas|gold|🥇/i],['1','Perak',/perak|silver|🥈/i],['2','Perunggu',/perunggu|bronze|🥉/i],['j','Jenjang',/jenjang|tingkat|level/i],['g','Kelas',/kelas/i],['b','Bidang',/bidang|mapel|mata ?pel|pelajaran|lomba|kategori/i],['n','Nama',/nama|name|peserta|siswa|jawara/i],['s','Skor',/skor|score|nilai|poin|point|^total(?!.*medali)/i],['t','Jenis medali',/medali|penghargaan|juara|predikat|medal/i]];
+const cell=v=>String(v??'').replace(/\s+/g,' ').trim();
+const mapHead=r=>{const m={},used={};for(const[f,,re]of XF){const i=r.findIndex((v,i)=>!used[i]&&cell(v).length<40&&re.test(cell(v)));if(i>=0){m[f]=i;used[i]=1}}return m};
+const isHead=m=>'n'in m&&Object.keys(m).length>2;
+let book=null,OV={},heads=[],DEF={};
+function scan(){
+  const recs=[];heads=[];DEF={};
+  for(const{name,a}of book){
+    let m=null,sec=-1,secB='';const sl=level(name);
+    const sb=cell(LV.reduce((s,[,r])=>s.replace(new RegExp(r.source,'gi'),' '),name.replace(/_/g,' ')).replace(/jenjang|sheet ?\d*|lembar ?\d*|[\/|\-–()]/gi,' '));
+    if(!a.slice(0,40).some((r,i)=>isHead(mapHead(r))||isHead(mapHead(r.map((v,c)=>cell(v)+' '+cell(a[i+1]?.[c])))))){
+      const d=a.find(r=>r.filter(v=>cell(v)).length>1);if(!d)continue;const o=/^\d+$/.test(cell(d[0]))?1:0;m={n:o,k:o+1,p:o+2,0:o+3,1:o+4,2:o+5};if(d.length>o+6)m.s=o+6;if(!heads.length){heads=d.map((v,i)=>`Kolom ${i+1}: ${cell(v)}`);DEF={...m}}}
+    for(let i=0;i<a.length;i++){const r=a[i],fill=r.map(cell).filter(Boolean);if(!fill.length)continue;
+      let h=mapHead(r),row=r;
+      if('n'in h&&a[i+1]&&!cell(a[i+1][h.n])){const mr=Array.from({length:Math.max(r.length,a[i+1].length)},(_,c)=>cell(a[i+1][c])||cell(r[c])),h2=mapHead(mr);if(Object.keys(h2).length>Object.keys(h).length){h=h2;row=mr;if(isHead(h))i++}}
+      if(isHead(h)&&!row.some(v=>typeof v==='number')){m=h;if(!heads.length)heads=row.map(cell);continue}
+      if(fill.length===1&&level(fill[0])>=0){sec=level(fill[0]);continue}
+      if(!m)continue;
+      const M2={...m,...OV},g=f=>M2[f]>=0?cell(r[M2[f]]):'';if(!g('n')||/^\d+$/.test(g('n')))continue;
+      const jc=g('j'),kl=g('g')?kelas(g('g')):-1,l=jc?kelas(jc):kl>=0?kl:sec>=0?sec:sl>=0?sl:level(g('k'));
+      const md=[0,1,2].map(j=>num(g(j)));let tx=false;
+      if(!('0'in M2)&&!('1'in M2)&&!('2'in M2)&&g('t')){tx=true;const j=XF.slice(2,5).findIndex(q=>q[2].test(g('t')));if(j>=0)md[j]=1}
+      recs.push({n:g('n'),k:g('k'),p:g('p'),m:md,s:M2.s>=0&&g('s')!==''?num(g('s')):null,j:jc&&!/^\d+$/.test(jc)?jc:l>=0?LV[l][0]:'Tanpa jenjang',l:l<0?9:l,b:g('b')||sb,tx,sh:name})}
+  }
+  return recs}
+const uniq=a=>{const s=new Map;a.forEach(v=>{const k=v.toUpperCase();s.has(k)||s.set(k,v)});return[...s.values()]},same=(a,b)=>a.toUpperCase()===b.toUpperCase();
+const auto4=r=>Math.round(r.m.reduce((a,v,i)=>a+v*num(S['w'+i]),0)*100)/100,xs=r=>r.s??auto4(r);
+let XR=[],sel=new Set,XV={sh:'',j:'',b:'',q:'',o:'s',only:false},lim=100;
+// gabungkan baris "satu medali per baris" menjadi satu siswa
+const merge=R=>{const g=new Map,o=[];R.forEach(r=>{const k=[r.n,r.k,r.j,r.b,r.sh].join('|').toUpperCase(),p=r.tx&&g.get(k);if(p){p.m=p.m.map((v,i)=>v+r.m[i]);if(r.s!==null)p.s=(p.s||0)+r.s}else{g.set(k,r);o.push(r)}});return o};
+const part=skip=>XR.filter(r=>(skip==='sh'||!XV.sh||r.sh===XV.sh)&&(skip==='sh'||skip==='j'||!XV.j||same(r.j,XV.j))&&(skip||!XV.b||same(r.b,XV.b)));
+const cmp=(a,b)=>xs(b)-xs(a)||b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2];
+const view=()=>{const q=XV.q.trim().toLowerCase();let R=XV.only?XR.filter(r=>sel.has(r)):part();if(q)R=R.filter(r=>[r.n,r.k,r.p,r.j,r.b].join(' ').toLowerCase().includes(q));return XV.o==='s'?[...R].sort(cmp):R};
+const opts=(e,a,v)=>{e.innerHTML=a.map(([k,t])=>`<option value="${esc(k)}">${esc(t)}</option>`).join('');e.value=v};
+const levels=()=>{const R=part('j');return uniq(R.map(r=>r.j)).sort((a,b)=>R.find(r=>same(r.j,a)).l-R.find(r=>same(r.j,b)).l||a.localeCompare(b,'id',{numeric:true}))};
+function filters(){
+  const sh=uniq(XR.map(r=>r.sh)),js=levels();if(XV.j&&!js.some(j=>same(j,XV.j)))XV.j='';
+  const bs=uniq(part('b').map(r=>r.b)).filter(Boolean);if(XV.b&&!bs.some(b=>same(b,XV.b)))XV.b='';
+  opts($('xs'),[['','Semua sheet'],...sh.map(v=>[v,v])],XV.sh);opts($('xj'),[['','Semua jenjang'],...js.map(v=>[v,v])],XV.j);opts($('xb'),[['','Semua bidang'],...bs.map(v=>[v,v])],XV.b);
+  $('xs').parentNode.hidden=sh.length<2;$('xj').parentNode.hidden=js.length<2;$('xb').parentNode.hidden=!bs.length}
+function count(){const n=sel.size;$('xc1').textContent=`${n} dari ${XR.length} baris dipilih`;$('xrep').textContent=`Ganti isi tabel (${n})`;$('xadd').textContent=`Tambahkan ke tabel (${n})`;$('xrep').disabled=$('xadd').disabled=!n}
+function list(){const R=view(),ix=new Map(XR.map((r,i)=>[r,i]));
+  $('xl').innerHTML=R.slice(0,lim).map(r=>`<label class="xr"><input type="checkbox" data-x="${ix.get(r)}" ${sel.has(r)?'checked':''}><span><b>${esc(r.n)}</b><small>${esc([r.k,r.p].filter(Boolean).join(' · '))}</small><small>${esc([r.j,r.b].filter(Boolean).join(' · '))}</small></span><span class="md">${r.m.map((v,j)=>`<i class="dot" style="background:${M[j]}"></i>${v}`).join(' ')}</span><strong>${xs(r)}</strong></label>`).join('')||'<p>Tidak ada baris yang cocok.</p>';
+  $('xmore').hidden=R.length<=lim;$('xmore').textContent=`Tampilkan lebih banyak (${R.length-lim} lagi)`;count()}
+const topN=()=>{const n=+$('xn').value;XV.only=$('xonly').checked=false;sel=new Set([...part()].sort(cmp).slice(0,n));list()};
+function begin(){sel=new Set;XV={...XV,sh:'',b:'',q:'',only:false};XV.j=(j=>j.length>1?j[0]:'')(levels());$('xq').value='';$('xonly').checked=false;lim=100;filters();
+  const h=mapHead(heads);$('xc').innerHTML=XF.map(([f,t])=>`<label>${t}<select id="x-${f}"></select></label>`).join('');XF.forEach(([f])=>opts($('x-'+f),[['-1','Jangan dimasukkan'],...heads.map((v,i)=>[i,v||`Kolom ${i+1}`])],String(OV[f]??DEF[f]??h[f]??-1)));
+  $('xp').hidden=false;topN()}
+const lib=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('pembaca Excel tidak bisa dimuat, cek koneksi internet'))};document.head.append(s)});
+$('xf').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('xm').textContent='Membaca '+file.name+'…';
+  try{await lib();const w=XLSX.read(await file.arrayBuffer(),{type:'array'});
+    const B=w.SheetNames.map(name=>({name,a:XLSX.utils.sheet_to_json(w.Sheets[name],{header:1,raw:true,defval:''})})),old=[book,OV,heads,DEF];
+    book=B;OV={};const recs=merge(scan());if(!recs.length){[book,OV,heads,DEF]=old;throw Error('tidak ada baris jawara yang terbaca, pastikan ada kolom Nama')}
+    XR=recs;begin();$('xm').textContent=`${file.name}: ${XR.length} baris terbaca. Centang yang mau dimasukkan.`}
+  catch(err){$('xm').textContent='File belum bisa dipakai: '+(err?.message||err)+'.'}e.target.value=''};
+for(const[i,k]of[['xs','sh'],['xj','j'],['xb','b'],['xo','o']])$(i).onchange=e=>{XV[k]=e.target.value;lim=100;filters();list()};
+$('xq').oninput=e=>{XV.q=e.target.value;lim=100;list()};$('xonly').onchange=e=>{XV.only=e.target.checked;list()};
+$('xl').onchange=e=>{const r=XR[e.target.dataset.x];if(r){e.target.checked?sel.add(r):sel.delete(r);count()}};
+$('xtop').onclick=topN;$('xall').onclick=()=>{view().forEach(r=>sel.add(r));list()};$('xnone').onclick=()=>{sel.clear();list()};$('xmore').onclick=()=>{lim+=200;list()};
+$('xc').onchange=e=>{const f=e.target.id.slice(2),had=f in OV,o=OV[f];OV[f]=+e.target.value;const r=merge(scan());if(!r.length){if(had)OV[f]=o;else delete OV[f];scan();begin();$('xm').textContent='Pilihan kolom itu tidak menghasilkan data, jadi dikembalikan.';return}XR=r;begin()};
+const put2=add=>{const R=XV.o==='s'?[...sel].sort(cmp):XR.filter(r=>sel.has(r)),own=R.some(r=>r.s!==null),n=R.length;
+  act(()=>{const rows=R.map(r=>({n:r.n,k:r.k,p:r.p,m:[...r.m],s:xs(r)}));if(add){if(own&&S.auto){S.rows.forEach(r=>r.s=score(r));S.auto=false}S.rows=S.rows.concat(rows)}else{S.auto=!own;S.rows=rows;page=0}});
+  if(add){page=pages()-1;show()}
+  $('xm').textContent=`${n} jawara ${add?'ditambahkan ke':'masuk ke'} tabel. Skor ${own?'diambil dari file':'dihitung dari medali'}. Tidak sesuai? Klik Urungkan.`};
+$('xrep').onclick=()=>put2(false);$('xadd').onclick=()=>put2(true);
+
 const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
 async function out(list){
   $('fall').hidden=true;$('msg').textContent='Menyiapkan gambar…';
