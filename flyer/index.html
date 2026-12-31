@@ -458,9 +458,20 @@ const kirimAlat=(k,m)=>ALAT[k].fr.contentWindow.postMessage(m,location.protocol=
 const alatUi=()=>{const a=ALAT[alat];$("fpasang").hidden=!!a.langsung;$("fpasang").disabled=!a.siap||!!a.sibuk;$("fpasang").textContent=a.sibuk?"Memasang...":"Pasang ke flyer"};
 function bukaAlat(k,id=""){const a=ALAT[alat=k];a.minta=id;$("fjudul").textContent=a.n;for(const x in ALAT)if(ALAT[x].fr)ALAT[x].fr.hidden=x!==k;$("fket").textContent=a.siap?"":"Memuat "+a.n.toLowerCase()+"...";alatUi();$("fdlg").showModal();
   if(a.fr){if(a.siap)mintaAlat(k,id);return}
-  const f=a.fr=document.createElement("iframe");f.title=a.n;f.allow="clipboard-write";f.src=k+".html";
-  f.onload=()=>setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;if(alat===k)$("fket").textContent=a.n+" belum bisa dibuka. Pastikan "+k+".html sudah diunggah ke folder flyer, lalu buka lagi."},6000);
-  document.querySelector(".fi").append(f)}
+  bingkai(k,f=>{f.src=k+".html?v="+VERSI},()=>periksaAlat(k))}
+/* VERSI dinaikkan setiap kali halaman alat berubah, supaya browser tidak memakai salinan lama */
+const VERSI="20261231b",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
+/* alat dianggap terbuka kalau sudah mengirim "siap". Kalau tidak juga datang, gagal() dijalankan */
+function bingkai(k,isi,gagal){const a=ALAT[k],f=a.fr=document.createElement("iframe");f.title=a.n;f.hidden=alat!==k;f.allow="clipboard-write";isi(f);let t=0;
+  f.onload=()=>{clearTimeout(t);t=setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;gagal()},6000)};document.querySelector(".fi").append(f);return f}
+/* mencari tahu kenapa alat tidak terbuka: file tidak ada, isinya bukan versi flyer, atau servernya melarang halaman dibuka di dalam halaman */
+async function periksaAlat(k){const n=ALAT[k].n,u=new URL(k+".html",location.href),lagi="Tutup, lalu buka lagi setelah diunggah.";ketAlat(k,"Memeriksa "+k+".html...");let r,x;
+  try{r=await fetch(u.pathname+"?cek="+Date.now(),{cache:"no-store"});x=await r.text()}catch(e){console.error(e);ketAlat(k,n+" belum bisa dibuka karena "+k+".html gagal dimuat. Cek koneksi internet, lalu buka lagi.");return}
+  if(!r.ok){ketAlat(k,`${k}.html tidak ditemukan di ${u.host}${u.pathname} (kode ${r.status}). Pastikan filenya ada di folder yang sama dengan index.html flyer dan namanya huruf kecil semua. ${lagi}`);return}
+  if(!new RegExp("\\{\\s*"+k+"\\s*:\\s*'siap'").test(x)){ketAlat(k,/<\/html>\s*$/i.test(x)?`${k}.html di website ada, tapi isinya bukan versi untuk Buat Flyer. Ganti dengan ${k}.html dari upload-buat-flyer.zip. ${lagi}`:`${k}.html di website tidak lengkap, mungkin terputus saat diunggah. Unggah ulang filenya. ${lagi}`);return}
+  if(ALAT[k].fr)return;ketAlat(k,"Memuat "+n.toLowerCase()+"...");
+  /* filenya benar tapi tidak mau tampil: pasang isinya langsung */
+  const f=bingkai(k,()=>{},()=>ketAlat(k,n+" sudah diunggah dengan benar, tapi gagal berjalan di browser ini. Muat ulang halaman, atau coba di Chrome terbaru.")),d=f.contentDocument;d.open();d.write(x);d.close()}
 $("ftutup").onclick=()=>$("fdlg").close();
 $("fpasang").onclick=()=>{ALAT[alat].sibuk=true;alatUi();kirimAlat(alat,{[alat]:"pasang"})};
 addEventListener("message",async e=>{const k=Object.keys(ALAT).find(k=>ALAT[k].fr&&e.source===ALAT[k].fr.contentWindow);if(!k||!e.data)return;const a=ALAT[k],m=e.data;
