@@ -89,6 +89,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);co
 .palet{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:10px}.palet button{height:36px;border:1px solid var(--line);border-radius:9px}.palet button:hover{border-color:var(--mar2)}
 /* mode mengatur posisi background */
 #bgl{position:absolute;inset:0;cursor:move;touch-action:none;outline:4px dashed var(--mar2);outline-offset:-4px}#bgl:focus-visible{outline-style:solid}
+.sub.jejer{border-top:0;margin:0 0 14px;padding-top:0}.sub .jj{display:grid;margin:0;grid-template-columns:100px minmax(0,1fr);font-size:13px;font-weight:600;min-height:40px}.isi .sub .seg.tiga{margin-bottom:8px}
 /* simpan dan daftar flyer */
 .hb{background:none}.hb.p{background:#fff}.hb:disabled{opacity:.55;cursor:default}header h1,header p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tdlg{width:min(460px,94vw);padding:20px}#tdlg h2{margin:0 0 6px;font-size:19px}#tdlg p{margin:0 0 16px;color:var(--mute);font-size:14px;overflow-wrap:anywhere}#tdlg .baris{justify-content:flex-end}
@@ -541,10 +542,11 @@ function isiBackground(w){
    S disimpan di localStorage, gambarnya di IndexedDB dengan kunci "logo:<id>". */
 const LS="mdFlyer1",LOGO=new Map(); /* id -> {img,url,nama} */
 /* logo yang diatur sendiri: S.atur = {logo:{<id>:{x,y,w}}, kotak:{x,y,w,h} atau null}, x,y = titik tengah dalam piksel kertas */
-const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],logos:[],sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah",dari:"tengah"},atur:null,res:300,nama:"Flyer"};
+const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],logos:[],jejer:{per:0,jarak:4,besar:100,y:null},sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah",dari:"tengah"},atur:null,res:300,nama:"Flyer"};
 (()=>{let o;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!o)return;const q=o.plate||{},P=S.plate;
   if(Array.isArray(o.logos))S.logos=o.logos.filter(x=>typeof x==="string");for(const id of S.logos)if((o.sisi||{})[id]==="l")S.sisi[id]="l";
   const n=(v,a,b)=>typeof v==="number"&&v>=a&&v<=b;
+  {const j=o.jejer,J=S.jejer;if(j){if([0,1,2,3,4,5,6,7,8].includes(j.per))J.per=j.per;if(n(j.jarak,-30,60))J.jarak=j.jarak;if(n(j.besar,30,100))J.besar=j.besar;if(n(j.y,5,95))J.y=j.y}}
   if(Array.isArray(o.foto))S.foto=o.foto.filter(x=>x&&typeof x.id==="string"&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.s,.05,3)).map(({id,x,y,s})=>({id,x,y,s}));
   if(Array.isArray(o.bentuk))S.bentuk=o.bentuk.filter(x=>x&&typeof x.id==="string"&&Object.hasOwn(BENTUK,x.j)&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.w,60,6000)&&n(x.r,-180,180)&&n(x.o,.05,1)&&[0,1,2].includes(x.l)&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(c=>/^#[0-9a-f]{6}$/i.test(c))).map(({id,j,x,y,w,r,o,f,l,c})=>({id,j,x,y,w,r,o,f:!!f,l,c}));
   if(["capsule","rect","squircle","none"].includes(q.shape))P.shape=q.shape;if(["tengah","pojok","sendiri"].includes(q.tata))P.tata=q.tata;if(q.dari==="pojok")P.dari="pojok";
@@ -678,25 +680,41 @@ const kotakFoto=o=>{const u=FOTO.get(o.id).ukur;return{x:o.x-u.ax*o.s,y:o.y-u.ay
 const batasS=o=>Math.min(3,A4.W*1.2/FOTO.get(o.id).ukur.w);
 function gambarFoto(g){g.imageSmoothingQuality="high";for(const o of fotoAda()){const k=kotakFoto(o);g.drawImage(FOTO.get(o.id).img,k.x,k.y,k.w,k.h)}}
 const geserFoto=()=>geserBenda(),segarFoto=()=>{bendaAtas();fotoUi();geserFoto()};
-/* menata foto berjajar di tengah, paling banyak empat sebaris */
-function rapikanFoto(L){if(!L.length)return;const U=L.map(o=>FOTO.get(o.id).ukur),n=L.length,baris=Math.ceil(n/4),per=Math.ceil(n/baris),mw=Math.max(...U.map(u=>u.w)),mh=Math.max(...U.map(u=>u.h)),atas=Math.max(...U.map(u=>u.ay));
-  const s=Math.min(1,(A4.W-200)/per/(mw*1.04),(A4.H-700)/(baris*mh*1.04)),cw=mw*1.04*s,ch=mh*1.04*s,y0=Math.min(A4.H*.58,A4.H-100-baris*ch/2)-baris*ch/2;
-  L.forEach((o,i)=>{const r=Math.floor(i/per),isi=Math.min(per,n-r*per);o.s=s;o.x=A4.W/2+(i%per-(isi-1)/2)*cw;o.y=y0+r*ch+atas*s})}
-async function terimaFoto(items){let gagal=false;const baru=[];
+/* ---- jejeran: foto berjajar sesuai urutan S.foto. S.jejer = {per: foto sebaris (0 = otomatis), jarak: %, besar: % dari ukuran terbesar yang muat, y: titik tengah dalam % tinggi kertas (null = otomatis)} ---- */
+function letakFoto(L){const n=L.length,J=S.jejer;if(!n)return[];const U=L.map(o=>FOTO.get(o.id).ukur),per=Math.min(n,J.per||(n<7?n:Math.ceil(n/Math.ceil(n/5)))),baris=Math.ceil(n/per),mw=Math.max(...U.map(u=>u.w)),mh=Math.max(...U.map(u=>u.h)),atas=Math.max(...U.map(u=>u.ay)),j=1+J.jarak/100;
+  const s=Math.max(.05,Math.min(1,(A4.W-200)/(mw*(per+(per-1)*(j-1))),(A4.H-700)/(baris*mh*j))*J.besar/100),cw=mw*j*s,ch=mh*j*s,t=baris*ch/2,y0=(J.y===null?Math.min(A4.H*.58,A4.H-100-t):A4.H*J.y/100)-t;
+  return L.map((o,i)=>{const r=Math.floor(i/per),isi=Math.min(per,n-r*per);return{x:batas(A4.W/2+(i%per-(isi-1)/2)*cw,0,A4.W),y:batas(y0+r*ch+atas*s,0,A4.H),s}})}
+const jejerkan=()=>{const L=fotoAda();letakFoto(L).forEach((k,i)=>Object.assign(L[i],k))};
+/* masih berjejer = tidak ada foto yang digeser atau diubah ukurannya sendiri */
+const berjejer=()=>{const L=fotoAda();return letakFoto(L).every((k,i)=>Math.abs(k.x-L[i].x)<2&&Math.abs(k.y-L[i].y)<2&&Math.abs(k.s-L[i].s)<.005)};
+/* menukar urutan. Kalau fotonya sudah diatur sendiri, kedua foto bertukar tempat */
+function urutFoto(o,d){const L=fotoAda(),q=L[L.indexOf(o)+d];if(!q)return;const rapi=berjejer(),i=S.foto.indexOf(o),j=S.foto.indexOf(q);S.foto[i]=q;S.foto[j]=o;
+  if(rapi)jejerkan();else{const {x,y,s}=o;Object.assign(o,{x:q.x,y:q.y,s:q.s});Object.assign(q,{x,y,s})}segarFoto();
+  const n="Pindahkan "+FOTO.get(o.id).nama,b=[...$("isi-foto").querySelectorAll("button")].filter(b=>b.getAttribute("aria-label")?.startsWith(n+" ke")&&!b.disabled);(b.find(b=>b.dataset.d==d)||b[0])?.focus()}
+async function terimaFoto(items){let gagal=false;const baru=[],rapi=!fotoAda().length||berjejer(),ke=o=>{const i=items.findIndex(x=>x.id===o.id);return i<0?1e6:i};
   for(const x of items){const b=await muat(x.blob,x.nama);b.ukur=x.ukur;const l=FOTO.get(x.id);if(l)setTimeout(()=>URL.revokeObjectURL(l.url),2000);FOTO.set(x.id,b);
     await idb("readwrite",s=>s.put({blob:x.blob,nama:x.nama,ukur:x.ukur},"foto:"+x.id)).catch(e=>{console.error(e);gagal=true});
     if(!S.foto.some(o=>o.id===x.id)){const o={id:x.id,x:A4.W/2,y:A4.H/2,s:.6};S.foto.push(o);baru.push(o)}}
-  if(baru.length===S.foto.length)rapikanFoto(S.foto);else baru.forEach((o,i)=>{const a=S.foto[0];o.s=a.s;o.x=Math.min(A4.W-200,A4.W/2+i*90);o.y=Math.min(A4.H-300,A4.H/2+i*90)});
+  S.foto=S.foto.map((o,i)=>[o,ke(o),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]); /* urutannya mengikuti editor foto */
+  if(rapi)jejerkan();else baru.forEach((o,i)=>{const a=S.foto.find(x=>!baru.includes(x));o.s=a.s;o.x=Math.min(A4.W-200,A4.W/2+i*90);o.y=Math.min(A4.H-300,A4.H/2+i*90)});
   if(baru.length)fpilih="foto:"+baru[0].id;buka("foto",true);segarFoto();tandai();if(innerWidth>900)$("isi-foto").parentNode.scrollIntoView({block:"nearest"});
   if(gagal)pesan("Foto terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, pasang lagi.")}
-const potretFoto=()=>{const a=S.foto.map(o=>({...o}));return()=>{S.foto=a;segarFoto()}};
+const potretFoto=()=>{const a=S.foto.map(o=>({...o})),j={...S.jejer};return()=>{S.foto=a;S.jejer=j;segarFoto()}};
 function isiFoto(w){
   fotoUi=()=>{const L=fotoAda(),d=document.createElement("div");
-    d.append(...L.map(o=>{const F=FOTO.get(o.id),r=document.createElement("div"),im=document.createElement("img"),a=document.createElement("div"),u=document.createElement("label"),g=document.createElement("input"),nm=p(F.nama);r.className="slot";im.src=F.url;im.alt="";nm.title=F.nama;
+    d.append(...L.map((o,no)=>{const F=FOTO.get(o.id),r=document.createElement("div"),im=document.createElement("img"),a=document.createElement("div"),u=document.createElement("label"),g=document.createElement("input"),nm=p((L.length>1?no+1+". ":"")+F.nama);r.className="slot";im.src=F.url;im.alt="";nm.title=F.nama;
       const ubah=tombol("Ubah",()=>bukaAlat("foto",o.id)),hapus=tombol("Hapus",()=>{const k=potretFoto();S.foto=S.foto.filter(x=>x!==o);segarFoto();pesan("Foto dihapus dari flyer.",k)});ubah.setAttribute("aria-label","Ubah foto "+F.nama);hapus.setAttribute("aria-label","Hapus foto "+F.nama);
-      a.append(ubah,hapus);a.className="aksi";u.className="angka";g.type="range";g.min=12;g.max=Math.round(batasS(o)*100);g.value=o.s*100;g.oninput=()=>{o.s=g.value/100;pilihBenda("foto:"+o.id);geserFoto()};u.append("Ukuran",g);r.append(im,nm,u,a);return r}));
-    const B=[tombol(L.length?"Buka editor foto":"Buat foto",()=>bukaAlat("foto")," p")];if(L.length)B.push(tombol("Rapikan",()=>{const k=potretFoto();rapikanFoto(fotoAda());segarFoto();pesan("Foto dirapikan berjajar.",k)}),tombol("Hapus semua",()=>{const k=potretFoto();S.foto=[];segarFoto();pesan("Semua foto dihapus dari flyer.",k)}));
-    const b=document.createElement("div");b.className="baris";b.append(...B);w.replaceChildren(d,b,p(L.length?"Seret foto di kertas untuk memindahkan, tarik sudutnya untuk mengubah ukuran.":"Unggah foto orang, atur bentuk, nama, dan jabatannya, lalu pasang ke flyer."))};
+      const naik=[[-1,"\u2191","depan"],[1,"\u2193","belakang"]].map(([k,t,n])=>{const b=tombol(t,()=>urutFoto(o,k)," ic");b.dataset.d=k;b.disabled=!L[no+k];b.setAttribute("aria-label","Pindahkan "+F.nama+" ke "+n);b.title="Pindah ke "+n;return b});a.append(...(L.length>1?naik:[]),ubah,hapus);a.className="aksi";u.className="angka";g.type="range";g.min=12;g.max=Math.round(batasS(o)*100);g.value=o.s*100;g.oninput=()=>{o.s=g.value/100;pilihBenda("foto:"+o.id);geserFoto()};u.append("Ukuran",g);r.append(im,nm,u,a);return r}));
+    const B=[tombol(L.length?"Buka editor foto":"Buat foto",()=>bukaAlat("foto")," p")];if(L.length)B.push(tombol("Hapus semua",()=>{const k=potretFoto();S.foto=[];segarFoto();pesan("Semua foto dihapus dari flyer.",k)}));
+    const b=document.createElement("div");b.className="baris";b.append(...B);w.replaceChildren(...(L.length>1?[jejerUi(L)]:[]),d,b,p(L.length?"Seret foto di kertas untuk memindahkan, tarik sudutnya untuk mengubah ukuran.":"Unggah satu atau beberapa foto sekaligus, atur bentuk, nama, jabatan, dan urutannya, lalu pasang ke flyer."))};
+  /* pengaturan jejeran. Setiap perubahan langsung menata semua foto */
+  const jejerUi=L=>{const J=S.jejer,d=document.createElement("div"),h=document.createElement("h3"),sg=document.createElement("div");d.className="sub jejer";h.textContent="Jejerkan semua foto";sg.className="seg tiga";sg.setAttribute("role","group");sg.setAttribute("aria-label","Jumlah foto sebaris");
+    const rapi=berjejer(),pakai=(fn,x)=>{const k=potretFoto(),r=berjejer();fn();jejerkan();segarFoto();if(!r)pesan(x||"Foto dijejerkan sesuai urutan.",k)};
+    sg.append(...[0,...rg_(Math.min(L.length,8)).map(i=>i+1)].map(n=>{const b=tombol(n?n+" sebaris":"Otomatis",()=>pakai(()=>{J.per=n}));b.className="";b.setAttribute("aria-pressed",rapi&&J.per===n);return b}));
+    const geser=(t,k,min,max,v)=>{const l=document.createElement("label"),r=document.createElement("input");l.className="angka jj";r.type="range";r.min=min;r.max=max;r.value=v;r.setAttribute("aria-label",t);r.oninput=()=>{J[k]=+r.value;jejerkan();geserFoto()};r.onchange=()=>{fotoUi();$("isi-foto").querySelector(`[aria-label="${t}"]`)?.focus()};l.append(t,r);return l};
+    const at=fotoAda().map(kotakFoto),y1=Math.min(...at.map(k=>k.y)),y2=Math.max(...at.map(k=>k.y+k.h));
+    d.append(h,sg,geser("Ukuran semua","besar",30,100,J.besar),geser("Jarak foto","jarak",-30,60,J.jarak),geser("Naik turun","y",5,95,Math.round(J.y??(y1+y2)/2/A4.H*100)));
+    if(!rapi)d.append(p("Ada foto yang kamu atur sendiri. Memakai pengaturan ini akan menjejerkan semuanya lagi."));return d};
   fotoUi();
   const awal=S.foto.map(o=>o.id);(async()=>{
     for(const id of awal){let x;try{x=await idb("readonly",s=>s.get("foto:"+id))}catch(e){console.error(e);continue}
@@ -832,19 +850,19 @@ function bendaAtas(){benda=daftarBenda();$("atas").replaceChildren(...benda.map(
 /* ============ JENDELA EDITOR FOTO, HEADLINE, DAN LABEL ============
    Tiap alat adalah halaman sendiri di dalam iframe. Pesannya {<alat>:"pasang"} dan dijawab {<alat>:"siap"|"gagal"|"hasil",...}. */
 const ALAT={layout:{n:"Pilih layout",langsung:true,terima:m=>terimaLayout(m.data),bawa:bawaLayout},
-  foto:{n:"Editor foto",terima:async m=>{await terimaFoto(m.items);pesan(m.items.length+" foto terpasang di flyer."+(m.lewat?" "+m.lewat+" orang tanpa foto dilewati.":""))}},
+  foto:{n:"Editor foto",terima:async m=>{await terimaFoto(m.items);pesan(m.items.length+(m.items.length>1&&berjejer()?" foto terpasang berjejer sesuai urutan.":" foto terpasang di flyer.")+(m.lewat?" "+m.lewat+" orang tanpa foto dilewati.":""))}},
   headline:{n:"Editor headline",terima:m=>terimaT("headline",m)},
   target:{n:"Editor label peserta",terima:m=>terimaT("target",m)}};
 let alat="";
 /* id = yang sedang dipakai di flyer. bawa() = gambar flyer yang menyusul setiap kali alat dibuka */
-async function mintaAlat(k,id){const a=ALAT[k];if(id||a.bawa)kirimAlat(k,{[k]:"pilih",id});if(a.bawa)kirimAlat(k,{[k]:"gambar",...await a.bawa()})}
+async function mintaAlat(k,id){const a=ALAT[k];if(k==="foto"&&S.foto.length)kirimAlat(k,{foto:"urut",ids:S.foto.map(o=>o.id)});if(id||a.bawa)kirimAlat(k,{[k]:"pilih",id});if(a.bawa)kirimAlat(k,{[k]:"gambar",...await a.bawa()})}
 const kirimAlat=(k,m)=>ALAT[k].fr.contentWindow.postMessage(m,location.protocol==="file:"?"*":location.origin);
 const alatUi=()=>{const a=ALAT[alat];$("fpasang").hidden=!!a.langsung;$("fpasang").disabled=!a.siap||!!a.sibuk;$("fpasang").textContent=a.sibuk?"Memasang...":"Pasang ke flyer"};
 function bukaAlat(k,id=""){const a=ALAT[alat=k];a.minta=id;$("fjudul").textContent=a.n;for(const x in ALAT)if(ALAT[x].fr)ALAT[x].fr.hidden=x!==k;$("fket").textContent=a.siap?"":"Memuat "+a.n.toLowerCase()+"...";alatUi();$("fdlg").showModal();
   if(a.fr){if(a.siap)mintaAlat(k,id);return}
   bingkai(k,f=>{f.src=k+".html?v="+VERSI},()=>periksaAlat(k))}
 /* VERSI dinaikkan setiap kali halaman alat berubah, supaya browser tidak memakai salinan lama */
-const VERSI="20261231f",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
+const VERSI="20261231g",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
 /* alat dianggap terbuka kalau sudah mengirim "siap". Kalau tidak juga datang, gagal() dijalankan */
 function bingkai(k,isi,gagal){const a=ALAT[k],f=a.fr=document.createElement("iframe");f.title=a.n;f.hidden=alat!==k;f.allow="clipboard-write";isi(f);let t=0;
   f.onload=()=>{clearTimeout(t);t=setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;gagal()},6000)};document.querySelector(".fi").append(f);return f}
@@ -989,7 +1007,7 @@ async function isiMeja(isi,B,meta){
   const hd=B.get("a:headline"),mh=m["a:headline"]||{};await gudang(...G_HEAD,"readwrite",s=>hd?s.put(new File([hd],mh.nama||"desain.png",{type:hd.type}),"desain"):s.delete("desain"));setLs("phf1",isi.headline);setLs("label-peserta",isi.target);
   let F=null;try{F=JSON.parse(isi.foto||await gudang(...G_FOTO,"readonly",s=>s.get("S")))}catch(e){}if(F&&!isi.foto){F.ppl=[];F.cur=0}
   const P=F?await Promise.all(F.ppl.map(async p=>["p"+p.id,{src:B.get("a:foto:src:"+p.id)||null,clean:B.get("a:foto:clean:"+p.id)||null,mask:B.get("a:foto:mask:"+p.id)||null}])):[],Hr=await Promise.all([...B].filter(x=>x[0].startsWith("a:huruf:")).map(async([k,b])=>["f"+k.slice(8),await b.arrayBuffer()]));
-  await gudang(...G_FOTO,"readwrite",s=>{const q=s.getAllKeys();q.onsuccess=()=>{for(const k of q.result)if(/^p/.test(k))s.delete(k);for(const [k,x] of P)if(x.src)s.put(x,k);for(const [k,x] of Hr)s.put(x,k);if(F)s.put(JSON.stringify(F),"S")};return q});
+  await gudang(...G_FOTO,"readwrite",s=>{const q=s.getAllKeys();q.onsuccess=()=>{for(const k of q.result)if(/^p/.test(k))s.delete(k);for(const [k,x] of P)if(x.src)s.put(x,k);for(const [k,x] of Hr)s.put(x,k);if(F){if(!F.ppl.length)delete F.ppl;s.put(JSON.stringify(F),"S")}};return q});
   localStorage.setItem(LS,JSON.stringify({...isi.S,res:S.res}));localStorage.setItem(LM,JSON.stringify(meta));location.replace(location.pathname+(meta.id?"?id="+meta.id:""))}
 async function bukaFlyer(id,salin){
   if(sibuk)return;$("sdlg").close();
