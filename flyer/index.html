@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buat Flyer</title>
+<meta name="color-scheme" content="only light">
+<script>try{if(localStorage.getItem("mdTheme")==="dark")document.documentElement.classList.add("dk")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceef5;--card:#fff;--ink:#121d42;--mute:#5b6483;--line:#d5d9e6;--mar:#9d1a3e;--mar2:#d6335f;--pilih:#fbf1f4}
+html.dk{color-scheme:dark;--bg:#0b1126;--card:#141d3d;--ink:#eef1fb;--mute:#a6b0d0;--line:#2c3866;--pilih:#1d2750}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/320px minmax(0,1fr);background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+button,.hb{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+:is(button,a,.meja):focus-visible{outline:3px solid var(--mar2);outline-offset:-3px}
+header{grid-column:1/-1;background:linear-gradient(110deg,#0c1533,#1a2a5e 70%,#5c1a45);color:#fff;display:flex;align-items:center;gap:20px;padding:12px 24px}
+header img{height:44px;width:auto}
+header div{flex:1}
+h1{font-size:22px;line-height:1.2;margin:0}
+header p{margin:2px 0 0;font-size:13px;color:#cfd6f2}
+.hb{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;white-space:nowrap}
+/* sidebar */
+aside{background:var(--card);border-right:1px solid var(--line);overflow:auto;padding:10px}
+aside h2{font:inherit;margin:0}
+.bg+.bg{margin-top:2px}
+.bg h2 button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:5px 12px 5px 8px;border:0;border-radius:11px;background:none;color:var(--ink);text-align:left;font-weight:600;line-height:1.3}
+.bg h2 button:hover{background:var(--pilih)}
+.bg h2 button b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.bg h2 button span{flex:1}
+.bg h2 button svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.bg.on{background:var(--pilih);border-radius:11px}
+.bg.on h2 button b{background:var(--mar);color:#fff}
+.bg.on h2 button svg{transform:rotate(180deg)}
+.isi{padding:4px 14px 14px 50px;color:var(--mute);font-size:14px}
+.isi p{margin:0;overflow-wrap:anywhere}
+.isi.pakai{padding-left:14px}
+.isi img{display:block;width:96px;aspect-ratio:210/297;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:hover{border-color:var(--mar2)}
+.btn.p{background:var(--mar);border-color:var(--mar);color:#fff}
+.baris{display:flex;gap:8px;flex-wrap:wrap}
+.isi .baris+p,.isi p+.baris{margin-top:10px}
+.isi .salah{color:var(--mar);font-weight:600}html.dk .isi .salah{color:#ff8fae}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.slot:first-child{border-top:0;padding-top:0}
+.isi .slot img{width:52px;height:52px;aspect-ratio:auto;object-fit:contain;margin:0;padding:3px}
+.slot div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.slot p{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .btn{min-height:40px;padding:0 11px;font-size:13px}.slot .ic{width:40px;padding:0;font-size:18px}
+.slot .aksi{grid-column:1/-1;margin-top:8px}
+.btn:disabled{opacity:.4;cursor:default}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.sub h3,.sub label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{min-height:44px;padding:0 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:13px}
+.seg [aria-pressed=true]{border-color:var(--mar2)}
+.angka{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:center}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--mar2)}
+input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif}
+input:focus-visible{outline:3px solid var(--mar2);outline-offset:1px}
+#pesan{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:5;background:#121d42;color:#fff;border:1px solid #3a4a85;padding:10px 18px;border-radius:12px;font-weight:600;max-width:90vw;width:max-content}
+#pesan button{background:none;border:0;color:#ff9db8;margin-left:10px;min-height:32px}
+/* foto di atas kertas: bisa digeser dan diubah ukurannya */
+#atas{position:absolute;inset:0;overflow:hidden}
+.ft{position:absolute;border:2px solid transparent;border-radius:6px;cursor:move;touch-action:none;user-select:none}
+.ft:hover{border-color:rgba(214,51,95,.6)}.ft.on,.ft:focus-visible{border-color:var(--mar2);outline:none}
+.ft i{display:none;position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--mar2)}
+.ft.on{z-index:1}.ft.on i{display:block}
+.ft .a{left:-2px;top:-2px;cursor:nwse-resize}.ft .b{right:-2px;top:-2px;cursor:nesw-resize}.ft .c{left:-2px;bottom:-2px;cursor:nesw-resize}.ft .d{right:-2px;bottom:-2px;cursor:nwse-resize}
+.slot .angka{grid-column:1/-1;margin-top:6px;grid-template-columns:auto minmax(0,1fr);font-size:13px;font-weight:600}
+dialog{width:min(1400px,97vw);max-width:none;height:95vh;height:95dvh;max-height:none;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(10,16,38,.6)}
+.fh{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}.fh h2{flex:1;margin:0;font-size:17px}
+.fi{position:relative;flex:1;min-height:0}.fi iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.fi p{margin:0;padding:24px;color:var(--mute);font-weight:600}
+@media(max-width:900px){dialog{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}}
+.meja.seret{outline:4px dashed var(--mar2);outline-offset:-10px}
+/* meja kerja */
+.kerja{position:relative;display:flex;flex-direction:column}
+.meja{flex:1;min-height:0;overflow:auto;display:flex;padding:28px}
+#lembar{position:relative;flex:none;margin:auto}
+#kertas{display:block;width:100%;height:100%;background:#fff;box-shadow:0 14px 40px rgba(18,29,66,.2)}
+html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 24px;background:var(--card);border-top:1px solid var(--line);color:var(--mute);font-size:14px;font-weight:600}
+.zoom{display:flex;align-items:center;gap:6px}
+.zoom button{min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink)}
+.zoom button:hover:enabled{border-color:var(--mar2)}
+.zoom button:disabled{opacity:.45;cursor:default}
+.zoom .t{padding:0;font-size:20px}
+.zoom output{min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  body{height:auto;min-height:100dvh;grid-template:auto auto auto/minmax(0,1fr)}
+  header{padding:12px 16px;gap:12px;flex-wrap:wrap}header img{height:36px}h1{font-size:19px}
+  .hb{padding:0 14px}
+  .kerja{grid-row:2;height:62vh;height:62dvh}.meja{padding:16px}
+  .bar{padding:8px 16px;border-bottom:1px solid var(--line)}
+  aside{border-right:0;overflow:visible;padding:10px 10px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img id="logo" src="logo-posi.png" alt="POSI">
+  <div><h1>Buat Flyer</h1><p>A4 tegak, 210 × 297 mm</p></div>
+  <a class="hb" href="../editor/#buat">Kembali ke Editor</a>
+</header>
+<aside id="sisi" aria-label="Bagian flyer"></aside>
+<main class="kerja">
+  <div class="meja" id="meja" tabindex="0" aria-label="Meja kerja"><div id="lembar"><canvas id="kertas" role="img" aria-label="Kertas flyer A4"></canvas><div id="atas"></div></div></div>
+  <div class="bar"><span>Kertas</span><div class="zoom">
+    <button type="button" class="t" id="kecil" aria-label="Perkecil">&minus;</button><output id="persen" aria-live="polite"></output><button type="button" class="t" id="besar" aria-label="Perbesar">+</button>
+    <button type="button" id="pas">Pas layar</button></div></div>
+</main>
+<dialog id="fdlg" aria-labelledby="fjudul"><div class="fh"><h2 id="fjudul">Editor foto</h2><button type="button" class="btn" id="ftutup">Tutup</button><button type="button" class="btn p" id="fpasang" disabled>Pasang ke flyer</button></div>
+  <div class="fi"><p id="fket" role="status"></p></div></dialog>
+<div id="pesan" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+/* ============ BAGIAN FLYER ============
+   Urutan di sini = urutan di sidebar. id jangan diganti, nanti dipakai untuk menyimpan isi.
+   isi(wadah) = fungsi yang mengisi kolom bagian itu di sidebar. Selama null, bagiannya masih kosong. */
+const BAGIAN=[
+  {id:"background",n:"Background",isi:isiBackground},
+  {id:"logo",n:"Logo",isi:isiLogo},
+  {id:"headline",n:"Headline",isi:null},
+  {id:"target",n:"Target peserta",isi:null},
+  {id:"timeline",n:"Timeline",isi:null},
+  {id:"bidang",n:"Bidang olimpiade",isi:null},
+  {id:"hadiah",n:"Hadiah",isi:null},
+  {id:"benefit",n:"Benefit dan fasilitas",isi:null},
+  {id:"tempat",n:"Tempat pelaksanaan dan alamat",isi:null},
+  {id:"biaya",n:"Biaya pendaftaran",isi:null},
+  {id:"narahubung",n:"Narahubung",isi:null},
+  {id:"daftar",n:"Link pendaftaran + barcode",isi:null},
+  {id:"juknis",n:"Link juknis + barcode",isi:null},
+  {id:"medsos",n:"Media sosial dan background",isi:null},
+  {id:"foto",n:"Foto",isi:isiFoto}
+];
+const A4={W:2480,H:3508}; /* 210 x 297 mm pada 300 dpi */
+let bg=null; /* background: {blob,nama,img,url} */
+/* satu bagian terbuka dalam satu waktu, klik lagi untuk menutup */
+function buka(id,tetap){for(const d of $("sisi").children){const on=d.dataset.id===id&&(tetap||!d.classList.contains("on"));d.classList.toggle("on",on);d.querySelector("button").setAttribute("aria-expanded",on);d.lastChild.hidden=!on}}
+/* ============ 1. BACKGROUND: unggah gambar saja ============
+   Gambarnya memenuhi kertas, kelebihannya terpotong rata di tepi. Disimpan di browser ini (IndexedDB). */
+function idb(mode,fn){return new Promise((ok,no)=>{const r=indexedDB.open("mdFlyer",1);r.onupgradeneeded=()=>r.result.createObjectStore("gambar");r.onerror=()=>no(r.error);
+  r.onsuccess=()=>{const x=r.result.transaction("gambar",mode),q=fn(x.objectStore("gambar"));x.oncomplete=()=>{r.result.close();ok(q.result)};x.onabort=x.onerror=()=>{r.result.close();no(x.error)}}})}
+async function muat(blob,nama){const url=URL.createObjectURL(blob),img=new Image();img.src=url;try{await img.decode()}catch(e){URL.revokeObjectURL(url);throw e}return{blob,nama,img,url}}
+const GAMBAR=/^image\/(png|jpeg|webp)$/;
+const p=(x,c)=>{const e=document.createElement("p");e.textContent=x;if(c)e.className=c;return e},tombol=(x,fn,c)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(c||"");b.textContent=x;b.onclick=fn;return b},baris=(...a)=>{const d=document.createElement("div");d.className="baris";d.append(...a);return d};
+/* pesan singkat di bawah, bisa dengan tombol Batalkan */
+let pt;function pesan(x,batal){const m=$("pesan");m.textContent=x;if(batal){const b=tombol("Batalkan",()=>{m.hidden=true;batal()});b.className="";m.append(b)}m.hidden=false;clearTimeout(pt);pt=setTimeout(()=>m.hidden=true,batal?8000:4500)}
+let bgUi=()=>{},bgKe=0;
+function pasangBg(b){bg=b;gambar();idb("readwrite",s=>b?s.put({blob:b.blob,nama:b.nama},"background"):s.delete("background")).catch(e=>{console.error(e);if(b&&bg===b)bgUi("Gambar terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, unggah lagi.")})}
+async function unggahBg(f){if(!f)return;const ke=++bgKe;
+  if(!GAMBAR.test(f.type)){buka("background",true);bgUi("Pilih gambar PNG, JPG, atau WebP.");return}
+  let b;try{b=await muat(f,f.name)}catch(e){if(ke===bgKe){buka("background",true);bgUi("Gambar ini tidak bisa dibuka. Coba file lain.")}return}
+  if(ke!==bgKe)return;pasangBg(b);buka("background",true);bgUi()}
+function isiBackground(w){
+  const pilih=document.createElement("input");pilih.type="file";pilih.accept="image/png,image/jpeg,image/webp";pilih.hidden=true;pilih.id="bgfile";
+  pilih.onchange=()=>{unggahBg(pilih.files[0]);pilih.value=""};
+  bgUi=(salah,lama)=>{const L=[pilih];
+    if(bg){const i=document.createElement("img"),{naturalWidth:a,naturalHeight:b}=bg.img,r=a/b/(A4.W/A4.H);i.src=bg.url;i.alt="Background terpasang";
+      L.push(i,p(bg.nama),baris(tombol("Ganti gambar",()=>pilih.click()),tombol("Hapus",()=>{const l=bg;bgKe++;pasangBg(null);bgUi("",l)})));
+      if(r>1.02||r<.98)L.push(p(`Ukuran gambar ${a} × ${b}, bukan A4, jadi sisi ${r>1?"kiri dan kanan":"atas dan bawah"} terpotong.`));
+      else if(a<A4.W/2)L.push(p(`Ukuran gambar ${a} × ${b}, bisa kurang tajam saat dicetak.`))}
+    else{L.push(baris(tombol("Unggah gambar",()=>pilih.click()," p"),...(lama?[tombol("Batalkan hapus",()=>{pasangBg(lama);bgUi()})]:[])),p(lama?"Background dihapus.":"PNG, JPG, atau WebP. Gambarnya otomatis memenuhi kertas A4."))}
+    if(salah)L.push(p(salah,"salah"));w.replaceChildren(...L)};
+  bgUi();
+  const ke=bgKe;idb("readonly",s=>s.get("background")).then(async x=>{if(!x||!x.blob)return;const b=await muat(x.blob,x.nama);if(ke!==bgKe)return;bg=b;gambar();bgUi()}).catch(e=>console.error(e))}
+
+/* ============ 2. LOGO: sama dengan halaman sertifikat ============
+   S disimpan di localStorage, gambarnya di IndexedDB dengan kunci "logo:<id>". */
+const LS="mdFlyer1",LOGO=new Map(); /* id -> {img,url,nama} */
+const S={foto:[],logos:[],sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah"}};
+(()=>{let o;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!o)return;const q=o.plate||{},P=S.plate;
+  if(Array.isArray(o.logos))S.logos=o.logos.filter(x=>typeof x==="string");for(const id of S.logos)if((o.sisi||{})[id]==="l")S.sisi[id]="l";
+  const n=(v,a,b)=>typeof v==="number"&&v>=a&&v<=b;
+  if(Array.isArray(o.foto))S.foto=o.foto.filter(x=>x&&typeof x.id==="string"&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.s,.05,3)).map(({id,x,y,s})=>({id,x,y,s}));
+  if(["capsule","rect","squircle","none"].includes(q.shape))P.shape=q.shape;if(["tengah","pojok"].includes(q.tata))P.tata=q.tata;if(q.round>=0&&q.round<=100)P.round=+q.round;if(q.size>=.3&&q.size<=2)P.size=+q.size})();
+function simpan(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){console.error(e)}}
+let gf=0;const gambarLagi=()=>{cancelAnimationFrame(gf);gf=requestAnimationFrame(gambar)};
+/* Bentuk kotak putih di belakang logo */
+function platePath(g,{x,y,w,h},shape,round){
+  g.beginPath();
+  if(shape==="squircle"){const e=h*.5,c=e*.14,X=x+w,Y=y+h; /* lengkung sudut menerus */
+    g.moveTo(x+e,y);g.lineTo(X-e,y);g.bezierCurveTo(X-c,y,X,y+c,X,y+e);g.lineTo(X,Y-e);g.bezierCurveTo(X,Y-c,X-c,Y,X-e,Y);g.lineTo(x+e,Y);g.bezierCurveTo(x+c,Y,x,Y-c,x,Y-e);g.lineTo(x,y+e);g.bezierCurveTo(x,y+c,x+c,y,x+e,y);g.closePath()}
+  else g.roundRect(x,y,w,h,shape==="rect"?round/100*h/2:h/2)}
+/* Bagian gambar yang benar-benar terisi, tanpa pinggiran putih atau transparan */
+const trims=new WeakMap();
+function trim(img){let b=trims.get(img);if(b)return b;const k=Math.min(1,400/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;
+  const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4)if(d[i+3]>12&&(d[i+3]<250||Math.min(d[i],d[i+1],d[i+2])<246)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0){x0=y0=0;x1=w-1;y1=h-1}
+  b={x:Math.max(0,x0-1)/k,y:Math.max(0,y0-1)/k};b.w=Math.min(img.width,(x1+2)/k)-b.x;b.h=Math.min(img.height,(y1+2)/k)-b.y;trims.set(img,b);return b}
+/* Susunan logo dihitung pada bidang selebar 3543 satuan (skala .7 dari kertas), supaya rumusnya sama dengan sertifikat.
+   Di tengah: berjajar di atas kotak putih, makin banyak makin kecil, lalu pindah ke beberapa baris bila itu membuatnya lebih besar. */
+const LK=.7,LW=A4.W/LK;
+function logoPojok(L){const items=[],z=S.plate.size;
+  for(const sisi of["l","r"]){const B=L.filter(l=>(S.sisi[l.id]||"r")===sisi).map(l=>{const b=trim(l.img),a=b.w/b.h,h=Math.min(228,620/a)*z;return{...l,b,a,h,w:h*a}});if(!B.length)continue;
+    const jarak=60*z,total=B.reduce((n,l)=>n+l.w,0)+jarak*(B.length-1),k=Math.min(1,(B.length===L.length?LW-248:LW/2-164)/total),tinggi=Math.max(...B.map(l=>l.h))*k,y=Math.max(224,45+tinggi/2);
+    let x=sisi==="l"?124:LW-124-total*k;for(const l of B){items.push({...l,x,y:y-l.h*k/2,w:l.w*k,h:l.h*k});x+=(l.w+jarak)*k}}
+  return{plate:null,items}}
+function logoLayout(){
+  const L=S.logos.map(id=>({id,img:(LOGO.get(id)||{}).img})).filter(l=>l.img);if(!L.length)return{plate:null,items:[]};if(S.plate.tata==="pojok")return logoPojok(L);
+  for(const l of L){l.b=trim(l.img);l.a=l.b.w/l.b.h;l.r=Math.min(1,3/l.a)} /* logo sangat lebar dibuat lebih pendek */
+  const maxW=LW-500,cx=LW/2,z=S.plate.size,semua=[];let best=null;
+  for(let rows=1;rows<=Math.min(12,L.length);rows++){
+    const H=rows>1?380:293,y0=rows>1?66:100,gapY=rows>1?Math.max(8,34-rows*4):0,h0=rows>1?(H-52-gapY*(rows-1))/rows:210,gap=h0*.2,wd=l=>l.a*h0*l.r;
+    /* bagi rata menurut lebar, dan tiap baris paling sedikit satu logo */
+    const total=L.reduce((a,l)=>a+wd(l)+gap,0),R0=Array.from({length:rows},()=>[]);let acc=0,ri=0;
+    L.forEach((l,i)=>{const mid=acc+(wd(l)+gap)/2;while(ri<rows-1&&R0[ri].length&&(mid>total*(ri+1)/rows||L.length-i<=rows-1-ri))ri++;R0[ri].push(l);acc+=wd(l)+gap});
+    const rs=R0.filter(r=>r.length),widest=Math.max(...rs.map(r=>r.reduce((a,l)=>a+wd(l),0)+gap*(r.length-1))),k=Math.min(1,maxW/widest);
+    const c={size:h0*k,k,rs,H,y0,gapY,h0,gap,widest:widest*k,wd,u:widest/h0};semua.push(c);if(!best||h0*k>best.size*1.02)best=c}
+  /* ukuran yang diatur sendiri: logo dibesarkan dari tengah, dan pindah baris bila tidak muat lagi ke samping */
+  if(z!==1){const b=best,H1=Math.min(b.H,b.rs.length*b.size+b.gapY*(b.rs.length-1)+83),mid=b.y0+b.H/2,L4=LW-100-168*Math.min(1.3,z),mau=b.size*z,ok=semua.filter(c=>c.rs.length>=b.rs.length),
+      c=ok.find(c=>c.u*mau<=L4)||ok.reduce((a,c)=>c.u<a.u?c:a),h=Math.min(mau,L4/c.u),gapY=c.rs.length===b.rs.length?b.gapY*z:h*.16,PH=c.rs.length*h+gapY*(c.rs.length-1)+(H1-b.rs.length*b.size-b.gapY*(b.rs.length-1))*z;
+    best={...c,k:h/c.h0,size:h,gapY,H:PH,widest:c.u*h,PH};best.y0=Math.max(40,mid-PH/2)}
+  const {k,rs,H,y0,gapY,h0,gap,widest,wd}=best,h=h0*k,sum=rs.length*h+gapY*(rs.length-1),pad=84*Math.min(1.3,z),PH=best.PH||Math.min(H,sum+83),py=y0+(H-PH)/2,items=[];
+  rs.forEach((r,i)=>{const w=r.reduce((a,l)=>a+wd(l)*k,0)+gap*k*(r.length-1);let x=cx-w/2;const y=py+(PH-sum)/2+i*(h+gapY);
+    for(const l of r){const lw=wd(l)*k,lh=h*l.r;items.push({...l,x,y:y+(h-lh)/2,w:lw,h:lh});x+=lw+gap*k}});
+  const pw=Math.max(PH,widest+pad*2);return{plate:{x:cx-pw/2,y:py,w:pw,h:PH},items}}
+function gambarLogo(g){const {plate,items}=logoLayout();if(!items.length)return;g.save();g.scale(LK,LK);
+  if(plate&&S.plate.shape!=="none"){g.fillStyle="#fff";platePath(g,plate,S.plate.shape,S.plate.round);g.fill()}
+  for(const o of items)g.drawImage(o.img,o.b.x,o.b.y,o.b.w,o.b.h,o.x,o.y,o.w,o.h);g.restore()}
+/* logo besar dikecilkan sampai 1600 px, tetap transparan */
+async function kecilkan(f){const u=URL.createObjectURL(f),i=new Image();try{i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight));if(k===1)return f;
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,0,0,c.width,c.height);
+  return await new Promise(ok=>c.toBlob(b=>ok(b||f),"image/png"))}finally{URL.revokeObjectURL(u)}}
+let logoUi=()=>{},lurut=0;
+const segarLogo=()=>{simpan();logoUi();gambarLagi()};
+async function logoBaru(f){if(!GAMBAR.test(f.type))throw new Error("Pilih gambar PNG, JPG, atau WebP.");
+  let b;try{b=await muat(await kecilkan(f),f.name)}catch(e){throw new Error(f.name+" tidak bisa dibuka. Coba file lain.")}
+  const id="l"+Date.now()+"x"+lurut++;LOGO.set(id,b);let gagal=false;await idb("readwrite",s=>s.put({blob:b.blob,nama:b.nama},"logo:"+id)).catch(e=>{console.error(e);gagal=true});
+  if(gagal)pesan("Logo terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, unggah lagi.");return id}
+async function tambahLogo(fs){for(const f of[...fs])try{const id=await logoBaru(f);if(!S.logos.some(x=>S.sisi[x]==="l"))S.sisi[id]="l";S.logos.push(id);segarLogo()}catch(e){pesan(e.message)}}
+/* mengembalikan susunan logo sebelum dihapus atau diganti */
+const potret=()=>{const a=[...S.logos],b={...S.sisi};return()=>{S.logos=a;S.sisi=b;segarLogo()}};
+function isiLogo(w){
+  w.innerHTML=`<div id="ldaftar"></div><div class="baris"><button type="button" class="btn p" id="ltambah">Tambah logo</button><button type="button" class="btn" id="lhapus">Hapus semua</button></div>
+    <input type="file" id="lfile" accept="image/png,image/jpeg,image/webp" multiple hidden><input type="file" id="lganti" accept="image/png,image/jpeg,image/webp" hidden>
+    <p id="lket" style="margin-top:10px"></p><div id="latur">
+    <div class="sub"><label for="lsize">Ukuran semua logo (%)</label><div class="angka"><input type="range" id="lsize" min="30" max="200"><input type="number" id="lsizen" min="30" max="200" aria-label="Ukuran semua logo, angka"></div></div>
+    <div class="sub"><h3>Susunan logo</h3><div class="seg" id="ltata"><button type="button" data-s="tengah">Di tengah</button><button type="button" data-s="pojok">Kiri dan kanan</button></div></div>
+    <div class="sub" id="lkotak"><h3>Bentuk kotak logo</h3><div class="seg" id="lbentuk"><button type="button" data-s="capsule">Kapsul</button><button type="button" data-s="rect">Rectangle</button><button type="button" data-s="squircle">Squircle</button><button type="button" data-s="none">Tanpa kotak</button></div>
+      <div id="lbulat" style="margin-top:12px"><label for="lround">Lengkung sudut rectangle</label><input type="range" id="lround" min="0" max="100" step="5"></div></div></div>`;
+  const q=id=>w.querySelector("#"+id),P=S.plate;let diganti="";
+  const ukuranUi=()=>{q("lsize").value=q("lsizen").value=Math.round(P.size*100)};
+  const ukuran=v=>{if(v!==""&&isFinite(v)){P.size=Math.min(200,Math.max(30,Math.round(+v)))/100;simpan();gambarLagi()}ukuranUi()};
+  logoUi=()=>{const pojok=P.tata==="pojok",n=S.logos.length;
+    q("ldaftar").replaceChildren(...S.logos.map((id,i)=>{const o=LOGO.get(id),d=document.createElement("div"),im=document.createElement("img"),a=document.createElement("div"),b=document.createElement("div"),ke=i+1,
+        tukar=j=>{[S.logos[i],S.logos[j]]=[S.logos[j],S.logos[i]];segarLogo()},t=(x,l,fn,c)=>{const e=tombol(x,fn,c);e.setAttribute("aria-label",l);return e},
+        l=t("‹",`Geser logo ${ke} ke kiri`,()=>tukar(i-1)," ic"),r=t("›",`Geser logo ${ke} ke kanan`,()=>tukar(i+1)," ic"),kiri=S.sisi[id]==="l";
+      d.className="slot";im.alt="";if(o)im.src=o.url;l.disabled=!i;r.disabled=i===n-1;const nm=p(o?o.nama:"Memuat...");nm.title=nm.textContent;a.append(nm,l,r);b.className="aksi";
+      if(pojok)b.append(t(kiri?"Kiri":"Kanan",`Pindahkan logo ${ke} ke ${kiri?"kanan":"kiri"}`,()=>{if(kiri)delete S.sisi[id];else S.sisi[id]="l";segarLogo()}));
+      b.append(t("Ganti","Ganti logo "+ke,()=>{diganti=id;q("lganti").click()}),t("Hapus","Hapus logo "+ke,()=>{const k=potret();S.logos.splice(i,1);segarLogo();pesan("Logo dihapus.",k)}));
+      d.append(im,a,b);return d}));
+    q("lhapus").hidden=!n;q("latur").hidden=!n;q("lkotak").hidden=pojok;q("lbulat").hidden=P.shape!=="rect";q("lround").value=P.round;ukuranUi();
+    q("lket").textContent=n&&pojok?"Klik Kiri atau Kanan pada logo untuk memindahkan sisinya.":"Bisa pilih beberapa gambar sekaligus. Jumlahnya bebas dan ukurannya menyesuaikan.";
+    for(const b of q("ltata").children)b.setAttribute("aria-pressed",b.dataset.s===P.tata);for(const b of q("lbentuk").children)b.setAttribute("aria-pressed",b.dataset.s===P.shape)};
+  q("ltambah").onclick=()=>q("lfile").click();
+  q("lfile").onchange=e=>{const fs=[...e.target.files];e.target.value="";tambahLogo(fs)};
+  q("lganti").onchange=async e=>{const f=e.target.files[0],lama=diganti;e.target.value="";if(!f)return;
+    try{const id=await logoBaru(f),i=S.logos.indexOf(lama);if(i<0)return;const k=potret();S.logos[i]=id;if(S.sisi[lama])S.sisi[id]="l";segarLogo();pesan("Logo diganti.",k)}catch(x){pesan(x.message)}};
+  q("lhapus").onclick=()=>{const k=potret();S.logos=[];segarLogo();pesan("Semua logo dihapus.",k)};
+  q("lsize").oninput=()=>ukuran(q("lsize").value);q("lsizen").onchange=()=>ukuran(q("lsizen").value);
+  q("lround").oninput=()=>{P.round=+q("lround").value;simpan();gambarLagi()};
+  q("ltata").onclick=e=>{const v=e.target.dataset.s;if(!v)return;P.tata=v;if(v==="pojok"&&S.logos.length&&!S.logos.some(x=>S.sisi[x]==="l"))S.sisi[S.logos[0]]="l";segarLogo()};
+  q("lbentuk").onclick=e=>{const v=e.target.dataset.s;if(v){P.shape=v;segarLogo()}};
+  logoUi();
+  /* memuat gambar yang tersimpan, lalu membuang sisa logo yang sudah dihapus */
+  const awal=[...S.logos];(async()=>{
+    for(const id of awal){let x;try{x=await idb("readonly",s=>s.get("logo:"+id))}catch(e){console.error(e);continue}
+      try{LOGO.set(id,await muat(x.blob,x.nama))}catch(e){S.logos=S.logos.filter(y=>y!==id);simpan()}}
+    logoUi();gambarLagi();
+    await idb("readwrite",s=>{const r=s.getAllKeys();r.onsuccess=()=>{for(const k of r.result)if(/^logo:/.test(k)&&!S.logos.includes(k.slice(5))&&!LOGO.has(k.slice(5)))s.delete(k)};return r})})().catch(e=>console.error(e))}
+
+/* ============ 15. FOTO: badge dari foto.html ============
+   foto.html dibuka di dalam jendela dan mengirim hasilnya sebagai PNG transparan. Di kertas, tiap foto punya
+   x,y = titik tengah bentuknya dan s = besar satu satuan gambar dalam piksel kertas, jadi letaknya tidak berubah saat badge diedit lagi. */
+const FOTO=new Map(); /* id -> {img,url,nama,ukur} */
+let fotoUi=()=>{},fpilih="";
+const kotakFoto=o=>{const u=FOTO.get(o.id).ukur;return{x:o.x-u.ax*o.s,y:o.y-u.ay*o.s,w:u.w*o.s,h:u.h*o.s}},fotoAda=()=>S.foto.filter(o=>FOTO.has(o.id));
+const batasS=o=>Math.min(3,A4.W*1.2/FOTO.get(o.id).ukur.w);
+function gambarFoto(g){g.imageSmoothingQuality="high";for(const o of fotoAda()){const k=kotakFoto(o);g.drawImage(FOTO.get(o.id).img,k.x,k.y,k.w,k.h)}}
+function letakFoto(){for(const e of $("atas").children){const o=S.foto.find(x=>x.id===e.dataset.id);if(!o)continue;const k=kotakFoto(o);e.style.left=k.x/A4.W*100+"%";e.style.top=k.y/A4.H*100+"%";e.style.width=k.w/A4.W*100+"%";e.style.height=k.h/A4.H*100+"%";e.classList.toggle("on",o.id===fpilih)}}
+const geserFoto=()=>{simpan();letakFoto();gambarLagi()};
+const segarFoto=()=>{fotoAtas();fotoUi();geserFoto()};
+/* menata foto berjajar di tengah, paling banyak empat sebaris */
+function rapikanFoto(L){if(!L.length)return;const U=L.map(o=>FOTO.get(o.id).ukur),n=L.length,baris=Math.ceil(n/4),per=Math.ceil(n/baris),mw=Math.max(...U.map(u=>u.w)),mh=Math.max(...U.map(u=>u.h)),atas=Math.max(...U.map(u=>u.ay));
+  const s=Math.min(1,(A4.W-200)/per/(mw*1.04),(A4.H-700)/(baris*mh*1.04)),cw=mw*1.04*s,ch=mh*1.04*s,y0=Math.min(A4.H*.58,A4.H-100-baris*ch/2)-baris*ch/2;
+  L.forEach((o,i)=>{const r=Math.floor(i/per),isi=Math.min(per,n-r*per);o.s=s;o.x=A4.W/2+(i%per-(isi-1)/2)*cw;o.y=y0+r*ch+atas*s})}
+function pilihFoto(id){fpilih=id;letakFoto()}
+function fotoAtas(){$("atas").replaceChildren(...fotoAda().map(o=>{const e=document.createElement("div");e.className="ft";e.dataset.id=o.id;e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label","Foto "+FOTO.get(o.id).nama+". Seret atau pakai tombol panah untuk memindahkan.");
+    e.innerHTML='<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>';let aw=null;
+    e.onpointerdown=v=>{if(v.button||aw)return;e.setPointerCapture(v.pointerId);pilihFoto(o.id);const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width,px=(v.clientX-r.left)*k,py=(v.clientY-r.top)*k;aw={id:v.pointerId,x:o.x,y:o.y,s:o.s,px,py,k,l:r.left,t:r.top,besar:v.target!==e,d:Math.max(20,Math.hypot(px-o.x,py-o.y))}};
+    e.onpointermove=v=>{if(!aw||v.pointerId!==aw.id)return;const x=(v.clientX-aw.l)*aw.k,y=(v.clientY-aw.t)*aw.k;
+      if(aw.besar)o.s=Math.min(batasS(o),Math.max(.12,aw.s*Math.hypot(x-aw.x,y-aw.y)/aw.d));else{o.x=Math.min(A4.W,Math.max(0,aw.x+x-aw.px));o.y=Math.min(A4.H,Math.max(0,aw.y+y-aw.py))}geserFoto()};
+    e.onpointerup=e.onpointercancel=v=>{if(aw&&v.pointerId===aw.id){aw=null;fotoUi()}};
+    e.onfocus=()=>pilihFoto(o.id);e.ondblclick=()=>bukaFoto(o.id);
+    e.onkeydown=v=>{const l=v.shiftKey?40:8,m={ArrowLeft:[-l,0],ArrowRight:[l,0],ArrowUp:[0,-l],ArrowDown:[0,l]}[v.key];if(v.key==="Enter"){v.preventDefault();bukaFoto(o.id)}if(!m)return;v.preventDefault();o.x=Math.min(A4.W,Math.max(0,o.x+m[0]));o.y=Math.min(A4.H,Math.max(0,o.y+m[1]));geserFoto()};
+    return e}))}
+/* ---- jendela editor foto ---- */
+let fr=null,fsiap=false,fminta="";
+const kirimFoto=m=>fr.contentWindow.postMessage(m,location.protocol==="file:"?"*":location.origin);
+function bukaFoto(id=""){fminta=id;$("fdlg").showModal();
+  if(fr){if(fsiap&&id)kirimFoto({foto:"pilih",id});return}
+  $("fket").textContent="Memuat editor foto...";fr=document.createElement("iframe");fr.title="Editor foto";fr.allow="clipboard-write";fr.src="foto.html";
+  fr.onload=()=>setTimeout(()=>{if(fsiap||!fr)return;fr.remove();fr=null;$("fket").textContent="Editor foto belum bisa dibuka. Pastikan foto.html sudah diunggah ke folder flyer, lalu buka lagi."},1500);
+  document.querySelector(".fi").append(fr)}
+$("ftutup").onclick=()=>$("fdlg").close();
+$("fpasang").onclick=()=>{$("fpasang").disabled=true;$("fpasang").textContent="Memasang...";kirimFoto({foto:"pasang"})};
+const pasangSiap=()=>{$("fpasang").disabled=false;$("fpasang").textContent="Pasang ke flyer"};
+addEventListener("message",async e=>{if(!fr||e.source!==fr.contentWindow||!e.data)return;const m=e.data;
+  if(m.foto==="siap"){fsiap=true;pasangSiap();if(fminta)kirimFoto({foto:"pilih",id:fminta})}
+  if(m.foto==="gagal")pasangSiap();
+  if(m.foto==="hasil"){try{await terimaFoto(m.items);$("fdlg").close();pesan(m.items.length+" foto terpasang di flyer."+(m.lewat?" "+m.lewat+" orang tanpa foto dilewati.":""))}catch(x){console.error(x);$("fdlg").close();pesan("Foto belum bisa dipasang. Coba lagi.")}pasangSiap()}});
+async function terimaFoto(items){let gagal=false;const baru=[];
+  for(const x of items){const b=await muat(x.blob,x.nama);b.ukur=x.ukur;const l=FOTO.get(x.id);if(l)setTimeout(()=>URL.revokeObjectURL(l.url),2000);FOTO.set(x.id,b);
+    await idb("readwrite",s=>s.put({blob:x.blob,nama:x.nama,ukur:x.ukur},"foto:"+x.id)).catch(e=>{console.error(e);gagal=true});
+    if(!S.foto.some(o=>o.id===x.id)){const o={id:x.id,x:A4.W/2,y:A4.H/2,s:.6};S.foto.push(o);baru.push(o)}}
+  if(baru.length===S.foto.length)rapikanFoto(S.foto);else baru.forEach((o,i)=>{const a=S.foto[0];o.s=a.s;o.x=Math.min(A4.W-200,A4.W/2+i*90);o.y=Math.min(A4.H-300,A4.H/2+i*90)});
+  if(baru.length)fpilih=baru[0].id;buka("foto",true);segarFoto();if(innerWidth>900)$("isi-foto").parentNode.scrollIntoView({block:"nearest"});
+  if(gagal)pesan("Foto terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, pasang lagi.")}
+const potretFoto=()=>{const a=S.foto.map(o=>({...o}));return()=>{S.foto=a;segarFoto()}};
+function isiFoto(w){
+  fotoUi=()=>{const L=fotoAda(),d=document.createElement("div");
+    d.append(...L.map(o=>{const F=FOTO.get(o.id),r=document.createElement("div"),im=document.createElement("img"),a=document.createElement("div"),u=document.createElement("label"),g=document.createElement("input"),nm=p(F.nama);r.className="slot";im.src=F.url;im.alt="";nm.title=F.nama;
+      const ubah=tombol("Ubah",()=>bukaFoto(o.id)),hapus=tombol("Hapus",()=>{const k=potretFoto();S.foto=S.foto.filter(x=>x!==o);segarFoto();pesan("Foto dihapus dari flyer.",k)});ubah.setAttribute("aria-label","Ubah foto "+F.nama);hapus.setAttribute("aria-label","Hapus foto "+F.nama);
+      a.append(ubah,hapus);a.className="aksi";u.className="angka";g.type="range";g.min=12;g.max=Math.round(batasS(o)*100);g.value=o.s*100;g.oninput=()=>{o.s=g.value/100;fpilih=o.id;geserFoto()};u.append("Ukuran",g);r.append(im,nm,u,a);return r}));
+    const B=[tombol(L.length?"Buka editor foto":"Buat foto",()=>bukaFoto()," p")];if(L.length)B.push(tombol("Rapikan",()=>{const k=potretFoto();rapikanFoto(fotoAda());segarFoto();pesan("Foto dirapikan berjajar.",k)}),tombol("Hapus semua",()=>{const k=potretFoto();S.foto=[];segarFoto();pesan("Semua foto dihapus dari flyer.",k)}));
+    const b=document.createElement("div");b.className="baris";b.append(...B);w.replaceChildren(d,b,p(L.length?"Seret foto di kertas untuk memindahkan, tarik sudutnya untuk mengubah ukuran.":"Unggah foto orang, atur bentuk, nama, dan jabatannya, lalu pasang ke flyer."))};
+  fotoUi();
+  const awal=S.foto.map(o=>o.id);(async()=>{
+    for(const id of awal){let x;try{x=await idb("readonly",s=>s.get("foto:"+id))}catch(e){console.error(e);continue}
+      if(FOTO.has(id))continue;try{const b=await muat(x.blob,x.nama);b.ukur=x.ukur;FOTO.set(id,b)}catch(e){S.foto=S.foto.filter(y=>y.id!==id);simpan()}}
+    if(awal.length)segarFoto();
+    await idb("readwrite",s=>{const r=s.getAllKeys();r.onsuccess=()=>{for(const k of r.result)if(/^foto:/.test(k)&&!S.foto.some(o=>o.id===k.slice(5))&&!FOTO.has(k.slice(5)))s.delete(k)};return r})})().catch(e=>console.error(e))}
+
+/* ============ MEMBUAT SIDEBAR ============ */
+BAGIAN.forEach((b,i)=>{
+  const d=document.createElement("div"),h=document.createElement("h2"),t=document.createElement("button"),w=document.createElement("div");
+  d.className="bg";d.dataset.id=b.id;t.type="button";t.setAttribute("aria-expanded","false");t.setAttribute("aria-controls","isi-"+b.id);
+  t.innerHTML=`<b>${i+1}</b><span>${b.n}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 6l4.500 4.500L12.500 6"/></svg>`;
+  t.onclick=()=>buka(b.id);w.className="isi";w.id="isi-"+b.id;w.hidden=true;
+  if(b.isi){w.classList.add("pakai");b.isi(w)}else w.innerHTML="<p>Belum ada isi.</p>";
+  h.append(t);d.append(h,w);$("sisi").append(d)});
+
+/* ============ KERTAS A4 ============ */
+const cv=$("kertas"),meja=$("meja");cv.width=A4.W;cv.height=A4.H;
+function gambar(){const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,A4.W,A4.H);
+  if(bg){const i=bg.img,r=Math.max(A4.W/i.naturalWidth,A4.H/i.naturalHeight),w=i.naturalWidth*r,h=i.naturalHeight*r;g.imageSmoothingQuality="high";g.drawImage(i,(A4.W-w)/2,(A4.H-h)/2,w,h)}
+  gambarFoto(g);gambarLogo(g)}
+gambar();
+/* zoom: 100% = ukuran cetak A4 di layar (794 px). null = mengikuti layar */
+const DASAR=794,MIN=.1,MAX=3;let zoom=null;
+function pasLayar(){const s=getComputedStyle(meja),w=meja.clientWidth-parseFloat(s.paddingLeft)*2,h=meja.clientHeight-parseFloat(s.paddingTop)*2;return Math.max(MIN,Math.min(w,h*A4.W/A4.H)/DASAR)}
+function ukur(){const z=zoom||pasLayar();$("lembar").style.width=DASAR*z+"px";$("lembar").style.height=DASAR*z*A4.H/A4.W+"px";$("persen").textContent=Math.round(z*100)+"%";$("kecil").disabled=z<=MIN;$("besar").disabled=z>=MAX;$("pas").disabled=!zoom}
+function geserZoom(k){const x=(meja.scrollLeft+meja.clientWidth/2)/meja.scrollWidth,y=(meja.scrollTop+meja.clientHeight/2)/meja.scrollHeight;
+  zoom=Math.min(MAX,Math.max(MIN,(zoom||pasLayar())*k));ukur();meja.scrollLeft=x*meja.scrollWidth-meja.clientWidth/2;meja.scrollTop=y*meja.scrollHeight-meja.clientHeight/2}
+$("kecil").onclick=()=>geserZoom(1/1.25);$("besar").onclick=()=>geserZoom(1.25);$("pas").onclick=()=>{zoom=null;ukur()};
+meja.addEventListener("wheel",e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();geserZoom(e.deltaY<0?1.1:1/1.1)}},{passive:false});
+new ResizeObserver(()=>{if(!zoom)ukur()}).observe(meja);ukur();
+
+/* klik di luar foto: lepas pilihan */
+meja.addEventListener("pointerdown",e=>{if(!e.target.closest(".ft"))pilihFoto("")});
+
+/* gambar juga bisa ditarik langsung ke kertas: menjadi logo bila bagian Logo sedang terbuka, selain itu background */
+addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>e.preventDefault());
+meja.addEventListener("dragover",()=>meja.classList.add("seret"));meja.addEventListener("dragleave",()=>meja.classList.remove("seret"));
+meja.addEventListener("drop",e=>{meja.classList.remove("seret");const fs=e.dataTransfer.files;if(document.querySelector(".bg.on[data-id=logo]"))tambahLogo(fs);else unggahBg(fs[0])});
+
+/* logo: coba di folder ini, lalu di folder utama */
+const logo=$("logo");let lt=0;const bad=()=>{if(lt++)logo.hidden=true;else logo.src="/logo-posi.png"};
+logo.onerror=bad;if(logo.complete&&!logo.naturalWidth)bad();
+</script>
+</body>
+</html>
