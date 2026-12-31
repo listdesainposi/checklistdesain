@@ -78,6 +78,15 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);co
 .fh{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}.fh h2{flex:1;margin:0;font-size:17px}
 .fi{position:relative;flex:1;min-height:0}.fi iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.fi p{margin:0;padding:24px;color:var(--mute);font-weight:600}
 @media(max-width:900px){#fdlg{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}}
+.ft .r{left:50%;top:-34px;margin-left:-10px;background:var(--mar2);border-color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:grab}
+/* menu Bentuk */
+.chip{display:flex;flex-wrap:wrap;gap:6px}.chip button{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font-size:13px}.chip [aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
+#bcari{display:block;width:100%;min-height:44px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif}
+#bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;max-height:286px;overflow:auto;padding:2px;overscroll-behavior:contain}
+#bgrid button,.kecilb{border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:none;aspect-ratio:1}#bgrid button:hover,.kecilb[aria-pressed=true]{border-color:var(--mar2)}#bgrid canvas,.kecilb canvas{display:block;width:100%;height:100%}
+#bket{font-size:13px;margin-top:8px}.kecilb{width:46px;margin:0 6px 6px 0;vertical-align:top}#bdaf>.btn{display:block}
+.isi .geserb{display:grid;grid-template-columns:76px minmax(0,1fr) 72px;gap:8px;align-items:center;margin-bottom:8px}.warnab{display:flex;gap:8px;margin-bottom:10px}.warnab input{flex:1;height:44px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.palet{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:10px}.palet button{height:36px;border:1px solid var(--line);border-radius:9px}.palet button:hover{border-color:var(--mar2)}
 /* mode mengatur posisi background */
 #bgl{position:absolute;inset:0;cursor:move;touch-action:none;outline:4px dashed var(--mar2);outline-offset:-4px}#bgl:focus-visible{outline-style:solid}
 /* ekspor */
@@ -134,6 +143,286 @@ html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
 <div id="pesan" role="status" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
+/* ============ DATA GAMBAR BENTUK ============ dipakai di bagian 16. Tambah bentuk: b(kode, nama, kata cari, [lapisan], lebar, tinggi, [tiga warna]) */
+const BENTUK=(()=>{
+/* ---- alat bantu gambar: semua mengembalikan data path SVG ---- */
+const N=v=>Math.round(v*100)/100,RD=Math.PI/180,rg=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const pt=(x,y,r,d)=>[N(x+r*Math.cos(d*RD)),N(y+r*Math.sin(d*RD))];
+const E=(x,y,a,b,d=0)=>{const [p,q]=pt(0,0,a,d);return`M${N(x-p)} ${N(y-q)}a${a} ${b} ${d} 1 1 ${N(2*p)} ${N(2*q)}a${a} ${b} ${d} 1 1 ${N(-2*p)} ${N(-2*q)}z`},C=(x,y,r)=>E(x,y,r,r);
+const R=(x,y,w,h,r=0)=>{r=Math.min(r,w/2,h/2);return r?`M${N(x+r)} ${N(y)}h${N(w-2*r)}a${r} ${r} 0 0 1 ${r} ${r}v${N(h-2*r)}a${r} ${r} 0 0 1 ${-r} ${r}h${N(2*r-w)}a${r} ${r} 0 0 1 ${-r} ${-r}v${N(2*r-h)}a${r} ${r} 0 0 1 ${r} ${-r}z`:`M${N(x)} ${N(y)}h${N(w)}v${N(h)}h${N(-w)}z`};
+const L=(...p)=>"M"+p.map(q=>q.map(N).join(" ")).join("L"),P=(...p)=>L(...p)+"z";
+const F=(f,d,o)=>({f,d,o}),S=(s,d,w,o,x)=>({s,d,w,o,...x}),K=(k,...a)=>({k,a:a.flat(9)}),T=(d,x,y,...a)=>({t:[d,x,y],a:a.flat(9)}); /* K = dipotong bentuk k, T = diputar d derajat di x,y */
+const Gr=(f,d,x,y,r,st)=>({f,d,rad:[x,y,r],st}),Gl=(f,d,a,b,st)=>({f,d,lin:[...a,...b],st}); /* gradasi: st = [[letak, pekat]...] */
+const busur=(x,y,r,a,b)=>{const p=pt(x,y,r,a),q=pt(x,y,r,b);return`M${p.join(" ")}A${r} ${r} 0 ${Math.abs(b-a)>180?1:0} ${b>a?1:0} ${q.join(" ")}`};
+const juring=(x,y,r,a,b)=>busur(x,y,r,a,b)+`L${x} ${y}z`;
+const bintang=(x,y,a,b,n,d=-90)=>P(...rg(n*2,i=>pt(x,y,i%2?b:a,d+i*180/n)));
+const kilau=(x,y,r,s=r)=>`M${x} ${N(y-r)}Q${x} ${y} ${N(x+s)} ${y}Q${x} ${y} ${x} ${N(y+r)}Q${x} ${y} ${N(x-s)} ${y}Q${x} ${y} ${x} ${N(y-r)}z`;
+const segi=(x,y,r,n,d=-90)=>P(...rg(n,i=>pt(x,y,r,d+i*360/n)));
+const gerigi=(x,y,r,n,t=.2,d0=0)=>{const s=360/n,a=[];for(let i=0;i<n;i++){const d=d0+i*s;a.push(pt(x,y,r*(1-t),d-s*.3),pt(x,y,r,d-s*.19),pt(x,y,r,d+s*.19),pt(x,y,r*(1-t),d+s*.3))}return P(...a)};
+const lubang=(x,y,r)=>`M${N(x-r)} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`; /* arah terbalik, jadi bolong */
+/* daun: pangkal x,y, panjang l, lebar w, arah d. m = letak bagian terlebar */
+const daun=(x,y,l,w,d,m=.45)=>{const c=Math.cos(d*RD),s=Math.sin(d*RD),q=(u,v)=>`${N(x+u*c-v*s)} ${N(y+u*s+v*c)}`;return`M${q(0,0)}C${q(l*m*.45,-w*.68)} ${q(l*(m+.25),-w*.68)} ${q(l,0)}C${q(l*(m+.25),w*.68)} ${q(l*m*.45,w*.68)} ${q(0,0)}z`};
+const separuh=(x,y,l,w,d,m=.45)=>{const c=Math.cos(d*RD),s=Math.sin(d*RD),q=(u,v)=>`${N(x+u*c-v*s)} ${N(y+u*s+v*c)}`;return`M${q(0,0)}C${q(l*m*.45,w*.68)} ${q(l*(m+.25),w*.68)} ${q(l,0)}z`};
+const daun2=(x,y,l,w,d,f="a",m)=>[F(f,daun(x,y,l,w,d,m)),F(f+"-",separuh(x,y,l,w,d,m),.55)];
+const awan=(...b)=>b.map(a=>a.length===3?C(...a):R(...a)).join("");
+const acak=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const tetes=(x,y,r)=>`M${x} ${N(y-r*1.75)}C${N(x+r*.35)} ${N(y-r*1.05)} ${N(x+r)} ${N(y-r*.65)} ${N(x+r)} ${y}A${r} ${r} 0 1 1 ${N(x-r)} ${y}C${N(x-r)} ${N(y-r*.65)} ${N(x-r*.35)} ${N(y-r*1.05)} ${x} ${N(y-r*1.75)}z`;
+const sinus=(x,y,p,t,n)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=`q${p/4} ${(i%2?1:-1)*t*2} ${p/2} 0`;return d};
+const sambung=(x1,y1,x2,y2,w=5,f="a-")=>S(f,L([x1,y1],[x2,y2]),w);
+const bola=(f,x,y,r)=>[F(f,C(x,y,r)),F("w",C(N(x-r*.32),N(y-r*.34),N(r*.24)),.55)];
+const O={},K1=["#14357e","#3d8bf0","#f6b73c"],HJ=["#1f8a5b","#7cc46a","#f6b73c"],MR=["#b3172f","#ef5d6c","#f6b73c"];
+let grup="";const b=(id,n,kata,a,w=100,h=100,wn=K1)=>{O[grup+"-"+id]={n,kata,w,h,a:a.flat(9),wn}};
+const garis=(x,y,n,j,p,f="a",w=1.6)=>S(f,rg(n,i=>`M${x} ${N(y+i*j)}h${i%2?N(p*.6):p}`).join(""),w);
+
+/* ================= SCIENCE (100) ================= */
+grup="s";
+const erl="M40 12v26L17 80a7 7 0 0 0 6 10.500h54a7 7 0 0 0 6-10.500L60 38V12z";
+b("erlenmeyer","Labu Erlenmeyer","kimia lab",[F("b++",erl),K(erl,F("b",R(0,60,100,40)),F("b-",E(50,60,34,4),.45),F("w",C(41,74,4)+C(56,80,3)+C(60,69,2.500),.6)),garis(64,48,4,8,8),F("a",R(35,8,30,8,4))]);
+b("labu-bulat","Labu bulat","kimia lab",[F("b++",R(42,10,16,40)+C(50,63,29)),K(C(50,63,29),F("c",R(0,60,100,40)),F("c-",E(50,60,29,4),.4),F("w",C(40,74,4)+C(57,79,3)+C(62,69,2.500),.65)),S("w",busur(50,63,23,190,235),3,.8),F("a",R(37,7,26,8,4))]);
+b("beaker","Gelas kimia","kimia lab beaker",[F("b++","M20 16h62l-4 6v60a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V26z"),F("b","M26 48h52v34a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z"),F("b-",E(52,48,26,3.500),.45),garis(62,34,6,8,12),F("a","M18 13h66a3 3 0 0 1 0 6H22a3.500 3.500 0 0 1-4-6z")]);
+b("tabung","Tabung reaksi","kimia lab",[T(28,50,50,F("b++","M38 14h24v62a12 12 0 0 1-24 0z"),F("c","M38 46h24v30a12 12 0 0 1-24 0z"),F("w",C(46,62,3)+C(54,72,2.500)+C(53,55,2),.7),F("w",R(41,20,4,46,2),.55),F("a",R(33,8,34,8,4)))]);
+b("rak-tabung","Rak tabung reaksi","kimia lab",[...[22,50,78].map((x,i)=>[F("b++",`M${x-8} 14h16v56a8 8 0 0 1-16 0z`),F(["b","c","b-"][i],`M${x-8} ${[38,46,32][i]}h16V70a8 8 0 0 1-16 0z`),F("a-",R(x-10,10,20,6,3))]),F("a",R(6,52,88,8,3)+R(6,82,88,9,3)+R(8,28,5,60)+R(87,28,5,60)+R(6,24,88,6,3))]);
+b("gelas-ukur","Gelas ukur","kimia lab",[F("b++",R(36,10,28,74)),F("b",R(36,42,28,42)),F("b-",E(50,42,14,3),.45),garis(48,24,8,7,13),F("a","M31 9h36l-3 5H34zM24 88a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v3H24z")]);
+b("corong","Corong","kimia lab saringan",[F("b++","M14 20h72L58 56v32l-16 6V56z"),F("b","M25 34h50L58 56v32l-16 6V56z"),F("w","M24 26h9l18 24v30h-4V54z",.55),F("a",R(10,13,80,9,4.500))]);
+b("pipet","Pipet tetes","kimia lab",[T(35,50,50,F("c","M41 6a9 9 0 0 1 18 0v20H41z"),F("a",R(36,25,28,7,3)),F("b++","M43 32h14v34l-4 9v9h-6v-9l-4-9z"),F("b","M43 48h14v18l-4 9v9h-6v-9l-4-9z"),F("w",R(45,8,4,14,2),.5)),F("b",tetes(20,92,5))]);
+b("buret","Buret dan statif","kimia lab titrasi",[F("a",R(18,6,5,82,2)+R(8,86,60,7,3)+R(20,24,36,5,2)+R(20,44,36,5,2)),F("b++",R(49,6,11,54)),F("b",R(49,20,11,40)),garis(52,14,10,4.500,5,"a",1),F("a-",R(45,58,19,6,3)),F("b",P([52,64],[57,64],[55,71],[54,71])),F("b++","M49 74h11v3l8 9H41l8-9z"),F("c","M44.500 82h20l3.500 4H41z")]);
+b("bunsen","Pembakar Bunsen","kimia api",[F("c","M50 4c4 12 15 17 15 30a15 15 0 0 1-30 0C35 22 47 18 50 4z"),F("b",tetes(50,37,8)),F("w",tetes(50,41,4),.8),F("a+",R(43,50,14,32)),F("a",R(40,47,20,6,2)+R(39,64,22,7,2)+"M24 92a10 10 0 0 1 10-10h32a10 10 0 0 1 10 10z"),S("a","M66 86h14q8 0 8-10v-6",4)]);
+b("spiritus","Lampu spiritus","kimia api",[F("c","M50 6c4 10 12 14 12 24a12 12 0 0 1-24 0C38 20 46 17 50 6z"),F("w",tetes(50,33,5),.7),F("a",R(42,42,16,12,2)+R(36,51,28,7,3)),F("b++","M38 58h24c16 5 22 14 22 24a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8c0-10 6-19 22-24z"),F("b","M17 76h66q1 3 1 6a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8q0-3 1-6z"),S("a-","M50 58v22",3,.6)]);
+b("petri","Cawan petri","biologi bakteri lab",[F("a",E(50,62,44,24)),F("b++",E(50,56,44,24)),F("b+",E(50,56,37,18)),F("c",E(36,52,7,4)+E(58,62,9,5)+E(64,48,5,3)+E(44,65,4,2.500)),F("a",E(50,56,3,2)+E(70,57,3,2)+E(27,60,3,2)),S("w",busur(50,56,30,200,240),0)]);
+b("mortar","Mortar dan alu","kimia farmasi",[T(38,60,40,F("c",R(55,2,11,50,5.500)),F("c-",E(60.500,48,8,9))),F("a","M12 44h76c0 20-10 32-22 36H34C22 76 12 64 12 44z"),F("a+",R(8,40,84,9,4.500)),F("a-",R(30,80,40,9,4)),F("w","M22 54h6q2 10 9 17-12-4-15-17z",.3)]);
+b("botol-reagen","Botol reagen","kimia lab",[F("c",R(36,6,28,14,4)),F("a",R(39,18,22,14)),F("b","M39 30h22c14 4 18 10 18 18v36a7 7 0 0 1-7 7H28a7 7 0 0 1-7-7V48c0-8 4-14 18-18z"),F("w",R(29,52,42,26,3)),F("c",tetes(50,68,6)),F("w",R(26,44,4,6,2),.5)]);
+b("distilasi","Alat distilasi","kimia lab",[S("a","M10 92h30M25 92V80",4),F("c",tetes(25,82,6)),F("b++",C(25,55,18)+R(20,18,10,24)),K(C(25,55,18),F("b",R(0,54,50,30))),S("b++","M27 26L78 58",6),T(32,55,43,F("b+",R(36,36,34,15,5)),F("b",R(36,41,34,5))),S("b++","M78 57v8",6),F("b++","M73 64h10v8l9 16a3 3 0 0 1-3 4H67a3 3 0 0 1-3-4l9-16z"),F("b","M69 80h18l5 8a3 3 0 0 1-3 4H67a3 3 0 0 1-3-4z"),F("a",R(17,13,16,7,3))]);
+b("kaki-tiga","Kaki tiga dan gelas","kimia api lab",[F("b++",R(30,10,40,38,4)),F("b",R(30,26,40,22,4)),F("w",C(42,36,3)+C(54,32,2)+C(58,41,3),.6),F("a",R(26,8,48,5,2.500)+R(12,48,76,6,3)),S("a","M22 53L12 93M78 53l10 40",5),F("c",tetes(50,74,9)),F("w",tetes(50,77,4.500),.6),F("a+",R(43,82,14,11,2))]);
+b("corong-pisah","Corong pisah","kimia lab",[F("a",R(43,4,14,10,3)),F("b++","M44 14h12v8c16 6 18 24 10 36L54 74h-8L34 58c-8-12-6-30 10-36z"),F("c","M30 36h40c2 7 0 15-4 22l-3 3H37l-3-3c-4-7-6-15-4-22z"),F("b","M32 53h36l-2 5-12 16h-8L34 58z"),F("a",R(36,74,28,7,3.500)),F("b++",P([47,81],[53,81],[53,96],[47,92]))]);
+b("ph","Kertas pH","kimia lakmus asam basa",[T(-14,50,50,F("w",R(36,8,28,84,4)),S("a",R(36,8,28,84,4),3),...[["c",16],["c+",31],["b+",46],["b",61],["a",76]].map(([f,y])=>F(f,R(41,y,18,11,2))))]);
+b("tetes","Tetes cairan","air kimia",[F("b",tetes(50,62,29)),S("w",busur(50,62,20,100,165),5,.7)],100,100);
+b("gelembung","Gelembung","kimia udara",[...[[36,60,25],[70,34,17],[74,72,11],[38,20,9],[60,90,5]].map(([x,y,r])=>[F("b+",C(x,y,r),.55),S("b",C(x,y,r),3),S("w",busur(x,y,r*.62,190,250),Math.max(2,r*.16),.9)])]);
+b("air","Molekul air","kimia h2o",[sambung(50,42,22,72,7),sambung(50,42,78,72,7),bola("b",50,40,23),bola("c",21,72,14),bola("c",79,72,14)]);
+b("metana","Molekul metana","kimia ch4",[...[[50,14],[16,70],[84,66],[52,88]].map(([x,y])=>sambung(50,50,x,y,6)),bola("c",50,14,11),bola("c",15,68,11),bola("c",85,66,11),bola("a",50,50,20),bola("c",54,86,12)]);
+b("benzena","Cincin benzena","kimia molekul",[S("a",segi(50,50,40,6),7),S("b",C(50,50,21),6)]);
+b("rantai","Rantai molekul","kimia ikatan",[S("a",L([10,58],[30,36],[52,58],[74,36],[92,56])+"M30 36V14M74 36V14M52 58v26",5),bola("b",30,36,10),bola("b",52,58,10),bola("b",74,36,10),bola("c",10,58,7),bola("c",92,57,7),bola("c",30,13,7),bola("c",74,13,7),bola("c",52,86,7)]);
+b("kisi","Kisi kristal","kimia atom kubus",[S("a+","M16 34h48v50H16zM36 16h48v50H36zM16 34l20-18M64 34l20-18M64 84l20-18M16 84l20-18",3),...[[36,16],[84,16],[84,66],[36,66]].map(([x,y])=>bola("b",x,y,7)),...[[16,34],[64,34],[64,84],[16,84]].map(([x,y])=>bola("a",x,y,8)),bola("c",50,50,9)]);
+b("unsur","Kotak unsur","kimia tabel periodik oksigen",[F("a",R(12,8,76,84,8)),F("b",R(12,70,76,22,8)+R(12,70,76,10)),S("w",E(42,42,15,17),6.500),S("w","M66 56q0-6 5-6t5 5q0 3-10 10h10",3),F("c",C(26,20,5)),S("w","M28 81h44",4)]);
+b("tabel-periodik","Tabel periodik","kimia unsur",[...rg(9,x=>rg(6,y=>{const ada=y>1||x===0||(y===1&&(x<2||x>5))||(y===0&&x===8);return ada?F(x<2?"c":x>6?"b":y>3?"a":"a+",R(4+x*10.400,18+y*11,9,9.500,1.500)):[]}))]);
+b("kristal","Kristal","kimia mineral",[F("b",P([50,6],[68,26],[64,88],[36,88],[32,26])),F("b+",P([50,6],[50,34],[36,88],[32,26])),F("b-",P([50,34],[68,26],[64,88],[36,88])),F("c",P([22,40],[34,54],[36,88],[16,88],[10,54])),F("c+",P([22,40],[22,58],[16,88],[10,54])),F("a",P([80,46],[90,58],[86,88],[64,88],[69,58])),F("a+",P([80,46],[78,62],[64,88],[69,58]))]);
+b("api","Tanda mudah terbakar","kimia bahaya api",[F("w",P([50,4],[96,50],[50,96],[4,50])),S("c",P([50,8],[92,50],[50,92],[8,50]),6),F("a","M52 24c3 11 15 15 15 29a16 16 0 0 1-32 0c0-7 4-10 6-15 2 3 3 5 5 6 3-6 6-10 6-20z"),F("w",tetes(51,59,5)),F("a",R(34,72,34,4,2))],100,100,["#1c1f33","#3d8bf0","#d8232f"]);
+b("reaksi","Labu bereaksi","kimia busa",[F("b+",C(36,16,9)+C(52,12,11)+C(66,20,8)+C(44,26,10)+C(58,28,9)),F("b++","M40 32v18L20 84a6 6 0 0 0 5 9h50a6 6 0 0 0 5-9L60 50V32z"),F("c","M36 57h28l16 27a6 6 0 0 1-5 9H25a6 6 0 0 1-5-9z"),F("w",C(44,72,4)+C(58,79,5)+C(53,63,2.500),.6),F("a",R(35,30,30,7,3.500))]);
+
+const orb=(d,f="a",w=4)=>S(f,E(50,50,44,16,d),w);
+b("atom","Atom","fisika elektron",[orb(0),orb(60),orb(120),bola("c",50,50,10),F("b",C(94,50,5)+C(...pt(50,50,44,60),5)+C(...pt(50,50,44,240),5))]);
+b("inti","Inti atom","fisika proton neutron",[S("b+",C(50,50,43),2.500,1,{ds:[6,6]}),...[[42,38,"a"],[60,40,"b"],[36,55,"b"],[66,57,"a"],[50,67,"b"],[51,51,"a"]].map(([x,y,f])=>bola(f,x,y,12)),bola("c",50,7,6),bola("c",87,72,6),bola("c",13,72,6)]);
+b("magnet","Magnet U","fisika kutub",[F("c","M14 12h22v42a14 14 0 0 0 28 0V12h22v42a36 36 0 0 1-72 0z"),F("c-","M64 54V12h22v42a36 36 0 0 1-36 36V68a14 14 0 0 0 14-14z",.6),F("a",R(14,10,22,17,2)+R(64,10,22,17,2))],100,100,["#c9d3e6","#3d8bf0","#d8232f"]);
+b("magnet-batang","Magnet batang","fisika kutub",[T(-18,50,50,F("c",R(6,34,44,32,4)+R(30,34,20,32)),F("a",R(50,34,44,32,4)+R(50,34,20,32)),S("w","M20 58V42l11 16V42M82 44q-4-3-8-1.500t-3 5q1 2.500 5.500 3t5.500 3.500-3 4.500-8.500-1.500",3.500))],100,100,["#14357e","#3d8bf0","#d8232f"]);
+b("medan","Medan magnet","fisika kutub garis gaya",[S("b",E(50,28,30,15)+E(50,20,42,24)+E(50,72,30,15)+E(50,80,42,24).replace(/$/,""),2.500),F("c",R(20,39,30,22,3)),F("a",R(50,39,30,22,3)),S("w","M31 55V45l8 10V45M61 50h9",3),F("b",P([47,9],[55,13],[47,17])+P([47,83],[55,87],[47,91]))],100,108,["#14357e","#3d8bf0","#d8232f"]);
+b("lampu","Lampu","ide listrik cahaya",[F("c","M50 8a30 30 0 0 0-19 53c5 4 6 8 6 13h26c0-5 1-9 6-13A30 30 0 0 0 50 8z"),F("w","M34 24q-8 9-5 21",0),S("w",busur(50,38,22,170,235),4,.8),S("c-","M42 73V52l-6-8M58 73V52l6-8M42 52h16",3),F("a",R(36,75,28,6,3)+R(37,82,26,5,2.500)+"M41 88h18q-2 6-9 6t-9-6z")]);
+b("baterai","Baterai","fisika listrik energi",[F("a",R(36,8,28,10,3)+R(24,15,52,78,8)),F("c",R(24,36,52,12)+R(24,36,52,57,0).replace(/^/,"").slice(0,0)),F("b",R(24,48,52,37)+R(24,70,52,23,8)),F("w",P([54,50],[38,71],[49,71],[45,87],[62,65],[51,65])),F("w",R(30,20,5,12,2.500),.35)]);
+b("rangkaian","Rangkaian listrik","fisika arus",[S("a","M42 78H14V26h20M66 26h20v52H58",4),S("a","M42 66v24M58 72v12",5),S("a",L([34,26],[38,18],[44,34],[50,18],[56,34],[62,18],[66,26]),4),F("c",C(86,52,12)),S("a","M78 44l16 16M94 44L78 60",3),S("a",C(86,52,12),3.500),F("b",C(14,44,4.500)+C(14,62,4.500))]);
+b("petir","Kilat listrik","fisika energi",[F("c",P([60,4],[18,56],[46,56],[36,96],[82,40],[54,40])),F("c-",P([54,40],[82,40],[36,96],[46,56]),.45)]);
+b("prisma","Prisma cahaya","fisika optik pelangi spektrum",[S("a+",L([4,62],[36,52]),4),...["#e5383b","#f77f00","#fcbf49","#4caf50","#2f80ed","#7b3ff2"].map((f,i)=>F(f,P([62,50+i*1.500],[98,46+i*7],[98,53+i*7],[62,51.500+i*1.500]))),F("b+",P([50,16],[86,82],[14,82]),.75),F("w",P([50,26],[56,37],[32,74],[24,74]),.45),S("a",P([50,16],[86,82],[14,82]),4)]);
+b("lensa","Lensa cembung","fisika optik fokus",[S("c","M4 28h46L94 62M4 72h46L94 38M4 50h92",3),F("b+","M50 8q20 42 0 84-20-42 0-84z",.85),S("b","M50 8q20 42 0 84-20-42 0-84z",3.500),F("a",C(78,50,4))]);
+b("kaca-pembesar","Kaca pembesar","penelitian lup cari",[S("a","M64 64l26 26",13),F("b++",C(41,41,30)),S("a",C(41,41,30),8),S("w",busur(41,41,19,180,250),5),S("c","M71 71l19 19",6)]);
+b("ayunan-newton","Ayunan Newton","fisika momentum bandul",[S("a","M10 92V12h80v80M4 92h92",5),S("a+","M36 12v52M47 12v52M58 12v52M69 12v52M69 12",2),S("a+","M25 12L12 60",0),...[36,47,58,69].map(x=>bola("b",x,69,5.500)),S("a+","M25 12L15.500 62",2),bola("c",15,66,5.500)].slice(0));
+b("bandul","Bandul","fisika ayunan",[S("b+",busur(50,12,62,55,125),3,1,{ds:[5,6]}),S("a","M50 12L82 66M50 12",3),S("a","M50 12v62M50 12L18 66",2,.3),F("a",R(24,6,52,8,3)),F("b",C(50,76,9)+C(17,67,9),.3),bola("c",83,68,12)]);
+b("pegas","Pegas dan beban","fisika hooke",[F("a",R(18,4,64,8,3)),S("b",L([50,12],[50,18],[36,22],[64,29],[36,36],[64,43],[36,50],[64,57],[50,61],[50,67]),4),F("c",R(33,66,34,26,4)),F("c-",R(33,82,34,10,4),.4),S("a","M86 24v54M81 24h10M81 78h10M83 51h6",2.500)]);
+b("katrol","Katrol","fisika pesawat sederhana",[F("a",R(20,4,60,7,3)+R(47,10,6,22)),S("a+","M28 34v40M72 34v22",3),F("b",C(50,34,24)),F("b-",C(50,34,16)),F("w",C(50,34,6)),F("c",R(16,72,24,20,3)),F("c-",R(16,84,24,8,3),.45),F("a",P([72,72],[65,56],[79,56]))]);
+b("bidang-miring","Bidang miring","fisika gaya pesawat sederhana",[F("a",P([6,84],[94,84],[94,34])),F("a+",P([6,84],[94,84],[94,72]),.35),T(-29.600,50,56,F("c",R(36,35,26,24,3)),F("c-",R(36,51,26,8,3),.45),S("b","M67 45h18",4),F("b",P([84,38],[94,45],[84,52])))]);
+b("neraca","Neraca","fisika timbangan massa",[F("a",R(47,16,6,68)+R(28,84,44,8,4)+C(50,16,7)),S("a","M14 28q36-14 72 0",5),S("a+","M14 28L4 58M14 28l12 30M86 28L74 58M86 28l10 30",2),F("b","M1 58h28q-3 12-14 12T1 58z"),F("c","M71 58h28q-3 12-14 12T71 58z"),F("c",R(8,48,13,10,2)),F("b",C(85,51,7))]);
+b("emc2","E = mc²","fisika rumus einstein",[S("a","M22 14H6v32h16M6 30h13M32 25h14M32 35h14M56 46V24M56 30q6-7 10 0v16M66 30q6-7 11 0v16M101 27q-13-7-13 8t13 8",5.500),S("c","M106 10q1-6 6-5t4 6q-1 3-10 9h11",3.500)],122,54);
+b("termometer","Termometer","suhu fisika",[F("w","M40 16a10 10 0 0 1 20 0v44a18 18 0 1 1-20 0z"),S("a","M40 16a10 10 0 0 1 20 0v44a18 18 0 1 1-20 0z",5),F("c",R(46,32,8,40,4)+C(50,75,12)),F("w",C(46,71,3),.7),S("a","M68 20h12M68 30h8M68 40h12M68 50h8",3)],100,100,["#14357e","#3d8bf0","#d8232f"]);
+b("gigi","Roda gigi","mesin fisika teknik",[F("a",gerigi(50,50,44,10)+lubang(50,50,17)),S("a+",C(50,50,25),3,.7)]);
+b("gigi-dua","Dua roda gigi","mesin fisika teknik",[F("a",gerigi(37,60,34,10)+lubang(37,60,13)),F("c",gerigi(76,25,22,8,.24,8)+lubang(76,25,8))]);
+b("sinus","Gelombang","fisika bunyi sinus frekuensi",[S("a+","M4 40h114",2,.6),S("b",sinus(6,40,54,28,4),6),S("c",sinus(6,40,27,14,8),3)],122,80);
+b("garpu-tala","Garpu tala","fisika bunyi",[F("a","M34 8a5 5 0 0 1 10 0v36a6 6 0 0 0 12 0V8a5 5 0 0 1 10 0v36c0 9-5 14-11 16v32a5 5 0 0 1-10 0V60c-6-2-11-7-11-16z"),S("b",busur(66,20,12,-45,45)+busur(66,20,21,-45,45)+busur(34,20,12,135,225)+busur(34,20,21,135,225),4)]);
+b("voltmeter","Alat ukur jarum","fisika listrik voltmeter amperemeter",[F("a",R(8,14,84,72,10)),F("w","M18 60a32 32 0 0 1 64 0z"),S("a",rg(7,i=>{const d=195+i*25;return L(pt(50,60,28,d),pt(50,60,23,d))}).join(""),2.500),S("c",L([50,60],pt(50,60,25,310)),4),F("c",C(50,60,5)),F("b",C(28,74,5)+C(72,74,5))]);
+b("kompas","Kompas","arah navigasi magnet",[F("a",C(50,50,44)),F("w",C(50,50,35)),S("a","M50 18v7M50 75v7M18 50h7M75 50h7",3),T(35,50,50,F("c",P([50,22],[58,50],[42,50])),F("b",P([50,78],[58,50],[42,50]))),F("a",C(50,50,4))],100,100,["#14357e","#3d8bf0","#d8232f"]);
+b("stopwatch","Stopwatch","waktu fisika",[F("a",R(43,3,14,14,3)+C(50,56,38)),T(42,50,56,F("a",R(45,10,10,12,3))),F("w",C(50,56,30)),F("b+",juring(50,56,30,-90,30)),S("a",rg(12,i=>L(pt(50,56,27,i*30),pt(50,56,i%3?24.500:22,i*30))).join(""),2),S("c",L([50,56],pt(50,56,21,30)),4),F("c",C(50,56,4.500))]);
+b("radiasi","Simbol radiasi","fisika nuklir",[F("c",C(50,50,45)),F("a",rg(3,i=>{const d=-120+i*120,p=pt(50,50,13,d),q=pt(50,50,37,d),r=pt(50,50,37,d+60),s=pt(50,50,13,d+60);return`M${p.join(" ")}L${q.join(" ")}A37 37 0 0 1 ${r.join(" ")}L${s.join(" ")}A13 13 0 0 0 ${p.join(" ")}z`}).join("")+C(50,50,8))]);
+b("panel-surya","Panel surya","energi matahari fisika",[F("c",C(80,20,12)),S("c",rg(8,i=>L(pt(80,20,15.500,i*45),pt(80,20,20,i*45))).join(""),2.500),F("a",P([20,36],[74,36],[92,76],[4,76])),F("b",[0,1,2].map(r=>rg(4,c=>{const y0=39+r*12.300,y1=y0+10,x=(y,u)=>{const t=(y-36)/40,l=20-16*t,w=54+34*t;return l+3+(w-6)*u};return P([x(y0,c/4+.012),y0],[x(y0,(c+1)/4-.012),y0],[x(y1,(c+1)/4-.012),y1],[x(y1,c/4+.012),y1])}).join("")).join("")),F("a",R(45,76,6,12)+R(32,87,32,6,3))]);
+b("kincir","Kincir angin","energi terbarukan fisika",[F("a+",P([47.500,40],[52.500,40],[56,96],[44,96])),...[-90,30,150].map(d=>T(d,50,36,F("a","M52 34q12-8 36 1.500-18 5-36 2.500z"))),F("c",C(50,36,5))]);
+b("vektor","Sumbu dan vektor","fisika gaya koordinat",[S("a","M18 88V14M12 82h74",4),F("a",P([12,17],[18,5],[24,17])+P([83,76],[95,82],[83,88])),S("c","M18 82L66 36",5),F("c",P([59,33],[74,28],[69,43])),S("b","M66 40v42M20 36h40",2.500,1,{ds:[4,5]}),S("b",busur(18,82,24,-43,0),3)]);
+b("kumparan","Kumparan","fisika elektromagnet listrik",[F("a",R(6,42,88,18,5)),F("a+",R(6,42,88,5,2.500),.6),S("c",rg(8,i=>`M${20+i*8} 66C${14+i*8} 60 ${18+i*8} 32 ${26+i*8} 36`).join(""),4),S("c","M20 66v18H6M82 36V20h12",4)]);
+
+b("dna","DNA","biologi genetika",[...rg(11,i=>{const y=10+i*8,x=22*Math.sin((y-10)/80*2*Math.PI);return Math.abs(x)<3?[]:S(i%2?"c":"b+",L([50-x,y],[50+x,y]),4)}),S("a","M50 4C78 18 78 36 50 50S22 82 50 96",6),S("b","M50 4C22 18 22 36 50 50S78 82 50 96",6)]);
+b("mikroskop","Mikroskop","biologi lab",[S("a","M58 26c22 6 30 40 6 56",8),T(-24,44,36,F("a",R(36,8,16,10,3)),F("b",R(37,17,14,30,2)),F("a",R(34,28,20,6,2)+R(39,47,10,9,2)),F("b+",R(40,19,3,9,1.500))),F("a",R(24,66,38,6,3)+R(14,84,72,9,4.500)),F("c",R(34,62,20,4,1.500)+C(68,54,6)),F("a+",R(38,72,10,5,2))]);
+b("sel-hewan","Sel hewan","biologi organel",[F("b+","M50 8c26-4 42 16 42 40S76 94 50 92 8 74 8 50 24 12 50 8z"),S("b","M50 8c26-4 42 16 42 40S76 94 50 92 8 74 8 50 24 12 50 8z",4),F("a",C(46,48,17)),F("a+",C(46,48,17),0),F("c",C(50,45,7)),T(-30,74,32,F("c",R(64,27,20,10,5)),S("w","M68 32l3-3 3 6 3-6 3 3",1.500)),T(40,30,76,F("c",R(21,72,18,9,4.500)),S("w","M25 76l3-2 3 4 3-3",1.500)),S("a","M64 62q10 4 16-4M62 69q12 5 20-4M60 76q10 4 17-1",2.500),F("b-",C(24,40,4)+C(30,26,3)+C(52,80,4)+C(80,48,2.500))]);
+b("sel-tumbuhan","Sel tumbuhan","biologi organel klorofil",[F("a",R(6,12,88,76,14)),F("b+",R(12,18,76,64,9)),F("w",R(40,30,40,42,12),.65),F("c",C(28,36,11)),F("c-",C(30,34,4.500)),...[[26,64,20],[50,24,0],[74,76,-8],[84,52,80],[46,77,8]].map(([x,y,d])=>T(d,x,y,F("a",E(x,y,8,4)),S("b++",`M${x-4} ${y}h8`,1.400)))],100,100,HJ);
+b("bakteri","Bakteri","biologi mikroba",[T(-25,50,50,S("a",rg(6,i=>`M${26+i*9} 34q-3-6 1-11M${26+i*9} 66q3 6-1 11`).join(""),2.500),S("a","M82 50q6-9 10 0t10 0",3),F("b",R(14,32,70,36,18)),F("w",R(22,38,40,6,3),.4),S("a","M32 54q6-9 11 0t11 0 11 0",3.500),F("c",C(72,45,3)+C(27,49,2.500)+C(60,41,2.500)))],100,100,["#1f6f54","#5fc08b","#f6b73c"]);
+b("virus","Virus","biologi mikroba",[S("a",rg(12,i=>L(pt(50,50,26,i*30),pt(50,50,39,i*30))).join(""),3.500),F("a",rg(12,i=>C(...pt(50,50,41,i*30),4.500)).join("")),F("b",C(50,50,29)),F("b-",C(42,42,6)+C(60,46,4.500)+C(46,62,5)+C(62,62,3.500)+C(56,33,3)),S("w",busur(50,50,23,195,240),3,.6)],100,100,["#8c1d3f","#e2587a","#f6b73c"]);
+b("mitokondria","Mitokondria","biologi organel sel",[T(-20,50,50,F("c-",E(50,50,46,26)),F("c+",E(50,50,40,20)),S("c-","M16 50h6q3 0 3-6t4-6 4 6v12q0 6 4 6t4-6V42q0-7 4-7t4 7v16q0 7 4 7t4-7V42q0-7 4-7t4 7v14q0 5 4 5t4-5v-6h9",4))],100,100,["#14357e","#3d8bf0","#ee8a3a"]);
+b("neuron","Neuron","biologi saraf otak",[S("a","M28 34L10 14M28 34L8 40M28 34L34 8M28 34L14 62M10 24L4 26M20 22l2-12M12 39l-8 10M34 20l8-6",4),S("a","M34 40C50 52 58 60 74 70l14 4M74 70l6 16M74 70l18-4M80 86l-6 6M80 86l8 6",4),S("c","M43 47l8 6M57 57l8 6",8),F("b",C(28,34,15)),F("a",C(28,34,6)),F("c",C(94,66,3)+C(91,75,3)+C(73,93,3)+C(89,93,3))]);
+b("darah","Sel darah merah","biologi",[...[[34,34,26,18,-20],[68,56,26,18,25],[32,76,22,14,8]].map(([x,y,a,c,d])=>[F("a",E(x,y,a,c,d)),F("b",E(x-1,y-2,a*.88,c*.8,d)),F("a",E(x,y-1,a*.45,c*.4,d),.75)])],100,100,["#a3142b","#e4404f","#f6b73c"]);
+const otak="M50 16c-6-9-20-8-24 1-9 0-14 9-11 16-8 4-9 15-3 20-3 9 4 17 12 17 3 9 18 11 26 3 8 8 23 6 26-3 8 0 15-8 12-17 6-5 5-16-3-20 3-7-2-16-11-16-4-9-18-10-24-1z";
+b("otak","Otak","biologi saraf pikiran",[F("b",otak),S("a","M50 16v58M28 26c8-2 12 4 10 10M16 42c8-4 15 0 14 8M24 62c0-8 8-11 14-7M38 72c-1-7 4-10 8-9M42 24c-3 9 4 12 8 11M72 26c-8-2-12 4-10 10M84 42c-8-4-15 0-14 8M76 62c0-8-8-11-14-7M62 72c1-7-4-10-8-9M58 24c3 9-4 12-8 11M36 46c5-3 10 0 14 2M64 46c-5-3-10 0-14 2",3.500)],100,92,["#a83a5c","#f3a3b5","#f6b73c"]);
+const hati="M50 90C20 68 6 52 6 33A23 23 0 0 1 50 23 23 23 0 0 1 94 33c0 19-14 35-44 57z";
+b("jantung","Jantung sehat","biologi kesehatan detak",[F("a",hati),S("w","M10 48h22l7-14 11 28 8-18 5 4h27",5)],100,96,["#d8232f","#3d8bf0","#f6b73c"]);
+b("mata","Mata","biologi penglihatan optik",[F("w","M4 50q46-58 92 0-46 58-92 0z"),S("a","M4 50q46-58 92 0-46 58-92 0z",5),F("b",C(50,50,20)),S("b-",rg(16,i=>L(pt(50,50,12,i*22.500),pt(50,50,18,i*22.500))).join(""),1.500,.7),F("a-",C(50,50,9)),F("w",C(44,44,4.500))]);
+const gigi="M50 18c-8-6-18-10-27-6C10 18 10 36 16 50c4 10 5 20 8 34 2 9 11 9 13 0 2-10 4-20 13-20s11 10 13 20c2 9 11 9 13 0 3-14 4-24 8-34 6-14 6-32-7-38-9-4-19 0-27 6z";
+b("gigi-sehat","Gigi","biologi kesehatan",[F("b++",gigi),S("a",gigi,4.500),S("w","M22 26q2-7 8-7",5)]);
+b("tulang","Tulang","biologi rangka",[T(-45,50,50,F("b++",R(20,42,60,16)+C(18,40,11)+C(18,60,11)+C(82,40,11)+C(82,60,11)),F("b+",R(24,52,52,5,2.500),.7))]);
+b("paru","Paru-paru","biologi pernapasan",[F("b","M42 32C28 28 10 50 10 74c0 14 10 16 20 11 9-4 12-6 12-16z"),F("b","M58 32c14-4 32 18 32 42 0 14-10 16-20 11-9-4-12-6-12-16z"),S("a","M50 6v30M50 36L32 52M50 36l18 16M32 52l-8 14M32 52l3 18M68 52l8 14M68 52l-3 18",5),S("a","M45 12h10M45 19h10M45 26h10",2.500)],100,96,["#a3142b","#f08a92","#f6b73c"]);
+b("kapsul","Kapsul obat","kesehatan farmasi",[T(-40,50,50,F("c",R(8,33,84,34,17)),F("b++","M50 33h25a17 17 0 0 1 0 34H50z"),F("w",R(20,39,24,6,3),.55),F("b",C(62,46,3)+C(72,54,3)+C(62,59,2.500)+C(78,45,2.500)))]);
+b("suntikan","Suntikan","kesehatan vaksin",[T(45,50,50,S("a","M50 80v18",2.500),F("a",R(35,2,30,6,3)+R(47,6,6,20)+R(31,24,38,6,3)+P([44,72],[56,72],[53,82],[47,82])),F("b++",R(37,30,26,43,3)),F("b",R(37,44,26,29,3)),garis(52,38,6,6,9),F("a-",R(38,40,24,5,1.500)))]);
+b("stetoskop","Stetoskop","kesehatan dokter",[S("a","M22 10h-8v22c0 14 9 22 20 22s20-8 20-22V10h-8",6),S("a","M34 54v14c0 12 8 20 20 20s22-8 22-22V50",5),F("b",C(76,42,13)),F("w",C(76,42,6)),F("c",C(23,10,4.500)+C(45,10,4.500))]);
+b("tanaman-tabung","Tanaman dalam tabung","biologi botani kultur",[F("b++","M32 34h36v44a18 18 0 0 1-36 0z"),F("c","M32 68h36v10a18 18 0 0 1-36 0z"),S("a","M50 70V30",4),daun2(50,36,28,17,-140),daun2(50,30,30,18,-45),S("a+","M50 72q-8 4-9 10M50 72q8 4 8 11",2),F("b",R(27,44,46,0)),S("b-","M32 36v42a18 18 0 0 0 36 0V36",3.500)],100,100,["#1f8a5b","#5aa9e6","#a8744a"]);
+b("kupu","Kupu-kupu","biologi serangga metamorfosis",[F("b","M48 44C40 14 8 6 6 24c-2 20 18 30 42 26zM52 44C60 14 92 6 94 24c2 20-18 30-42 26z"),F("c","M48 52C28 50 14 62 20 78c6 14 26 6 28-20zM52 52c20-2 34 10 28 26-6 14-26 6-28-20z"),F("w",C(20,26,5)+C(80,26,5)+C(30,70,4)+C(70,70,4),.7),S("a","M50 34Q46 20 36 16M50 34q4-14 14-18",2.500),F("a",R(46.500,32,7,50,3.500))]);
+b("sidik-jari","Sidik jari","biologi identitas forensik",[S("a","M22 74C16 60 16 48 18 40 22 22 36 12 51 12c18 0 31 14 32 32 0 12 0 22-3 34M32 84c-5-14-6-26-4-38 3-13 12-21 23-21 13 0 21 10 21 22 0 14-1 26-5 40M43 90c-5-16-6-28-4-42 1-7 6-11 12-11 7 0 11 5 11 12 0 16-2 28-7 42M50 50c1 14 0 26-1 34",4.500)]);
+b("kromosom","Kromosom","biologi genetika",[T(22,50,50,F("a",R(38,6,13,44,6.500)+R(38,48,13,46,6.500)),F("c",R(38,20,13,7)+R(38,66,13,8))),T(-22,50,50,F("b",R(49,6,13,44,6.500)+R(49,48,13,46,6.500)),F("c",R(49,20,13,7)+R(49,66,13,8))),F("a-",C(50,50,6))]);
+b("ecg","Detak jantung","biologi kesehatan grafik",[S("a","M4 34h26l6-10 7 10h7l7-28 10 52 7-32 5 8h37",5),F("c",C(116,34,5))],124,64,["#d8232f","#3d8bf0","#14357e"]);
+
+b("kalkulator","Kalkulator","matematika hitung",[F("a",R(18,6,64,88,9)),F("b++",R(27,15,46,18,3)),S("a","M58 28h9",3),...rg(12,i=>F(i%4===3||i===11?"c":"a+",R(27+(i%4)*12.300,41+Math.floor(i/4)*15,9.500,11,2.500))),F("w",R(18,6,64,88,9),0)]);
+b("penggaris","Penggaris","matematika ukur",[T(-35,50,50,F("c",R(0,36,100,28,4)),S("a",rg(17,i=>`M${10+i*5} 36v${i%4?7:13}`).join(""),2))]);
+b("segitiga","Penggaris segitiga","matematika geometri",[F("b","M12 10L92 90H12zM28 50v24h24z"),S("a",rg(11,i=>`M${22+i*5.500} 90v-${i%2?4:7}`).join(""),2)]);
+b("jangka","Jangka","matematika geometri lingkaran",[F("a",R(46,4,8,14,3)),S("a","M50 24L32 80M50 24L66 66",7),S("a","M32 80l-4 13",3),T(-21,66,66,F("c",R(61,58,10,22,1.500)),F("c+",P([61,80],[71,80],[66,91])),F("a",P([64,86.500],[68,86.500],[66,91])),F("a-",R(59.500,61,13,6,2))),F("a+",C(50,24,8)),F("w",C(50,24,3)),S("a","M41 54h20",3)]);
+b("busur","Busur derajat","matematika sudut",[F("b","M4 74a46 46 0 0 1 92 0v4H4zM30 66h40a20 20 0 0 0-40 0z"),S("a",rg(19,i=>L(pt(50,74,45,180+i*10),pt(50,74,i%3?40:36,180+i*10))).join(""),1.800),S("c",L([50,74],pt(50,74,45,-50)),3),F("c",C(50,74,4))],100,84);
+b("pi","Pi","matematika simbol",[S("a","M12 30q6-12 18-12h58",11),S("a","M36 20q0 42-14 62M66 20v48q0 14 12 12 6-1 9-7",11)]);
+b("akar","Akar kuadrat","matematika simbol",[S("a","M6 52l12-6 16 40L52 14h62",8),S("c","M64 38l28 40M92 38L64 78",8)],122,96);
+b("sigma","Sigma","matematika simbol jumlah",[S("a","M80 28V14H20l34 36-34 36h60V72",9,1,{lj:"miter"})]);
+b("grafik","Grafik fungsi","matematika statistik kurva",[S("b+",rg(5,i=>`M${26+i*14} 12v72M12 ${22+i*14}h76`).join(""),1.500),S("a","M12 8v78h80",4.500),S("c","M18 74C38 74 40 26 56 26s16 34 32 -10",5),F("b",C(56,26,5)+C(33,58,5))]);
+b("kubus","Kubus","matematika bangun ruang",[F("b+",P([50,6],[90,28],[50,50],[10,28])),F("b",P([10,28],[50,50],[50,95],[10,73])),F("a",P([90,28],[50,50],[50,95],[90,73]))]);
+b("buku","Buku terbuka","belajar baca",[F("a","M4 22h92v62H56q-6 0-6 5-0-5-6-5H4z"),F("w","M10 16q28-4 40 8 12-12 40-8v60q-28-3-40 8-12-11-40-8z"),F("b+","M50 24q12-12 40-8v60q-28-3-40 8z",.35),S("a","M50 24v60",2.500),S("b","M18 30q14-1 24 5M18 42q14-1 24 5M18 54q14-1 24 5M82 30q-14-1-24 5M82 42q-14-1-24 5",3),S("c","M82 54q-14-1-24 5",3)]);
+b("laporan","Laporan penelitian","lab catatan papan klip",[F("a",R(16,12,68,82,7)),F("w",R(23,20,54,67,3)),F("c",R(36,6,28,14,4)),S("b","M31 34h30M31 44h38",3.500),F("b",R(33,66,8,14,1)+R(46,58,8,22,1)),F("c",R(59,52,8,28,1))]);
+b("kacamata","Kacamata lab","pelindung kimia",[S("a","M6 26v22M114 26v22",7),F("b+","M14 14h92q8 0 8 9v19q0 16-15 16H78q-7 0-11-8-7-9-14 0-4 8-11 8H21Q6 58 6 42V23q0-9 8-9z"),S("a","M14 14h92q8 0 8 9v19q0 16-15 16H78q-7 0-11-8-7-9-14 0-4 8-11 8H21Q6 58 6 42V23q0-9 8-9z",6),F("w",P([24,20],[38,20],[24,48],[16,46])+P([80,20],[90,20],[76,48],[70,44]),.6)],120,68);
+b("cip","Cip komputer","teknologi prosesor",[S("a",rg(5,i=>{const p=26+i*12;return`M${p} 6v88M6 ${p}h88`}).join(""),4),F("a",R(16,16,68,68,8)),F("b",R(28,28,44,44,4)),S("w","M38 60V42h12v16h12V40",3.500),F("c",C(38,62,4)+C(62,38,4))]);
+b("robot","Lengan robot","teknologi mesin",[F("a",R(8,84,56,9,4)+"M20 84q0-16 16-16t16 16z"),S("b","M36 68L24 36",11),S("b","M24 36L62 20",9),F("a",C(36,68,8)+C(24,36,8.500)+C(62,20,7)),F("c",C(24,36,3.500)+C(36,68,3.500)),S("a","M62 20l12 14",6),S("c","M74 34l-8 10 4 10M74 34l13 3 2 11",5),F("b+",R(70,57,15,15,2))]);
+/* ================= PLANET DAN ANGKASA ================= */
+grup="p";
+const pl=(...a)=>K(C(50,50,42),F("a",C(50,50,42)),...a.flat(9),F("a--","M50 8a42 42 0 0 1 0 84c26-14 32-62 0-84z",.28));
+const pita=(y,h,f,o)=>F(f,`M0 ${y}q25 ${h*.6} 50 0t50 0v${h}q-25 ${h*.6}-50 0t-50 0z`,o),kawah=(x,y,r)=>[F("a-",C(x,y,r),.8),F("a+",C(x+r*.14,y+r*.16,r*.74),.6)];
+b("merkurius","Merkurius","planet tata surya",[pl(kawah(34,34,8),kawah(60,28,5),kawah(56,56,10),kawah(28,60,5),kawah(44,78,6),kawah(76,46,5))],100,100,["#a39a94","#c9c2bc","#f6b73c"]);
+b("venus","Venus","planet tata surya",[pl(pita(18,9,"b",.8),pita(38,6,"c",.6),pita(52,11,"b",.7),pita(74,8,"c",.6))],100,100,["#e2a24a","#f3cd86","#c97a2b"]);
+const benua=[F("b","M18 22c10-8 24-12 30-6 3 5-6 6-5 12 1 5 8 4 6 10-3 8-12 6-14 13-1 6-9 4-13-3-5-9-12-16-4-26zM42 60c8-3 16 1 17 8 0 8-8 10-10 18-2 5-7 3-8-4-1-8-6-18 1-22zM64 26c8-6 16-3 22 4 6 8 9 18 6 24-4 6-9-2-14 2-5 5-12 0-11-8 1-6-6-6-7-12 0-5 1-8 4-10z")];
+b("bumi","Bumi","planet tata surya dunia",[pl(benua,F("w","M22 88q28-10 56 0v12H22zM30 8q20 8 40 0V0H30z",.9))],100,100,["#2476d2","#52b06a","#ffffff"]);
+b("bulan","Bulan purnama","planet satelit",[pl(F("b",E(36,36,16,12,-20)+E(62,60,14,10,30)+E(36,68,9,6),.7),kawah(68,32,6),kawah(50,82,4),kawah(22,52,4))],100,100,["#dfe3ec","#bcc4d4","#f6b73c"]);
+b("mars","Mars","planet tata surya",[pl(F("b",E(34,42,22,9,-14)+E(68,62,20,8,10)+E(44,72,14,5),.75),kawah(62,34,6),kawah(28,64,4),F("w",E(50,8,16,5),.85))],100,100,["#cf5a34","#a8411f","#f6b73c"]);
+b("jupiter","Jupiter","planet tata surya",[pl(pita(14,8,"b"),pita(28,6,"c",.75),pita(42,11,"b"),pita(60,7,"c",.75),pita(74,9,"b"),F("c-",E(66,63,11,6.500)),F("c+",E(66,63,7,3.500),.6))],100,100,["#e8c9a0","#c98f5c","#b4552f"]);
+const cincin=(f,cx,cy,a,c,w)=>[F(f,`M${cx-a} ${cy}a${a} ${c} 0 0 0 ${2*a} 0h${-w}a${a-w} ${N(c-w*.42)} 0 0 1 ${2*w-2*a} 0z`)],cincinB=(f,cx,cy,a,c,w)=>[F(f,E(cx,cy,a,c)+`M${cx-a+w} ${cy}a${a-w} ${N(c-w*.42)} 0 1 0 ${2*(a-w)} 0a${a-w} ${N(c-w*.42)} 0 1 0 ${2*w-2*a} 0z`)];
+const badan=(x,y,r,...a)=>K(C(x,y,r),F("a",C(x,y,r)),...a.flat(9),F("a--",`M${x} ${y-r}a${r} ${r} 0 0 1 0 ${2*r}c${r*.62} ${-r*.4} ${r*.76} ${-r*1.500} 0 ${-2*r}z`,.28));
+b("saturnus","Saturnus","planet cincin tata surya",[T(-18,70,50,cincinB("c",70,50,66,18,9),cincinB("b",70,50,54,13,7),badan(70,50,36,F("b",R(20,30,100,7)+R(20,56,100,9),.8)),cincin("c",70,50,66,18,9),cincin("b",70,50,54,13,7))],140,100,["#efcf8e","#d3a45a","#b9874a"]);
+b("uranus","Uranus","planet cincin tata surya",[T(72,50,50,S("b",busur(50,50,1,0,1),0),cincinB("b",50,50,49,11,3),badan(50,50,34,F("a+",R(0,36,100,9)+R(0,58,100,6),.6)),cincin("b",50,50,49,11,3))],100,100,["#86d3dc","#4fa7b8","#ffffff"]);
+b("neptunus","Neptunus","planet tata surya",[pl(pita(24,6,"b",.6),pita(56,8,"b",.6),F("a-",E(38,46,10,5),.9),F("w",E(60,34,9,1.600)+E(52,72,11,1.600)+E(40,53,8,1.200),.75))],100,100,["#2f62d6","#5c8bf0","#ffffff"]);
+b("pluto","Pluto","planet kerdil tata surya",[pl(F("b","M44 50c4-9 17-9 18 1 4-9 20-6 19 6-1 13-16 21-24 29-6-11-17-22-13-36z"),F("a-",E(26,56,14,9,20),.55),kawah(34,28,5))],100,100,["#c7a88a","#f0e2cf","#ffffff"]);
+b("matahari","Matahari","bintang tata surya",[F("b",bintang(50,50,48,36,20)),F("a",C(50,50,33)),F("a+",C(45,45,24),.45)],100,100,["#f7a823","#fbcf5d","#ffffff"]);
+b("bulan-sabit","Bulan sabit","malam",[F("a","M62 8a43 43 0 1 0 30 58A36 36 0 0 1 62 8z"),F("a-",C(32,52,4)+C(44,72,5.500)+C(30,34,2.500)+C(62,82,2.500),.6)],100,100,["#f8cf5b","#ffffff","#ffffff"]);
+b("planet-cincin","Planet bercincin","angkasa",[T(20,70,50,cincinB("c",70,50,64,20,6),badan(70,50,34,F("b",E(58,36,12,6,-10)+E(82,62,15,7,-10),.8)),cincin("c",70,50,64,20,6))],140,100,["#14357e","#3d8bf0","#f6b73c"]);
+b("planet-kawah","Planet berkawah","angkasa",[pl(kawah(34,36,11),kawah(66,30,6),kawah(62,64,13),kawah(30,68,6),kawah(46,56,3),kawah(80,48,4))],100,100,K1.slice(1).concat("#ffffff"));
+b("planet-garis","Planet bergaris","angkasa",[pl(T(-24,50,50,F("b",R(-10,20,120,9)+R(-10,58,120,13)),F("c",R(-10,38,120,7)+R(-10,78,120,6))))],100,100,["#b3172f","#ef5d6c","#f6b73c"]);
+b("tata-surya","Tata surya","planet orbit matahari",[S("a+",E(70,50,28,14)+E(70,50,46,25)+E(70,50,64,38),2),F("c",C(70,50,10)),S("c",rg(8,i=>L(pt(70,50,12.500,i*45),pt(70,50,16,i*45))).join(""),2),F("b",C(95,43,4)),F("a",C(30,37,5.500)),F("c-",C(128,66,7)),F("b-",C(48,85,5)),F("a+",C(103,68,3.500))],140,100);
+b("roket","Roket","angkasa luncur",[T(38,50,50,F("c","M41 74h18c0 9-5 14-9 24-4-10-9-15-9-24z"),F("w","M45.500 74h9c0 6-3 8-4.500 13-1.500-5-4.500-7-4.500-13z",.6),F("a","M36 48L22 66v14l16-9zM64 48l14 18v14l-16-9z"),F("b++","M50 2c13 11 17 26 16 42q-1 16-5 30H39q-4-14-5-30C33 28 37 13 50 2z"),F("a","M50 2c7 6 11.500 13 14 21H36C38.500 15 43 8 50 2z"),F("b+","M50 2c13 11 17 26 16 42q-1 16-5 30h-8q8-34-3-72z",.45),F("b",C(50,40,9)),S("a",C(50,40,9),3.500),F("a",R(40,70,20,6,2)))],100,100,["#c8202f","#4a90e2","#f6a62c"]);
+b("satelit","Satelit","angkasa komunikasi",[T(-35,50,50,F("b",R(2,38,28,24,2)+R(70,38,28,24,2)),S("w","M11.300 38v24M20.600 38v24M2 50h28M79.300 38v24M88.600 38v24M70 50h28",1.600),F("a",R(29,47,42,6)+R(38,32,24,36,4)),F("c",R(38,40,24,6)),S("a","M50 68v8",4),F("a+","M37 76h26a13 11 0 0 1-26 0z"))]);
+b("teleskop","Teleskop","angkasa astronomi bintang",[S("a","M50 56L28 94M50 56l22 38M50 56v36",5),T(-28,50,44,F("b",R(24,34,44,18,2)),F("a",R(66,30,24,26,3)+R(12,37,13,12,2)),F("c",R(40,34,6,18)),F("b+",R(26,37,38,4,2),.6)),F("a",C(50,56,6)),F("c",kilau(18,20,9)+kilau(34,8,5))]);
+b("komet","Komet","angkasa meteor",[Gl("b","M8 6L82 60A17 17 0 0 1 62 86z",[8,6],[74,74],[[0,0],[1,.9]]),Gl("c","M26 24L80 66 68 80z",[26,24],[74,74],[[0,0],[1,.9]]),F("a",C(74,74,17)),F("a+",C(69,69,8),.5)],100,100,["#f6b73c","#3d8bf0","#ffffff"]);
+b("galaksi","Galaksi","angkasa bintang spiral",[T(-24,60,45,Gr("a",E(60,45,58,30),60,45,58,[[0,.7],[.5,.35],[1,0]]),S("b","M60 45c12-12 34-2 28 10-8 14-52 14-66-6C10 28 44 10 74 16M60 45c-12 12-34 2-28-10 8-14 52-14 66 6C110 62 76 80 46 74",5,.75),F("w",E(60,45,11,7))),F("c",C(20,20,1.800)+C(98,72,1.800)+C(102,26,1.400)+C(34,78,1.400)+C(70,10,1.600)+C(12,56,1.400))],120,90,["#5b4bd6","#8fa8ff","#f6b73c"]);
+b("helm","Helm astronot","angkasa",[F("b++",C(50,46,38)+"M20 74h60l8 18H12z"),F("b+","M50 8a38 38 0 0 1 24 68l-10-2q26-34-14-66z",.6),F("a",R(22,26,56,38,18)),F("a+","M30 40q3-9 13-9h8q-14 5-17 18-6-2-4-9z",.55),F("b",R(7,38,8,18,4)+R(85,38,8,18,4)),F("c",R(18,82,64,5,2.500))]);
+b("meteor","Hujan meteor","angkasa",[...[[70,30,60,9],[44,66,46,7],[88,76,36,5]].map(([x,y,l,r])=>[Gl("b",P([x-l*.8,y-l*.62],[x+r*.55,y-r*.75],[x-r*.6,y+r*.75]),[x-l*.8,y-l*.62],[x,y],[[0,0],[1,.85]]),F("a",C(x,y,r)),F("a+",C(x-r*.25,y-r*.25,r*.4),.7)])],100,90,["#f08a24","#f8c96a","#ffffff"]);
+b("bintang-bintang","Taburan bintang","angkasa malam",[F("a",kilau(30,34,18)+kilau(74,22,12)+kilau(66,70,20)),F("b",kilau(22,76,10)+kilau(92,50,8)+kilau(50,12,6)),F("c",C(48,46,2.500)+C(88,80,3)+C(10,54,2.500)+C(42,90,2.500)+C(92,10,2))],100,100,["#f6b73c","#f9d684","#3d8bf0"]);
+b("bola-dunia","Bola dunia","bumi globe internasional",[F("b++",C(50,50,42)),S("a",C(50,50,42)+E(50,50,18,42)+"M50 8v84M8 50h84M15 28h70M15 72h70",3.500)]);
+
+/* ================= DAUN DAN TANAMAN ================= */
+grup="d";
+const urat=(x,y,l,d,f="b++",w=1.500)=>S(f,L([x,y],pt(x,y,l,d)),w,.8);
+b("daun","Daun","tanaman",[daun2(20,84,88,44,-48),S("b+",L([12,93],pt(20,84,74,-48)),2.500),S("b+",[.25,.42,.58].map(t=>{const p=pt(20,84,88*t,-48);return L(p,pt(...p,16,-88))+L(p,pt(...p,16,-8))}).join(""),1.800)],100,100,HJ);
+b("daun-lonjong","Daun lonjong","tanaman",[daun2(12,60,100,26,-14,"a",.4),S("b+",L([4,62],pt(12,60,88,-14)),2)],120,70,HJ);
+const mons="M50 96C24 90 6 68 8 44c1-6 3-11 6-16l17 13-12-19c5-6 11-10 18-12l6 22 1-25c4-1 8-1 12 0l1 25 6-22c7 2 13 6 18 12L69 41l17-13c3 5 5 10 6 16l-22 7 22 4c-1 7-3 12-7 18L65 61l15 18C73 88 62 94 50 96z";
+b("monstera","Daun monstera","tropis tanaman",[F("a",mons),K(mons,F("a-",R(50,0,50,100),.4)),S("b","M50 98V20M50 84L28 66M50 84l22-18M50 66L26 52M50 66l24-14M50 48L36 36M50 48l14-12",2)],100,100,HJ);
+b("palem","Daun palem","tropis tanaman",[...rg(11,i=>{const d=-180+i*18,l=46-Math.abs(i-5)*1.500;return daun2(50,64,l,9,d,i%2?"a":"b")}),S("a-","M50 64v34",4)],100,100,HJ);
+const pakis=(n,x,y,l,d,p,lb,lk=0)=>rg(n,i=>{const t=i/(n-1),dd=d+lk*t,q=[x,y];for(let j=0;j<i;j++){const r=pt(...q,l/n,d+lk*j/(n-1));q[0]=r[0];q[1]=r[1]}const u=p*(Math.sin(Math.PI*(.18+.78*t)));return[daun2(...q,u,lb*(.6+.4*(1-t)),dd-62,"a"),daun2(...q,u,lb*(.6+.4*(1-t)),dd+62,"a")]});
+const tulang=(n,x,y,l,d,lk)=>{const q=[[x,y]];for(let j=0;j<n;j++)q.push(pt(...q[j],l/n,d+lk*j/(n-1)));return L(...q)};
+b("pakis","Daun pakis","tropis tanaman paku",[pakis(13,16,96,112,-72,34,9,38),S("b",tulang(13,16,96,112,-72,38),2)],110,104,HJ);
+b("ranting","Ranting daun","tanaman",[S("a-","M50 98V16",3),...rg(4,i=>[daun2(50,84-i*19,34-i*3,17,-150),daun2(50,78-i*19,34-i*3,17,-30,"b")]),daun2(50,20,20,13,-90)],100,100,HJ);
+b("ranting-lengkung","Ranting melengkung","tanaman hiasan",[pakis(8,8,70,118,-50,27,12,85),S("a-",tulang(8,8,70,118,-50,85),2.500)],120,80,HJ);
+b("kelapa","Daun kelapa","tropis tanaman",[pakis(19,6,40,128,-28,34,5,62),S("b",tulang(19,6,40,128,-28,62),2.500)],134,82,HJ);
+b("maple","Daun maple","musim gugur tanaman",[F("a","M50 4l8 18 11-6-3 24 16-13 3 10 12-1-7 14 6 6-23 17 3 9-23-4 1 20h-8l1-20-23 4 3-9L4 56l6-6-7-14 12 1 3-10 16 13-3-24 11 6z"),S("c","M50 80V26M50 62L24 44M50 62l26-18M50 74L32 72M50 74l18-2",2)],100,100,["#d5562b","#ef8a3c","#f6c56b"]);
+b("ginkgo","Daun ginkgo","tanaman",[F("a","M50 66C36 60 14 56 4 38 8 16 28 6 46 10q3 8 4 20 1-12 4-20c18-4 38 6 42 28-10 18-32 22-46 28z"),S("b",rg(9,i=>L([50,64],pt(50,66,i===4?28:46,-160+i*17.500))).join(""),1.500),S("a-","M50 64q0 20-8 32",4)],100,100,["#e0a526","#f5d477","#ffffff"]);
+b("semanggi","Semanggi","tanaman daun empat",[S("a-","M50 50q2 28 16 44",4),...[0,90,180,270].map(d=>T(d,50,46,F("a","M50 46C36 36 30 26 36 16q7-8 14 1 7-9 14-1c6 10 0 20-14 30z"),S("b","M50 42V24",2)))],100,100,HJ);
+b("bambu","Bambu","tanaman",[F("b",R(22,2,13,28,2)+R(22,32,13,30,2)+R(22,64,13,34,2)),F("b-",R(30,2,5,28,1)+R(30,32,5,30,1)+R(30,64,5,34,1),.5),F("a",R(20,29,17,4,2)+R(20,61,17,4,2)),S("a","M36 31L56 22M36 63l16-6",2.500),daun2(54,23,40,11,-30),daun2(54,23,42,11,8),daun2(52,57,40,11,-24),daun2(52,57,38,11,26)],100,100,HJ);
+b("pisang","Daun pisang","tropis tanaman",[daun2(14,92,110,42,-52,"b",.5),S("a",L([6,102],pt(14,92,106,-52)),3.500),S("a",rg(9,i=>{const p=pt(14,92,18+i*9.500,-52),u=[10,14,17,18,18,17,14,11,7][i];return L(p,pt(...p,u,-92))+L(p,pt(...p,u,-12))}).join(""),1.400,.7)],100,106,HJ);
+b("daun-jatuh","Daun berjatuhan","tanaman hiasan",[...[[20,30,26,14,-30,"a"],[62,18,22,12,20,"b"],[82,48,26,14,-60,"a"],[34,62,24,13,40,"b"],[60,84,28,15,-20,"a"],[14,88,18,10,-70,"c"],[54,46,14,8,-100,"c"]].map(a=>daun2(...a.slice(0,5),a[5]))],110,100,HJ);
+b("rumput","Rumput","tanaman tepi bawah",[...rg(26,i=>{const x=4+i*4.500,h=22+((i*37)%23),m=((i*53)%17)-8;return F(i%3===0?"b":i%3===1?"a":"a-",`M${x-3.500} 50Q${N(x-1)} ${50-h*.5} ${x+m} ${50-h}Q${N(x+3)} ${50-h*.45} ${x+3.500} 50z`)})],122,50,HJ);
+b("semak","Semak","tanaman tepi bawah",[F("a",awan([20,42,18],[44,30,24],[74,34,22],[98,44,16],[4,40,110,22,8])),F("b",awan([34,48,13],[60,44,16],[86,50,11],[22,50,76,12,6]),.75)],118,62,HJ);
+b("tunas","Tunas","tanaman tumbuh",[S("a","M50 88C50 70 50 62 50 48",5),daun2(50,52,42,26,-150),daun2(50,48,44,28,-38,"b"),F("c","M18 92q32-18 64 0z")],100,96,["#1f8a5b","#7cc46a","#8a5a3b"]);
+b("bunga","Bunga","tanaman",[F("a",rg(5,i=>E(...pt(50,50,24,-90+i*72),21,17,-90+i*72)).join("")),F("b",rg(5,i=>E(...pt(50,50,17,-90+i*72),11,6,-90+i*72)).join(""),.6),F("c",C(50,50,12))],100,100,["#d6335f","#f59ab3","#f6b73c"]);
+b("daisy","Bunga daisy","tanaman",[...rg(14,i=>F(i%2?"a":"a-",daun(...pt(50,50,8,i*360/14),38,16,i*360/14,.6),i%2?1:.35)),F("c",C(50,50,13)),F("c-",C(52,53,9),.4)],100,100,["#ffffff","#dfe6f5","#f6b73c"]);
+b("pot","Tanaman pot","daun",[S("a-","M50 64V34",3),daun2(50,62,42,19,-135),daun2(50,62,42,19,-45),daun2(50,60,54,20,-108,"b"),daun2(50,60,54,20,-72,"b"),F("c","M28 64h44l-5 26a5 5 0 0 1-5 4H38a5 5 0 0 1-5-4z"),F("c-",R(24,60,52,9,3))],100,96,["#1f8a5b","#7cc46a","#d9774a"]);
+b("pohon","Pohon","tanaman",[F("c",P([46,56],[54,56],[57,96],[43,96])),F("a",awan([50,30,25],[28,44,18],[72,44,18],[50,50,20])),F("b",awan([42,24,12],[26,40,9],[62,36,9]),.6),S("c","M50 74l-12-14M50 68l11-12",3)],100,98,["#1f8a5b","#7cc46a","#8a5a3b"]);
+b("cemara","Pohon cemara","pinus tanaman",[F("c",R(45,80,10,16)),F("a",P([50,34],[86,84],[14,84])),F("b-",P([50,20],[79,62],[21,62])),F("b",P([50,4],[70,40],[30,40]))],100,98,["#1f8a5b","#5fb37a","#8a5a3b"]);
+b("lingkar-daun","Lingkaran daun","karangan bingkai hiasan",[S("a-",C(60,60,46),2),...rg(24,i=>{const d=i*15,p=pt(60,60,46,d);return daun2(...p,17,9,d+(i%2?48:132),i%2?"a":"b")})],120,120,HJ);
+b("sudut-daun","Sudut daun","tropis hiasan pojok",[daun2(0,0,92,26,18,"b"),daun2(0,0,92,26,72,"b"),daun2(0,0,100,30,45,"a"),daun2(0,0,66,20,5,"a"),daun2(0,0,66,20,85,"a"),S("b++",L([0,0],pt(0,0,84,45))+L([0,0],pt(0,0,76,18))+L([0,0],pt(0,0,76,72)),1.600,.7)],100,100,HJ);
+
+/* ================= CAHAYA ================= */
+grup="c";
+const EM=["#ffd25e","#ffffff","#ff9d2e"];
+b("lembut","Cahaya lembut","glow pendar",[Gr("a",C(50,50,50),50,50,50,[[0,.95],[.35,.5],[.7,.14],[1,0]])],100,100,EM);
+b("inti","Cahaya terang","glow pendar",[Gr("a",C(50,50,50),50,50,50,[[0,1],[.3,.55],[1,0]]),Gr("b",C(50,50,24),50,50,24,[[0,1],[.4,.9],[1,0]])],100,100,EM);
+const sinar=(n,r,l,cx=50,cy=50,m=0,ak=360)=>rg(n,i=>{const d=m+i*ak/n;return P([cx,cy],pt(cx,cy,r,d-l),pt(cx,cy,r,d+l))}).join("");
+b("sinar","Sinar memancar","matahari sunburst",[Gr("a",sinar(16,50,5.600),50,50,50,[[0,.95],[.5,.55],[1,0]])],100,100,EM);
+b("sinar-penuh","Sinar penuh","sunburst latar",[F("a",sinar(18,50,5))],100,100,EM);
+b("kilau","Kilau","sparkle bintang",[F("a",kilau(50,50,46,32))],100,100,EM);
+b("kilau-tiga","Tiga kilau","sparkle bintang",[F("a",kilau(40,56,38,28)),F("c",kilau(80,26,22,16)),F("a",kilau(82,80,14,10))],100,100,EM);
+b("kilau-panjang","Kilau panjang","sparkle bintang flare",[Gr("a",C(50,50,26),50,50,26,[[0,.8],[1,0]]),F("a",kilau(50,50,48,48)),T(45,50,50,F("a",kilau(50,50,22,22),.8)),F("b",C(50,50,5))],100,100,EM);
+b("suar","Suar lensa","flare kamera",[Gr("a",C(34,34,34),34,34,34,[[0,1],[.3,.5],[1,0]]),Gr("b",E(34,34,34,2),34,34,34,[[0,1],[1,0]]),F("b",C(34,34,6)),F("c",C(66,66,9),.35),S("a",C(84,84,13),2,.45),F("a",C(54,54,4),.5),F("b",C(98,98,6),.4)],108,108,EM);
+b("sorot","Sorot lampu","spotlight panggung",[Gl("a",P([44,4],[56,4],[92,96],[8,96]),[50,4],[50,96],[[0,.95],[1,.02]]),F("a",E(50,94,42,5),.25)],100,100,EM);
+b("sorot-dua","Sorot lampu ganda","spotlight panggung",[Gl("a",P([8,2],[18,2],[108,98],[52,98]),[0,2],[0,98],[[0,.9],[1,0]]),Gl("a",P([122,2],[132,2],[88,98],[32,98]),[0,2],[0,98],[[0,.9],[1,0]])],140,100,EM);
+b("berkas","Berkas miring","sinar jendela",[...[[0,16],[30,9],[52,22],[88,7]].map(([x,w])=>Gl("a",P([x+40,0],[x+40+w,0],[x+w,100],[x,100]),[0,0],[0,100],[[0,.75],[1,0]]))],140,100,EM);
+b("sudut","Sinar dari sudut","matahari pojok",[Gr("a",juring(0,0,100,0,90),0,0,100,[[0,.9],[.4,.35],[1,0]]),Gr("a",rg(6,i=>P([0,0],pt(0,0,100,4+i*15),pt(0,0,100,11+i*15))).join(""),0,0,100,[[0,.8],[1,0]])],100,100,EM);
+b("halo","Halo","lingkaran cahaya cincin",[{...Gr("a",C(50,50,50),50,50,50,[[0,0],[.55,0],[.74,.95],[.8,.9],[1,0]])}],100,100,EM);
+b("cincin","Cincin neon","lingkaran cahaya",[S("a",C(50,50,38),14,.16),S("a",C(50,50,38),9,.28),S("a",C(50,50,38),4),S("b",C(50,50,38),1.500,.9)],100,100,["#3fd0ff","#ffffff","#ff9d2e"]);
+b("neon","Garis neon","cahaya lengkung",[...["M6 44C36 4 74 78 134 20"].map(d=>[S("a",d,15,.14),S("a",d,9,.28),S("a",d,4),S("b",d,1.500,.9)])],140,66,["#3fd0ff","#ffffff","#ff9d2e"]);
+b("bokeh","Bokeh","lampu kabur titik",[...[[26,30,20,"a",.45],[66,22,13,"c",.4],[92,50,22,"a",.35],[50,62,16,"b",.4],[20,78,12,"c",.45],[78,86,11,"a",.5],[114,20,9,"b",.45],[112,84,14,"c",.3],[46,8,6,"a",.6]].map(([x,y,r,f,o])=>[F(f,C(x,y,r),o),S(f,C(x,y,r-.7),1.400,Math.min(1,o+.25))])],130,102,EM);
+b("butir","Butir cahaya","partikel debu emas",(()=>{const r=acak(7);return rg(60,i=>{const x=N(r()*116+2),y=N(r()*96+2),u=N(.5+r()*r()*2.800);return F(i%4===0?"b":i%5===0?"c":"a",i%9===0?kilau(x,y,u*2.800):C(x,y,u),N(.45+r()*.55))})})(),120,100,EM);
+b("aurora","Aurora","langit gradasi",[Gl("a","M0 40C24 8 46 58 74 26S118 20 140 34V92H0z",[0,14],[0,92],[[0,0],[.3,.75],[1,0]]),Gl("c","M0 58C30 32 56 74 86 46s36 0 54-6v52H0z",[0,34],[0,92],[[0,0],[.35,.7],[1,0]])],140,92,["#3fe0a8","#ffffff","#5b7bff"]);
+b("cepat","Garis cepat","kecepatan gerak cahaya",[...[[10,8,120,3],[40,20,96,5],[0,34,110,2.500],[24,46,112,6],[56,60,80,3],[8,72,104,4]].map(([x,y,l,h])=>Gl("a",R(x,y,l,h,h/2),[x,0],[x+l,0],[[0,0],[1,.95]]))],140,82,EM);
+b("fajar","Cahaya fajar","matahari terbit bawah",[Gr("a","M0 70a70 70 0 0 1 140 0z",70,70,70,[[0,1],[.4,.5],[1,0]]),Gr("b",rg(9,i=>P([70,70],pt(70,70,70,-176+i*20),pt(70,70,70,-168+i*20))).join(""),70,70,70,[[0,.7],[1,0]]),F("a",juring(70,70,20,-180,0))],140,70,EM);
+
+/* ================= AWAN DAN CUACA ================= */
+grup="a";
+const LG=["#ffffff","#cfe0f6","#f6b73c"],LB=["#9fc4ef","#d3e4f9","#f6b73c"];
+const aw1=awan([26,46,18],[50,30,25],[80,34,20],[100,48,15],[10,40,104,24,12]);
+b("bulat","Awan bulat","langit",[F("a",aw1),K(aw1,F("b","M0 56q30 10 60 2t64-8v20H0z",.8))],122,66,LG);
+b("biru","Awan biru","langit",[F("a",aw1),K(aw1,F("b",C(46,26,18)+C(80,30,12),.55))],122,66,LB);
+const aw2=awan([22,34,13],[44,24,18],[70,20,17],[96,28,14],[118,36,10],[6,28,126,19,9.500]);
+b("panjang","Awan panjang","langit",[F("a",aw2),K(aw2,F("b",R(0,39,140,10),.8))],138,50,LG);
+const aw3=awan([60,50,24],[24,58,20],[36,34,20],[62,24,22],[88,38,20],[98,60,18],[10,48,102,30,15]);
+b("tebal","Awan tebal","langit",[F("a",aw3),K(aw3,F("b",C(40,80,24)+C(76,82,26)+C(108,76,16),.8))],120,80,LG);
+b("tipis","Awan tipis","langit",[F("a",R(30,6,62,10,5)+R(8,20,96,10,5)+R(40,34,76,10,5)+R(22,48,50,8,4)),F("b",R(100,6,16,10,5)+R(110,20,12,10,5)+R(14,34,18,10,5),.9)],124,60,LG);
+b("garis","Awan garis","langit",[S("a","M30 60a18 18 0 0 1 0-36 26 26 0 0 1 49-6 21 21 0 0 1 17 42z",6)],122,68,K1);
+b("tepi","Gumpalan awan bawah","tepi bawah latar",[F("b",awan([14,42,22],[48,28,24],[84,36,24],[120,24,26],[154,38,24],[0,40,170,30])),F("a",awan([0,58,20],[30,50,20],[64,56,20],[100,48,22],[136,56,20],[166,50,20],[0,56,170,20]))].map(x=>x),170,70,LG);
+O["a-tepi"].a=[K(R(0,0,170,70),...O["a-tepi"].a)];
+b("barisan","Barisan awan","langit",[F("b",awan([24,24,10],[38,18,13],[54,24,10],[16,22,46,12,6])),F("a",awan([74,46,14],[96,36,18],[120,46,14],[62,42,72,18,9])),F("a",awan([14,66,8],[26,60,11],[40,66,8],[6,64,42,10,5]),.9)],140,78,LG);
+b("matahari","Awan dan matahari","cuaca cerah",[S("c",rg(12,i=>L(pt(78,30,23,i*30),pt(78,30,28,i*30))).join(""),3.500),F("c",C(78,30,18)),T(0,0,0,F("a",awan([28,62,16],[50,50,21],[76,58,16],[12,58,82,20,10]))),F("b",R(20,71,66,7,3.500),.8)],110,82,["#ffffff","#cfe0f6","#f6b73c"]);
+const awG=(f="a")=>F(f,awan([28,38,16],[50,26,21],[76,34,17],[12,34,82,20,10]));
+b("hujan","Awan hujan","cuaca",[awG(),F("b",tetes(28,74,5)+tetes(50,82,5)+tetes(72,74,5)+tetes(39,94,4)+tetes(62,96,4))],106,102,["#8fa6c8","#3d8bf0","#f6b73c"]);
+b("petir","Awan petir","cuaca badai",[F("c",P([54,48],[36,74],[49,74],[43,98],[68,66],[54,66],[62,48])),awG(),F("b",R(20,46,66,8,4),.5)],106,100,["#5d6f93","#43536f","#f6b73c"]);
+const salju=(x,y,r,w)=>S("b",rg(6,i=>{const d=i*60+30,p=pt(x,y,r*.62,d);return L([x,y],pt(x,y,r,d))+L(p,pt(...p,r*.32,d-48))+L(p,pt(...p,r*.32,d+48))}).join(""),w);
+b("awan-salju","Awan salju","cuaca dingin",[awG(),salju(28,72,8,2),salju(52,82,10,2),salju(76,72,8,2)],106,96,["#a9c3e4","#3d8bf0","#f6b73c"]);
+b("salju","Kepingan salju","cuaca dingin es",[salju(50,50,45,5)],100,100,["#a9c3e4","#3d8bf0","#f6b73c"]);
+b("angin","Angin","cuaca udara",[S("a","M8 34h62a13 13 0 1 0-13-13M8 50h86a14 14 0 1 1-14 14M8 66h44a11 11 0 1 1-11 11",6)],116,94,["#5c93d6","#3d8bf0","#f6b73c"]);
+b("pelangi","Pelangi dan awan","cuaca langit",[...["#e5383b","#f77f00","#fcbf49","#4caf50","#2f80ed","#7b3ff2"].map((f,i)=>S(f,busur(70,72,60-i*6,-180,0),6.300,1,{lc:"butt"})),F("a",awan([10,72,9],[22,64,13],[36,72,9],[2,70,42,12,6])+awan([104,72,9],[117,64,13],[130,72,9],[96,70,42,12,6])),F("b",R(6,77,34,5,2.500)+R(100,77,34,5,2.500))],140,84,LG);
+b("malam","Awan malam","bulan cuaca",[F("c","M80 6a26 26 0 1 0 22 34A22 22 0 0 1 80 6z"),F("a",awan([24,60,14],[44,50,19],[68,58,14],[10,56,74,18,9])),F("b",R(18,68,58,6,3),.8)],108,76,["#8fa6d8","#6f86bd","#f8cf5b"]);
+
+/* ================= HIASAN ================= */
+grup="h";
+b("blob-1","Bentuk cair 1","abstrak blob",[F("a","M58 6C82 4 98 26 94 50S82 94 54 94 6 80 6 52 32 8 58 6z")]);
+b("blob-2","Bentuk cair 2","abstrak blob",[F("a","M30 12c16-12 34 6 48 8s22 20 14 34 4 26-14 34-30-6-46-2S4 68 8 52s6-30 22-40z")]);
+b("blob-3","Bentuk cair bertumpuk","abstrak blob",[F("b","M38 6c24-8 54 8 56 34S80 92 52 94 4 74 6 48 14 14 38 6z",.45),F("a","M44 18c20-6 40 8 40 28S72 82 50 82 18 66 18 46s8-22 26-28z")]);
+b("ombak","Gelombang bawah","tepi latar",[F("b","M0 30C40 0 70 50 110 24S160 10 180 20V70H0z",.55),F("a","M0 46C36 20 74 64 116 40s46-8 64-4v34H0z")],180,70);
+b("ombak-tiga","Gelombang tiga lapis","tepi latar",[F("b+","M0 22Q45-8 90 20t90 0v50H0z"),F("b","M0 38Q45 8 90 36t90 0v34H0z"),F("a","M0 54Q45 28 90 52t90 0v18H0z")],180,70);
+b("titik","Kotak titik","pola",[F("a",rg(48,i=>C(6+(i%8)*12.600,6+Math.floor(i/8)*12.600,2.600)).join(""))],100,75);
+b("titik-pudar","Titik mengecil","pola halftone",[F("a",rg(100,i=>{const x=i%10,y=Math.floor(i/10),r=N(4.600-(x+y)*.27);return r>.4?C(5.500+x*9.900,5.500+y*9.900,r):""}).join(""))]);
+b("cincin","Cincin","lingkaran",[S("a",C(50,50,40),12)]);
+b("cincin-banyak","Lingkaran berlapis","pola radar",[S("a",C(50,50,9)+C(50,50,20)+C(50,50,31)+C(50,50,42),4)]);
+b("segi-enam","Pola segi enam","kimia sarang lebah teknologi",[S("a",[[24,26],[58,26],[41,55.500],[75,55.500],[92,26]].map(([x,y])=>segi(x,y,18,6)).join(""),3),F("b",segi(58,26,13,6)+segi(41,55.500,13,6),.8),F("c",segi(92,26,13,6),.9)],114,78);
+b("segitiga","Pola segitiga","geometri poligon",[F("a",P([4,60],[30,14],[56,60])),F("b",P([30,14],[82,14],[56,60])),F("b+",P([56,60],[82,14],[108,60])),F("c",P([82,14],[108,60],[122,22]))],126,66);
+b("jaring","Jaring titik","koneksi teknologi",[S("a+",L([10,20],[40,10],[66,34],[104,14],[124,46],[88,62],[66,34],[30,54],[10,20])+L([40,10],[30,54],[52,84],[88,62],[104,14])+L([52,84],[66,34]),2),F("a",[[10,20,4],[66,34,6],[124,46,5],[52,84,5]].map(q=>C(...q)).join("")),F("c",[[40,10,4],[104,14,5],[30,54,4.500],[88,62,5]].map(q=>C(...q)).join(""))],132,92);
+b("sirkuit","Jalur sirkuit","teknologi elektronik",[S("a","M4 20h34l14 14h40M4 44h22l14 14h34l12-12h30M4 68h50l12 12h44M40 58v24h-20M70 34V14h24",3),F("b",C(94,34,4.500)+C(118,46,4.500)+C(112,80,4.500)+C(18,82,4.500)+C(96,14,4.500)),F("c",C(4,20,3.500)+C(4,44,3.500)+C(4,68,3.500))],126,92);
+b("konfeti","Konfeti","perayaan juara",(()=>{const r=acak(21);return rg(46,i=>{const x=N(6+r()*108),y=N(6+r()*88),d=N(r()*180),f=["a","b","c"][i%3];return i%4===3?F(f,C(x,y,N(1.500+r()*1.500))):i%7===0?S(f,sinus(x-6,y,8,2.500,3),1.800):T(d,x,y,F(f,R(x-3,y-1.500,6,3,.6)))})})(),120,100,["#d8232f","#3d8bf0","#f6b73c"]);
+b("bintang","Bintang","juara",[F("a",bintang(50,53,48,20,5)),F("a-",rg(5,i=>P([50,53],pt(50,53,48,-90+i*72),pt(50,53,20,-54+i*72))).join(""),.4)],100,100,["#f6b73c","#ffffff","#ffffff"]);
+b("lencana","Lencana","label segel",[F("a",bintang(50,50,46,40,20)),S("b",C(50,50,32),2.500)]);
+b("panah","Panah lengkung","petunjuk arah",[S("a","M10 70C16 26 56 8 96 34",6),S("a","M78 40l19-5-6-19",6)],106,78);
+b("plus","Pola plus","matematika",[S("a",rg(20,i=>{const x=8+(i%5)*21,y=8+Math.floor(i/5)*20;return`M${x-5} ${y}h10M${x} ${y-5}v10`}).join(""),3)],100,76);
+b("zigzag","Garis gelombang","pola",[S("a",[10,28,46].map(y=>sinus(6,y,24,6,9)).join(""),4)],120,56);
+b("sudut","Sudut miring","pojok pita",[F("a",P([0,0],[62,0],[0,62])),F("b",P([68,0],[82,0],[0,82],[0,68])),F("c",P([90,0],[97,0],[0,97],[0,90]))]);
+return O;
+})();
 /* ============ BAGIAN FLYER ============
    Urutan di sini = urutan di sidebar. id jangan diganti, nanti dipakai untuk menyimpan isi.
    isi(wadah) = fungsi yang mengisi kolom bagian itu di sidebar. Selama null, bagiannya masih kosong. */
@@ -153,7 +442,8 @@ const BAGIAN=[
   {id:"daftar",n:"Link pendaftaran + barcode",isi:isiKotak("L")},
   {id:"juknis",n:"Link juknis + barcode",isi:isiKotak("L")},
   {id:"medsos",n:"Media sosial dan background",isi:isiMedsos},
-  {id:"foto",n:"Foto",isi:isiFoto}
+  {id:"foto",n:"Foto",isi:isiFoto},
+  {id:"bentuk",n:"Bentuk",isi:isiBentuk}
 ];
 const A4={W:2480,H:3508}; /* 210 x 297 mm pada 300 dpi */
 let bg=null; /* background: {blob,nama,img,url} */
@@ -173,7 +463,7 @@ const potretLayout=()=>{const d=S.layout,l=lay;return()=>pasangLayout(d,l)};
 async function terimaLayout({svg,...d}){const l=await muatLayout(svg),k=potretLayout(),ada=S.layout;delete S.layoutLama;buka("layout",true);pesan(`Layout ${d.no} terpasang.`,ada?k:null);await pasangLayout(d,l)}
 /* gambar flyer tanpa layout, untuk contoh di layout.html: latar = background, depan = foto, headline, label, logo */
 async function bawaLayout(){const buat=(ada,fn)=>new Promise(ok=>{if(!ada)return ok(null);const c=document.createElement("canvas");c.width=A4.W/2;c.height=A4.H/2;const g=c.getContext("2d");g.scale(.5,.5);fn(g);c.toBlob(ok,"image/png")});
-  return{latar:await buat(bg,gambarBg),depan:await buat(fotoAda().length||Object.keys(TEMPEL).some(adaT)||logoLayout().items.length,gambarDepan),polos:!S.dasar}}
+  return{latar:await buat(bg||S.bentuk.some(o=>o.l===0),gambarLatar),depan:await buat(S.bentuk.some(o=>o.l)||fotoAda().length||Object.keys(TEMPEL).some(adaT)||logoLayout().items.length,gambarDepan),polos:!S.dasar}}
 function isiLayout(w){
   layoutUi=()=>{const L=S.layout;
     if(!L){w.replaceChildren(baris(tombol("Pilih layout",()=>bukaAlat("layout",S.layoutLama?String(S.layoutLama):"")," p"),tombol("Ambil dari List Desain",()=>bukaAlat("layout","d"))),p(S.layoutLama?`Layout ${S.layoutLama} yang kemarin dipasang memakai versi lama. Pilih lagi supaya isinya bisa diubah.`:"Ada 100 layout seukuran kertas A4. Isi teksnya sekali, lalu atur kotaknya kalau perlu."));return}
@@ -242,11 +532,12 @@ function isiBackground(w){
    S disimpan di localStorage, gambarnya di IndexedDB dengan kunci "logo:<id>". */
 const LS="mdFlyer1",LOGO=new Map(); /* id -> {img,url,nama} */
 /* logo yang diatur sendiri: S.atur = {logo:{<id>:{x,y,w}}, kotak:{x,y,w,h} atau null}, x,y = titik tengah dalam piksel kertas */
-const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],logos:[],sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah",dari:"tengah"},atur:null,res:300,nama:"Flyer"};
+const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],logos:[],sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah",dari:"tengah"},atur:null,res:300,nama:"Flyer"};
 (()=>{let o;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!o)return;const q=o.plate||{},P=S.plate;
   if(Array.isArray(o.logos))S.logos=o.logos.filter(x=>typeof x==="string");for(const id of S.logos)if((o.sisi||{})[id]==="l")S.sisi[id]="l";
   const n=(v,a,b)=>typeof v==="number"&&v>=a&&v<=b;
   if(Array.isArray(o.foto))S.foto=o.foto.filter(x=>x&&typeof x.id==="string"&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.s,.05,3)).map(({id,x,y,s})=>({id,x,y,s}));
+  if(Array.isArray(o.bentuk))S.bentuk=o.bentuk.filter(x=>x&&typeof x.id==="string"&&Object.hasOwn(BENTUK,x.j)&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.w,60,6000)&&n(x.r,-180,180)&&n(x.o,.05,1)&&[0,1,2].includes(x.l)&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(c=>/^#[0-9a-f]{6}$/i.test(c))).map(({id,j,x,y,w,r,o,f,l,c})=>({id,j,x,y,w,r,o,f:!!f,l,c}));
   if(["capsule","rect","squircle","none"].includes(q.shape))P.shape=q.shape;if(["tengah","pojok","sendiri"].includes(q.tata))P.tata=q.tata;if(q.dari==="pojok")P.dari="pojok";
   const jauh=x=>x&&n(x.x,-A4.W,2*A4.W)&&n(x.y,-A4.H,2*A4.H)&&n(x.w,20,2*A4.W),b=o.bg||{},h={headline:o.head,...o.tempel};
   const y=o.layout;if(y&&y.isi&&n(y.no,1,100))S.layoutLama=y.no;else if(y&&n(y.no,1,100)&&n(y.atas,0,A4.H)&&/^#[0-9a-f]{6}$/i.test(y.warna)&&Array.isArray(y.contoh))S.layout=y;if(!y&&n(o.layoutLama,1,100))S.layoutLama=o.layoutLama;S.dasar=o.dasar!==false;
@@ -423,31 +714,104 @@ const isiTempel=k=>w=>{const T=TEMPEL[k],n=T.n.toLowerCase();
   (async()=>{if(!S.tempel[k]){await idb("readwrite",s=>s.delete(k));return}
     const x=await idb("readonly",s=>s.get(k));if(T.g)return;let b;try{b=await muat(x.blob,x.nama)}catch(e){delete S.tempel[k];simpan();return}if(T.g)return;T.g=b;segarT(k)})().catch(e=>console.error(e))};
 
+/* ============ 16. BENTUK: vektor yang ditaruh di kertas ============
+   BENTUK[kode] = {n: nama, kata: kata cari, w,h: ukuran gambar, a: lapisan, wn: warna asli}. Huruf depan kode = kelompoknya.
+   Kode disimpan di S.bentuk, jadi jangan diganti namanya. S.bentuk = [{id,j,x,y,w,r,o,f,l,c}] urut dari bawah: j = kode, x,y = titik tengah,
+   w = lebar, r = putaran, o = kepekatan, f = dibalik, l = 0 di belakang kotak layout, 1 di atas kotak, 2 paling depan, c = tiga warna. */
+const KELOMPOK={s:["Science","#eaf0fa"],p:["Planet","#eaf0fa"],d:["Daun","#eaf0fa"],c:["Cahaya","#1c2c62"],a:["Awan","#a9c8ee"],h:["Hiasan","#eaf0fa"]};
+const PALET=[["Navy",["#14357e","#3d8bf0","#f6b73c"]],["Merah",["#b3172f","#ef5d6c","#f6b73c"]],["Hijau",["#1f8a5b","#7cc46a","#f6b73c"]],["Ungu",["#5a35b0","#a07bf0","#ffc94d"]],["Toska",["#0f6b75","#35b8b0","#ff9d5c"]],["Jingga",["#c2541b","#f6963c","#ffd66b"]],["Merah navy",["#c8202f","#14357e","#ffffff"]],["Abu",["#39435c","#8c97b0","#d5dbe8"]],["Putih",["#ffffff","#dbe6f8","#ffd25e"]]];
+const TEPI=["h-ombak","h-ombak-tiga","a-tepi","d-rumput","d-semak","c-fajar","c-aurora"],POJOK=["h-sudut","d-sudut-daun","c-sudut"];
+const jB=o=>BENTUK[o.j],tinggiB=o=>o.w*jB(o).h/jB(o).w,cariB=()=>S.bentuk.find(o=>"bentuk:"+o.id===fpilih);
+const dipakaiB=j=>{const s=new Set(),l=a=>{for(const x of a){if(x.a)l(x.a);else if(x.o!==0&&x.w!==0&&"abc".includes((x.s||x.f)[0]))s.add((x.s||x.f)[0])}};l(BENTUK[j].a);return[0,1,2].filter(i=>s.has("abc"[i]))};
+function lukisB(g,o){const J=jB(o),k=o.w/J.w,isi=(q,s)=>{q.scale(s,s);lapisB(q,J.a,o.c,1)};g.save();g.translate(o.x,o.y);g.rotate(o.r*Math.PI/180);if(o.f)g.scale(-1,1);
+  if(o.o>=1){g.translate(-o.w/2,-o.w*J.h/J.w/2);isi(g,k)}
+  else{ /* yang tembus pandang digambar dulu di kanvas lain, supaya bagian yang bertumpuk tidak ikut terlihat */
+    const m=J.w*.1,W=(J.w+2*m)*k,H=(J.h+2*m)*k,z=Math.min(Math.hypot(g.getTransform().a,g.getTransform().b),4000/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(W*z));c.height=Math.max(1,Math.ceil(H*z));const q=c.getContext("2d");q.scale(z,z);q.translate(m*k,m*k);isi(q,k);g.globalAlpha=o.o;g.drawImage(c,-W/2,-H/2,c.width/z,c.height/z);c.width=0}
+  g.restore()}
+const gambarBentuk=(g,l)=>{for(const o of S.bentuk)if(o.l===l)lukisB(g,o)};
+/* gambar kecil untuk daftar pilihan */
+function contohB(j,c,px,latar){const e=document.createElement("canvas"),J=BENTUK[j],g=e.getContext("2d"),k=(px-px*.16)/Math.max(J.w,J.h);e.width=e.height=px;if(latar){g.fillStyle=latar;g.fillRect(0,0,px,px)}g.translate((px-J.w*k)/2,(px-J.h*k)/2);g.scale(k,k);lapisB(g,J.a,c,1);return e}
+let bentukUi=()=>{},burut=0;
+const segarB=()=>{bendaAtas();bentukUi();geserBenda()},potretB=()=>{const a=S.bentuk.map(o=>({...o,c:[...o.c]}));return()=>{S.bentuk=a;segarB()}};
+function tambahB(j,x,y){const J=BENTUK[j],n=S.bentuk.length,tepi=TEPI.includes(j),pojok=POJOK.includes(j),cahaya=j[0]==="c",R=ruangAtas(),taruh=x!==undefined;
+  const o={id:"b"+Date.now().toString(36)+burut++,j,x:A4.W/2+(n%5-2)*150,y:(R?R/2:A4.H*.34)+(n%3-1)*90,w:cahaya?1300:Math.round(620*Math.min(1.5,J.w/Math.max(J.h,60))),r:0,o:1,f:false,l:cahaya||tepi||pojok?0:1,c:[...J.wn]};
+  if(j[0]==="a"&&o.c[0]==="#ffffff"&&!bg&&!S.layout)o.c=[...BENTUK["a-biru"].wn]; /* awan putih tidak terlihat di kertas putih */
+  if(taruh){o.x=x;o.y=y}else if(tepi){o.w=A4.W;o.x=A4.W/2;o.y=j==="c-aurora"?tinggiB(o)/2:A4.H-tinggiB(o)/2}else if(pojok){o.w=1100;o.x=550;o.y=tinggiB(o)/2}
+  S.bentuk.push(o);fpilih="bentuk:"+o.id;segarB();if(o.l===0&&S.layout)pesan(J.n+" ditaruh di belakang kotak layout. Pilih Tengah atau Depan kalau mau di atasnya.")}
+function hapusB(o){const k=potretB();S.bentuk=S.bentuk.filter(x=>x!==o);fpilih="";segarB();pesan(jB(o).n+" dihapus.",k)}
+function gandaB(o){const b={...o,c:[...o.c],id:"b"+Date.now().toString(36)+burut++,x:Math.min(A4.W,o.x+120),y:Math.min(A4.H,o.y+120)};S.bentuk.splice(S.bentuk.indexOf(o)+1,0,b);fpilih="bentuk:"+b.id;segarB()}
+/* urutan di dalam letak yang sama */
+function tumpukB(o,d){const L=S.bentuk.filter(x=>x.l===o.l),t=L[L.indexOf(o)+d];if(!t)return;const i=S.bentuk.indexOf(o),j=S.bentuk.indexOf(t);S.bentuk[i]=t;S.bentuk[j]=o;segarB()}
+const bendaB=l=>S.bentuk.filter(o=>o.l===l).map(o=>({k:"bentuk:"+o.id,o,nama:"Bentuk "+jB(o).n,putar:true,kotak:()=>{const h=tinggiB(o);return{x:o.x-o.w/2,y:o.y-h/2,w:o.w,h}},besar:(f,a)=>{o.w=batas(a.w*f,60,6000)},hapus:()=>hapusB(o),
+  ui:()=>{if(innerWidth>900&&$("isi-bentuk").hidden){buka("bentuk",true);$("isi-bentuk").parentNode.scrollIntoView({block:"start"})}bentukUi()}}));
+function isiBentuk(w){
+  w.innerHTML=`<div class="chip" id="bkel" role="group" aria-label="Kelompok bentuk"></div><input type="search" id="bcari" placeholder="Cari bentuk, misalnya atom" aria-label="Cari bentuk" autocomplete="off"><div id="bgrid"></div><p id="bket"></p><div id="batur"></div><div class="sub" id="bada"><h3></h3><div id="bdaf"></div></div>`;
+  const q=i=>w.querySelector("#"+i),el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};let kel="s",dulu=null;
+  const grid=()=>{const c=q("bcari").value.trim().toLowerCase().split(/\s+/).filter(Boolean),L=Object.keys(BENTUK).filter(j=>c.length?c.every(x=>(BENTUK[j].n+" "+BENTUK[j].kata+" "+KELOMPOK[j[0]][0]).toLowerCase().includes(x)):j[0]===kel);
+    for(const b of q("bkel").children)b.setAttribute("aria-pressed",!c.length&&b.dataset.k===kel);
+    q("bket").textContent=L.length?`${L.length} bentuk. ${matchMedia("(hover:none)").matches?"Ketuk untuk menaruhnya di kertas.":"Klik untuk menaruhnya di kertas, atau seret langsung ke tempatnya."}`:"Tidak ada bentuk dengan nama itu.";
+    q("bgrid").replaceChildren(...L.map(j=>{const b=el("button"),J=BENTUK[j];b.type="button";b.dataset.j=j;b.title=J.n;b.setAttribute("aria-label","Tambah "+J.n);b.draggable=true;b.append(contohB(j,J.wn,132,KELOMPOK[j[0]][1]));return b}));q("bgrid").scrollTop=0};
+  q("bkel").replaceChildren(...Object.keys(KELOMPOK).map(k=>{const b=tombol(KELOMPOK[k][0],()=>{kel=k;q("bcari").value="";grid()});b.className="";b.dataset.k=k;return b}));
+  q("bcari").oninput=grid;q("bgrid").onclick=e=>{const b=e.target.closest("button");if(b)tambahB(b.dataset.j)};
+  q("bgrid").ondragstart=e=>{const b=e.target.closest("button");if(!b)return;e.dataTransfer.setData("text/x-bentuk",b.dataset.j);e.dataTransfer.effectAllowed="copy";e.dataTransfer.setDragImage(b.firstChild,33,33)};
+  const geser=(t,min,max,v,fn,akhir)=>{const l=el("label","geserb"),a=el("span"),r=el("input"),n=el("input");a.textContent=t;r.type="range";n.type="number";n.setAttribute("aria-label",t+", angka");for(const x of[r,n]){x.min=min;x.max=max;x.value=v}
+    const g=(x,s)=>{if(x===""||!isFinite(x))return;x=batas(Math.round(+x),min,max);fn(x);s.value=x;geserBenda()};r.oninput=()=>g(r.value,n);n.oninput=()=>g(n.value,r);n.onchange=()=>{n.value=r.value};l.append(a,r,n);return l};
+  const sub=(j,...a)=>{const d=el("div","sub"),h=el("h3");h.textContent=j;d.append(h,...a);return d};
+  bentukUi=()=>{const o=cariB(),A=q("batur"),fk=document.activeElement&&A.contains(document.activeElement)?document.activeElement.textContent:"";
+    if(!o)A.replaceChildren();
+    else{const J=jB(o),pakai=dipakaiB(o.j),wr=el("div","warnab"),pal=el("div","palet");
+      const isian=()=>wr.replaceChildren(...pakai.map(i=>{const c=el("input");c.type="color";c.value=o.c[i];c.setAttribute("aria-label","Warna "+(pakai.indexOf(i)+1));c.oninput=()=>{o.c[i]=c.value;simpan();gambarLagi()};c.onchange=daf;return c}));isian();
+      const ganti=c=>{o.c=[...c];isian();geserBenda();daf()};
+      pal.append(...PALET.map(([n,c])=>{const b=tombol("",()=>ganti(c));b.className="";b.title=n;b.setAttribute("aria-label","Warna "+n);b.style.background=`linear-gradient(90deg,${c[0]} 0 34%,${c[1]} 34% 67%,${c[2]} 67%)`;return b}));
+      const seg=el("div","seg tiga");seg.append(...["Belakang","Tengah","Depan"].map((t,i)=>{const b=tombol(t,()=>{if(o.l===i)return;o.l=i;S.bentuk.push(...S.bentuk.splice(S.bentuk.indexOf(o),1));segarB()});b.className="";b.setAttribute("aria-pressed",o.l===i);return b}));
+      A.replaceChildren(sub(J.n,geser("Ukuran",3,240,Math.round(o.w/A4.W*100),v=>o.w=Math.max(60,v/100*A4.W)),geser("Putar",-180,180,Math.round(o.r),v=>o.r=v),geser("Kepekatan",5,100,Math.round(o.o*100),v=>o.o=v/100),baris(tombol("Gandakan",()=>gandaB(o)),tombol("Balik",()=>{o.f=!o.f;geserBenda()}),tombol("Hapus",()=>hapusB(o)))),
+        ...(pakai.length?[sub("Warna",wr,pal,baris(tombol("Warna asli",()=>ganti(J.wn)),tombol("Samakan semua bentuk",()=>{const k=potretB();for(const x of S.bentuk)x.c=[...o.c];segarB();pesan("Semua bentuk memakai warna ini.",k)})))]:[]),
+        sub("Letak",seg,p(["Di belakang kotak layout, di depan background.","Di atas kotak layout, di belakang foto, headline, dan logo.","Paling depan, di atas semuanya."][o.l]),baris(tombol("Naikkan",()=>tumpukB(o,1)),tombol("Turunkan",()=>tumpukB(o,-1)))));
+      if(fk){const b=[...A.querySelectorAll("button")].find(b=>b.textContent===fk);if(b)b.focus({preventScroll:true})}}
+    daf()};
+  const daf=()=>{q("bada").hidden=!S.bentuk.length;q("bada").firstChild.textContent=`Bentuk di flyer (${S.bentuk.length})`;
+    const h=tombol("Hapus semua",()=>{const k=potretB();S.bentuk=[];segarB();pesan("Semua bentuk dihapus.",k)});h.style.marginTop="10px";
+    q("bdaf").replaceChildren(...[2,1,0].flatMap(l=>S.bentuk.filter(o=>o.l===l).reverse()).map(o=>{const b=el("button","kecilb"),k="bentuk:"+o.id;b.type="button";b.title=jB(o).n;b.setAttribute("aria-label","Pilih "+jB(o).n);b.setAttribute("aria-pressed",k===fpilih);b.append(contohB(o.j,o.c,88,KELOMPOK[o.j[0]][1]));b.onclick=()=>pilihBenda(k);return b}),h)};
+  let siap=false;new MutationObserver(()=>{if(w.hidden)return;if(!siap){siap=true;grid()}if(document.activeElement===w.parentNode.querySelector("h2 button"))w.parentNode.scrollIntoView({block:"start"})}).observe(w,{attributes:true,attributeFilter:["hidden"]});
+  bentukUi()}
+
+/* warna a, b, c bisa diganti pemakai. Akhiran: - lebih gelap, + lebih muda, ++ sangat muda */
+function campur(h,k,t){const v=parseInt(h.slice(1),16);return"rgb("+[16,8,0].map(s=>{const x=v>>s&255;return Math.round(x+(k-x)*t)}).join()+")"}
+function warnaB(f,w){if(f==="w")return"#fff";if(f[0]==="#")return f;const h=w["abc".indexOf(f[0])],n=f.slice(1);return n==="-"?campur(h,0,.24):n==="--"?campur(h,0,.5):n==="+"?campur(h,255,.42):n==="++"?campur(h,255,.8):h}
+const jalurB=new Map(),jalur=d=>{let p=jalurB.get(d);if(!p)jalurB.set(d,p=new Path2D(d));return p};
+function lapisB(g,a,w,op){for(const l of a){
+  if(l.k){g.save();g.clip(jalur(l.k));lapisB(g,l.a,w,op);g.restore();continue}
+  if(l.t){g.save();g.translate(l.t[1],l.t[2]);g.rotate(l.t[0]*Math.PI/180);g.translate(-l.t[1],-l.t[2]);lapisB(g,l.a,w,op);g.restore();continue}
+  if(l.o===0||l.w===0)continue;g.globalAlpha=op*(l.o||1);
+  if(l.s){g.strokeStyle=warnaB(l.s,w);g.lineWidth=l.w;g.lineCap=l.lc||"round";g.lineJoin=l.lj||"round";g.setLineDash(l.ds||[]);g.stroke(jalur(l.d));continue}
+  if(l.st){const q=l.rad,c=q?g.createRadialGradient(q[0],q[1],0,q[0],q[1],q[2]):g.createLinearGradient(...l.lin),h=warnaB(l.f,w),v=h[0]==="#"?(h.length===4?"255,255,255":[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join()):h.slice(4,-1);for(const [t,o] of l.st)c.addColorStop(t,`rgba(${v},${o})`);g.fillStyle=c}
+  else g.fillStyle=warnaB(l.f,w);g.fill(jalur(l.d))}}
 /* ============ BENDA DI ATAS KERTAS ============
    Foto, headline, dan logo yang diatur sendiri memakai cara geser yang sama. Tiap benda: k = kunci, o = {x,y} titik tengahnya,
    kotak() = letaknya di kertas, besar(kali,awal,x,y) = mengubah ukuran saat sudutnya ditarik. Urutan daftar = urutan tumpukan. */
 let fpilih="";
 const batas=(v,a,b)=>Math.min(b,Math.max(a,v)),panah=e=>{const l=e.shiftKey?40:8;return{ArrowLeft:[-l,0],ArrowRight:[l,0],ArrowUp:[0,-l],ArrowDown:[0,l]}[e.key]};
-function daftarBenda(){const L=fotoAda().map(o=>({k:"foto:"+o.id,o,nama:"Foto "+FOTO.get(o.id).nama,kotak:()=>kotakFoto(o),besar:(f,a)=>{o.s=batas(a.s*f,.12,batasS(o))},ubah:()=>bukaAlat("foto",o.id),ui:()=>fotoUi()}));
+function daftarBenda(){const L=[...bendaB(0),...bendaB(1),...fotoAda().map(o=>({k:"foto:"+o.id,o,nama:"Foto "+FOTO.get(o.id).nama,kotak:()=>kotakFoto(o),besar:(f,a)=>{o.s=batas(a.s*f,.12,batasS(o))},ubah:()=>bukaAlat("foto",o.id),ui:()=>fotoUi()}))];
   for(const k in TEMPEL)if(adaT(k)){const o=S.tempel[k];L.push({k,o,nama:TEMPEL[k].n,kotak:()=>kotakT(k),besar:(f,a)=>{o.w=batas(a.w*f,300,A4.W)},ubah:()=>bukaAlat(k),ui:()=>TEMPEL[k].ui()})}
   if(S.plate.tata==="sendiri"){const A=S.atur,q=A.kotak,ada=S.logos.filter(id=>LOGO.has(id)&&A.logo[id]);
     if(q&&S.plate.shape!=="none"&&ada.length)L.push({k:"kotak",alas:true,o:q,nama:"Kotak logo",kotak:()=>({x:q.x-q.w/2,y:q.y-q.h/2,w:q.w,h:q.h}),besar:(f,a,x,y)=>{q.w=batas(2*Math.abs(x-q.x),80,A4.W);q.h=batas(2*Math.abs(y-q.y),60,A4.H)},
       ikut:()=>ada.map(id=>A.logo[id]).filter(l=>Math.abs(l.x-q.x)<=q.w/2&&Math.abs(l.y-q.y)<=q.h/2),ui:()=>{}});
     for(const id of ada){const o=A.logo[id];L.push({k:"logo:"+id,o,nama:"Logo "+LOGO.get(id).nama,kotak:()=>{const {w,h}=besarLogo(id);return{x:o.x-w/2,y:o.y-h/2,w,h}},besar:(f,a)=>{o.w=batas(a.w*f,60,2000)},ui:()=>logoUi()})}}
-  return L}
+  return[...L,...bendaB(2)]}
 let benda=[];
-function letakBenda(){[...$("atas").children].forEach((e,i)=>{const b=benda[i],k=b.kotak();e.style.left=k.x/A4.W*100+"%";e.style.top=k.y/A4.H*100+"%";e.style.width=k.w/A4.W*100+"%";e.style.height=k.h/A4.H*100+"%";e.classList.toggle("on",b.k===fpilih)})}
+function letakBenda(){[...$("atas").children].forEach((e,i)=>{const b=benda[i],k=b.kotak();e.style.left=k.x/A4.W*100+"%";e.style.top=k.y/A4.H*100+"%";e.style.width=k.w/A4.W*100+"%";e.style.height=k.h/A4.H*100+"%";e.style.transform=b.o.r?`rotate(${b.o.r}deg)`:"";e.classList.toggle("on",b.k===fpilih)})}
 const geserBenda=()=>{simpan();letakBenda();gambarLagi()};
-function pilihBenda(k){fpilih=k;letakBenda()}
+function pilihBenda(k){const l=fpilih;fpilih=k;letakBenda();if(l!==k&&(l+" "+k).includes("bentuk:"))bentukUi()}
 function bendaAtas(){benda=daftarBenda();$("atas").replaceChildren(...benda.map(b=>{const e=document.createElement("div"),o=b.o;e.className="ft"+(b.alas?" alas":"");e.dataset.id=b.k;e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label",b.nama+". Seret atau pakai tombol panah untuk memindahkan.");
-    e.innerHTML='<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>';let aw=null;
+    e.innerHTML='<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>'+(b.putar?'<i class="r"></i>':"");let aw=null;
     const ke=(x,y,ikut)=>{x=batas(x,0,A4.W);y=batas(y,0,A4.H);for(const l of ikut){l.x+=x-o.x;l.y+=y-o.y}o.x=x;o.y=y;geserBenda()},ikut=()=>b.ikut?b.ikut():[];
-    e.onpointerdown=v=>{if(v.button||aw)return;e.setPointerCapture(v.pointerId);pilihBenda(b.k);const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width,px=(v.clientX-r.left)*k,py=(v.clientY-r.top)*k;aw={id:v.pointerId,a:{...o},ikut:ikut(),px,py,k,l:r.left,t:r.top,besar:v.target!==e,d:Math.max(20,Math.hypot(px-o.x,py-o.y))}};
+    e.onpointerdown=v=>{if(v.button||aw)return;e.setPointerCapture(v.pointerId);pilihBenda(b.k);const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width,px=(v.clientX-r.left)*k,py=(v.clientY-r.top)*k;aw={id:v.pointerId,a:{...o},ikut:ikut(),px,py,k,l:r.left,t:r.top,besar:v.target!==e,putar:v.target.className==="r",d:Math.max(20,Math.hypot(px-o.x,py-o.y))}};
     e.onpointermove=v=>{if(!aw||v.pointerId!==aw.id)return;const x=(v.clientX-aw.l)*aw.k,y=(v.clientY-aw.t)*aw.k;
-      if(aw.besar){b.besar(Math.hypot(x-o.x,y-o.y)/aw.d,aw.a,x,y);geserBenda()}else ke(aw.a.x+x-aw.px,aw.a.y+y-aw.py,aw.ikut)};
+      if(aw.putar){let d=Math.round(Math.atan2(y-o.y,x-o.x)*180/Math.PI+90);if(v.shiftKey)d=Math.round(d/15)*15;else if(Math.abs(d-Math.round(d/90)*90)<3)d=Math.round(d/90)*90;o.r=((d+180)%360+360)%360-180;geserBenda()}
+      else if(aw.besar){b.besar(Math.hypot(x-o.x,y-o.y)/aw.d,aw.a,x,y);geserBenda()}else ke(aw.a.x+x-aw.px,aw.a.y+y-aw.py,aw.ikut)};
     e.onpointerup=e.onpointercancel=v=>{if(aw&&v.pointerId===aw.id){aw=null;b.ui()}};
     e.onfocus=()=>pilihBenda(b.k);if(b.ubah)e.ondblclick=b.ubah;
-    e.onkeydown=v=>{const m=panah(v);if(v.key==="Enter"&&b.ubah){v.preventDefault();b.ubah()}if(!m)return;v.preventDefault();ke(o.x+m[0],o.y+m[1],ikut())};
+    e.onkeydown=v=>{const m=panah(v);if(v.key==="Enter"&&b.ubah){v.preventDefault();b.ubah()}if(b.hapus&&(v.key==="Delete"||v.key==="Backspace")){v.preventDefault();b.hapus()}if(!m)return;v.preventDefault();ke(o.x+m[0],o.y+m[1],ikut())};
     return e}));letakBenda()}
 
 /* ============ JENDELA EDITOR FOTO, HEADLINE, DAN LABEL ============
@@ -465,7 +829,7 @@ function bukaAlat(k,id=""){const a=ALAT[alat=k];a.minta=id;$("fjudul").textConte
   if(a.fr){if(a.siap)mintaAlat(k,id);return}
   bingkai(k,f=>{f.src=k+".html?v="+VERSI},()=>periksaAlat(k))}
 /* VERSI dinaikkan setiap kali halaman alat berubah, supaya browser tidak memakai salinan lama */
-const VERSI="20261231e",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
+const VERSI="20261231f",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
 /* alat dianggap terbuka kalau sudah mengirim "siap". Kalau tidak juga datang, gagal() dijalankan */
 function bingkai(k,isi,gagal){const a=ALAT[k],f=a.fr=document.createElement("iframe");f.title=a.n;f.hidden=alat!==k;f.allow="clipboard-write";isi(f);let t=0;
   f.onload=()=>{clearTimeout(t);t=setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;gagal()},6000)};document.querySelector(".fi").append(f);return f}
@@ -495,9 +859,9 @@ BAGIAN.forEach((b,i)=>{
 
 /* ============ KERTAS A4 ============ */
 const cv=$("kertas"),meja=$("meja");cv.width=A4.W;cv.height=A4.H;
-const gambarBg=g=>{const k=kotakBg();g.imageSmoothingQuality="high";g.drawImage(bg.img,k.x,k.y,k.w,k.h)},gambarDepan=g=>{gambarFoto(g);gambarTempel(g);gambarLogo(g)};
+const gambarBg=g=>{const k=kotakBg();g.imageSmoothingQuality="high";g.drawImage(bg.img,k.x,k.y,k.w,k.h)},gambarDepan=g=>{gambarBentuk(g,1);gambarFoto(g);gambarTempel(g);gambarLogo(g);gambarBentuk(g,2)},gambarLatar=g=>{if(bg)gambarBg(g);gambarBentuk(g,0)};
 function lukis(g,layar){g.fillStyle=S.layout&&S.dasar?S.layout.warna:"#fff";g.fillRect(0,0,A4.W,A4.H);
-  if(bg)gambarBg(g);gambarLayout(g,layar);gambarDepan(g)}
+  gambarLatar(g);gambarLayout(g,layar);gambarDepan(g)}
 function gambar(){lukis(cv.getContext("2d"),true)}
 gambar();
 /* zoom: 100% = ukuran cetak A4 di layar (794 px). null = mengikuti layar */
@@ -534,7 +898,7 @@ $("edlg").querySelector("form").onsubmit=async e=>{e.preventDefault();const t=$(
 /* gambar juga bisa ditarik langsung ke kertas: menjadi logo bila bagian Logo sedang terbuka, selain itu background */
 addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>e.preventDefault());
 meja.addEventListener("dragover",()=>meja.classList.add("seret"));meja.addEventListener("dragleave",()=>meja.classList.remove("seret"));
-meja.addEventListener("drop",e=>{meja.classList.remove("seret");const fs=e.dataTransfer.files;if(document.querySelector(".bg.on[data-id=logo]"))tambahLogo(fs);else unggahBg(fs[0])});
+meja.addEventListener("drop",e=>{meja.classList.remove("seret");const j=e.dataTransfer.getData("text/x-bentuk"),r=$("lembar").getBoundingClientRect(),k=A4.W/r.width;if(Object.hasOwn(BENTUK,j)){tambahB(j,batas((e.clientX-r.left)*k,0,A4.W),batas((e.clientY-r.top)*k,0,A4.H));return}const fs=e.dataTransfer.files;if(!fs.length)return;if(document.querySelector(".bg.on[data-id=logo]"))tambahLogo(fs);else unggahBg(fs[0])});
 
 /* logo: coba di folder ini, lalu di folder utama */
 const logo=$("logo");let lt=0;const bad=()=>{if(lt++)logo.hidden=true;else logo.src="/logo-posi.png"};

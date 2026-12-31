@@ -22,7 +22,7 @@ button.main,button.main:hover{background:#c0121a;border-color:#c0121a;color:#fff
 #ed{position:fixed;inset:0;z-index:50;background:#d3dbe6;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px}
 #ed header{grid-column:1/3;background:#fff;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #c3cfdf}#ed header b{font-size:19px;font-weight:800}#ed header span{display:flex;flex-wrap:wrap;gap:8px}
 #stage{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#zoom{position:relative}#post{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 6px 40px #0b246833}#post [data-i]{cursor:move}
-#ov{position:absolute;inset:0;pointer-events:none}.sel{position:absolute;outline:2.5px solid #1673ff}.h{position:absolute;width:32px;height:32px;margin:-16px;pointer-events:auto;touch-action:none}.h::after{content:"";position:absolute;inset:9px;background:#fff;border:2.5px solid #1673ff;border-radius:50%}
+[data-pil=mode][aria-pressed=true]{background:#1673ff;border-color:#1673ff;color:#fff}#ov{position:absolute;inset:0;pointer-events:none}.sel{position:absolute;outline:2.5px solid #1673ff}.h{position:absolute;width:32px;height:32px;margin:-16px;pointer-events:auto;touch-action:none}.h::after{content:"";position:absolute;inset:9px;background:#fff;border:2.5px solid #1673ff;border-radius:50%}
 .n{top:0;left:50%;cursor:ns-resize}.s{top:100%;left:50%;cursor:ns-resize}.e{left:100%;top:50%;cursor:ew-resize}.w{left:0;top:50%;cursor:ew-resize}.nw{left:0;top:0;cursor:nwse-resize}.se{left:100%;top:100%;cursor:nwse-resize}.ne{left:100%;top:0;cursor:nesw-resize}.h.sw{left:0;top:100%;cursor:nesw-resize}
 .gx,.gy{position:absolute;background:#ff2d8a}.gx{top:0;bottom:0;width:1.5px}.gy{left:0;right:0;height:1.5px}.drop{position:absolute;background:#1673ff40;outline:3px dashed #1673ff;display:flex;align-items:center;justify-content:center}.drop span{background:#1673ff;color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px}
 .txt{outline:3px solid #1673ff;outline-offset:3px;cursor:text!important;user-select:text;-webkit-user-select:text;min-width:1em;display:inline-block}
@@ -3308,7 +3308,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-ds]'); if (!t) return; const [asal, k, id] = t.dataset.ds.split(':');
   if (asal === 'f') { D['ds' + k] = id; const f = t.closest('.rancang'); f.outerHTML = rancang('f', k, id); pulihD($('#fields')); $(`#fields [data-ds="${t.dataset.ds}"]`).focus({ preventScroll: true }); refresh(); return; }
   const b = L.it[sel], q = k === 'N' && b.k === 'P' ? 'dn' : 'ds'; push();
-  if (asal === 'a') { D['ds' + k] = b[q]; delete b[q]; for (const n in E) if (E[n].L) for (const o of E[n].L.it) { if (o.k === k) delete o.ds; if (k === 'N' && o.k === 'P') delete o.dn; } } else b[q] = id;
+  if (asal === 'a') { D['ds' + k] = b[q]; delete b[q]; for (const n in E) if (E[n].L) for (const o of E[n].L.it) { if (o.k === k) delete o.ds; if (k === 'N' && o.k === 'P') delete o.dn; } } else if (banyak()) kotakPil().forEach(o => { o.ds = id; delete o.v; }); else b[q] = id;
   delete b.v; commit(); sync(); persist(); if (asal === 'e') $(`[data-ds="${t.dataset.ds}"]`, pan)?.focus({ preventScroll: true });
 });
 /* contoh bentuk digambar ulang sesudah teksnya diubah. Ditunda sebentar supaya klik yang sedang berlangsung tidak hilang */
@@ -3498,11 +3498,12 @@ function frame(gl = '') {
   if (sel === null) { ov.innerHTML = gl; return; }
   const r = rectOf(sel); if (!r) { ov.innerHTML = gl; return; }
   const hs = sel === 'hl' ? [g.hlPos === 'bawah' ? 'n' : 's'] : ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+  if (banyak()) { ov.innerHTML = gl + sorot() + pilB.map(i => { const q = rectOf(i); return q ? `<div class="sel" style="left:${q.x * k}px;top:${q.y * k}px;width:${q.w * k}px;height:${q.h * k}px"></div>` : ''; }).join(''); return; }
   ov.innerHTML = gl + sorot() + `<div class="sel" style="left:${r.x * k}px;top:${r.y * k}px;width:${r.w * k}px;height:${r.h * k}px">${hs.map(h => `<i data-h="${h}" class="h ${h}"></i>`).join('')}</div>`;
 }
 window.addEventListener('resize', () => N >= 0 && zoom());
 
-function openEd(n) { N = n; hist = []; fut = []; sel = null; KT = null; luas = 'b'; Z = 1; gx = gy = 0; ed.hidden = false; document.body.style.overflow = 'hidden'; $('#ed-n').textContent = 'Layout ' + (n + 1); sync(); btns(); $('#done').focus({ preventScroll: true }); }
+function openEd(n) { N = n; hist = []; fut = []; sel = null; KT = null; luas = 'b'; pilB = []; KTL = []; tambahPil = 0; Z = 1; gx = gy = 0; ed.hidden = false; document.body.style.overflow = 'hidden'; $('#ed-n').textContent = 'Layout ' + (n + 1); sync(); btns(); $('#done').focus({ preventScroll: true }); }
 function closeEd() { endText(); const n = N; N = -1; ed.hidden = true; document.body.style.overflow = ''; fill(); refresh(); $(`#layout-${n + 1}`).scrollIntoView({ block: 'nearest' }); }
 $('#done').onclick = closeEd; $('#undo').onclick = () => { endText(); back(hist, fut); }; $('#redo').onclick = () => { endText(); back(fut, hist); };
 $('#ed-reset').onclick = e => sure(e.target, 'Yakin kembali ke asli?', () => { push(); delete E[N]; sel = null; sync(); });
@@ -3553,8 +3554,9 @@ stage.addEventListener('pointerdown', e => {
   if (e.target.closest('.sel') && !h) t = null;
   const p = { x: e.clientX, y: e.clientY };
   if (h) { drag = { m: 'size', h: h.dataset.h, ...p }; }
-  else if (t) { const i = t.dataset.i === 'hl' ? 'hl' : +t.dataset.i, was = sel === i, el = e.target.closest('[data-p]'); KT = el ? { p: el.dataset.p, a: null, z: null } : null; luas = el ? 't' : 'b'; if (!was) { sel = i; frame(); panel(); } else { gantiHuruf(); frame(); } drag = { m: 'move', was, el, ...p }; }
-  else { mulaiTarik(e); if (sel === null) return; sel = null; frame(); panel(); return; }
+  else if (t && (e.shiftKey || tambahPil) && t.dataset.i !== 'hl' && sel !== 'hl' && (sel !== null || tambahPil) && L.it[+t.dataset.i].k !== '~') { const el = e.target.closest('[data-p]'); e.preventDefault(); if (sel === null) { pilB = []; KTL = []; } pilihLagi(+t.dataset.i, el ? el.dataset.p : ''); frame(); panel(); return; }
+  else if (t) { const i = t.dataset.i === 'hl' ? 'hl' : +t.dataset.i, was = sel === i, el = e.target.closest('[data-p]'); if (banyak() && pilB.includes(i)) { drag = { m: 'move', grup: { i, p: el ? el.dataset.p : '' }, ...p, s: snap(), L: cp(L), C: C_, g: { ...g }, id: e.pointerId }; e.preventDefault(); try { stage.setPointerCapture(e.pointerId); } catch {} return; } pilB = i === 'hl' ? [] : [i]; KTL = []; KT = el ? { p: el.dataset.p, a: null, z: null } : null; luas = el ? 't' : 'b'; if (!was) { sel = i; frame(); panel(); } else { gantiHuruf(); frame(); } drag = { m: 'move', was, el, ...p }; }
+  else { mulaiTarik(e); if (e.shiftKey && banyak()) return; if (sel === null) return; sel = null; frame(); panel(); return; }
   drag.s = snap(); drag.L = cp(L); drag.C = C_; drag.g = { ...g }; drag.id = e.pointerId;
   if (drag.m === 'size' && adapt && sel !== 'hl' && solid(L.it[sel])) drag.n = [...drag.h].map(c => neighbours(sel, c));
   e.preventDefault(); try { stage.setPointerCapture(e.pointerId); } catch {}
@@ -3568,6 +3570,7 @@ function step(e) {
     if (drag.m !== 'size') return; const o = change(drag.g, 'hlH', drag.g.hlH + (g.hlPos === 'bawah' ? -dy : dy)); E[N] = { ...(E[N] || {}), g: { ...(E[N] && E[N].g || {}), ...o } };
     g = eff(N); L = resolve(N, g); g.u = unit(g); paint(drag.C); return;
   }
+  if (drag.grup) { for (const i of pilB) { const b = L.it[i], a = drag.L.it[i], q = $(`[data-i="${i}"]`, post); b.x = a.x + dx; b.y = a.y + dy; if (q) { q.style.left = b.x + 'px'; q.style.top = b.y + oy() + 'px'; q.style.zIndex = 9; } } frame(); return; }
   const hint = drag.C.slice(); let dirty = [sel]; const b0 = drag.L.it[sel];
   if (b0.k === '~') return;
   if (drag.m === 'move') {
@@ -3599,29 +3602,32 @@ function snapTo(b) {
 }
 const up = e => {
   if (!drag || e.pointerId !== drag.id) return; const d = drag; if (raf) { cancelAnimationFrame(raf); raf = 0; if (last && e.type === 'pointerup') step(last); } drag = null;
+  if (!d.on && d.grup) { if (e.type === 'pointerup') { const { i, p } = d.grup; sel = i; KT = p ? { p, a: null, z: null } : null; luas = p ? 't' : 'b'; lepasPil(); frame(); panel(); } return; }
   if (!d.on) { if (e.type === 'pointerup' && d.m === 'move' && d.was && d.el) startText(d.el); return; }
   hist.push(d.s); fut = [];
   if (sel !== 'hl') { if (d.to !== null && d.to !== undefined && d.m === 'move') { L = cp(d.L); const a = L.it[sel], b = L.it[d.to], x = {}, y = {}; GEO.forEach(q => { x[q] = a[q]; y[q] = b[q]; }); GEO.forEach(q => { y[q] === undefined ? delete a[q] : a[q] = y[q]; x[q] === undefined ? delete b[q] : b[q] = x[q]; }); } commit(); }
   sync(); btns(); persist();
 };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-stage.addEventListener('dblclick', e => { const p = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset && x.dataset.p); if (p && !editing) { KT = { p: p.dataset.p, a: null, z: null }; luas = 't'; gantiHuruf(); startText(p); } });
+stage.addEventListener('dblclick', e => { if (e.shiftKey || tambahPil) return; const p = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset && x.dataset.p); if (p && !editing) { KT = { p: p.dataset.p, a: null, z: null }; luas = 't'; gantiHuruf(); startText(p); } });
 document.addEventListener('keydown', e => {
   if (N < 0 || editing) return; const inp = /INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type !== 'range';
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inp) { e.preventDefault(); e.shiftKey ? back(fut, hist) : back(hist, fut); return; }
-  if (e.key === 'Escape') { sel = null; frame(); panel(); return; }
+  if (e.key === 'Escape') { tambahPil = 0; sel = null; frame(); panel(); return; }
   if (inp || sel === null || sel === 'hl') return; const b = L.it[sel], s = e.shiftKey ? 10 : 1, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
-  if (m && b.k !== '~' && document.activeElement.type !== 'range') { e.preventDefault(); push(); b.x += m[0]; b.y += m[1]; commit(); sync(); }
+  if (m && b.k !== '~' && document.activeElement.type !== 'range') { e.preventDefault(); push(); for (const q of kotakPil()) { q.x += m[0]; q.y += m[1]; } commit(); sync(); }
   if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); act('del'); }
 });
 
 /* panel kanan */
 const TONES = [['w', 'Putih'], ['s', 'Muda'], ['n', 'Utama'], ['r', 'Aksen']];
 function panel() {
-  const top = pan.scrollTop, same = pan.dataset.sel === String(sel); pan.dataset.sel = sel;
-  if (sel === null) {
+  const top = pan.scrollTop, kini = banyak() ? 'banyak' : String(sel), same = pan.dataset.sel === kini; pan.dataset.sel = kini;
+  if (banyak()) pan.innerHTML = panelBanyak();
+  else if (sel === null) {
     const miss = 'TBHFPNRL'.split('').filter(q => !L.it.some(b => b.k === q));
     pan.innerHTML = `<p class="hint"><b>Ketuk sebuah kotak</b> untuk menggeser, mengubah ukuran, atau mengganti bentuknya. Ketuk sebuah tulisan untuk mengatur ukuran dan jenis hurufnya, ketuk sekali lagi untuk mengubah teksnya.</p>
+<p class="hint"><b>Mau mengatur beberapa sekaligus?</b> Tahan Shift lalu klik kotak atau tulisannya satu per satu. Tanpa keyboard, nyalakan tombol ini dulu.</p>${tombolPil()}
 <label class="chk"><input type="checkbox" id="adapt" ${adapt ? 'checked' : ''}> Kotak lain ikut menyesuaikan</label><p class="hint">Menyala: kotak di sebelahnya ikut melebar atau menyempit, dan kotak bisa bertukar tempat. Mati: bebas ditumpuk.</p>
 <fieldset><legend>Tambah</legend><div class="seg"><button data-add="X">Teks</button><label class="btn">Gambar atau logo<input type="file" accept="image/*" id="img" hidden></label>${miss.map(q => `<button data-add="${q}">${NAME[q]}</button>`).join('')}</div></fieldset><div id="esets">${setsHtml('e', g)}</div>${pitaForm('e-')}<button data-do="all">Pakai ukuran ini di semua layout</button>`;
   } else if (sel === 'hl') {
@@ -3630,7 +3636,7 @@ function panel() {
     const b = L.it[sel], c = C_[sel] || {}, u = g.u, line = b.k === '~', dec = b.k === '#', f = FORM.find(x => x[1] === b.k);
     const pc = q => q && q[0] === '@' ? pal(q, D, g.bg || L.bg) : /^#[0-9a-f]{6}$/i.test(q || '') ? q : '#a9c4e4';
     pan.innerHTML = `<h3>${f ? esc0(D['h' + b.k] || f[0]) : NAME[b.k]}</h3>${c.b && c.b.over ? '<p class="warn">Teks tidak muat di kotak ini. Perbesar kotaknya atau pakai ukuran otomatis.</p>' : ''}
-${hurufPanel()}<div class="seg"><button data-do="up">Ke depan</button><button data-do="down">Ke belakang</button>${line ? '' : '<button data-do="dup">Gandakan</button>'}<button data-do="del">Hapus</button></div>
+${line ? '' : tombolPil()}${hurufPanel()}<div class="seg"><button data-do="up">Ke depan</button><button data-do="down">Ke belakang</button>${line ? '' : '<button data-do="dup">Gandakan</button>'}<button data-do="del">Hapus</button></div>
 ${line || b.k === 'I' ? '' : `<fieldset><legend>Warna</legend><div class="row">${dec ? '' : TONES.map(([t, l]) => `<button class="sw" data-tone="${t}" aria-label="${l}" aria-pressed="${!b.cb && b.t === t}" style="background:${colors(t, D).bg}"></button>`).join('')}<input type="color" data-b="${dec ? 'c' : 'cb'}" aria-label="Warna sendiri" value="${dec ? pc(b.c) : b.cb || colors(b.t, D).bg}"></div></fieldset>`}${line ? `<label for="lc">Warna garis</label><input type="color" id="lc" data-b="c" value="${pc(b.c)}">` : ''}
 ${line ? '' : `<fieldset><legend>Bentuk</legend><div class="shapes">${Object.entries(SHAPES).filter(([q]) => !(q === 'polos' && (dec || b.k === 'I'))).map(([q, [l, s]]) => `<button data-shape="${q}" aria-label="${l}" title="${l}" aria-pressed="${b.sh === q}"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">${s}</svg></button>`).join('')}</div>${b.cl || b.op ? '' : rng('b', 'r0', 'Kelengkungan', 0, 150, Math.min(150, parseFloat(b.rad) || 0), 1, ' px').replace('data-s', 'data-b')}</fieldset>`}
 ${rancangKotak(b)}${f || b.k === 'X' ? `<fieldset><legend>Ukuran judul dan isi di layout ini</legend>${headOf(b, D) ? rng('b', 'hsz', 'Judul', 10, 120, c.fs || 24, 1, ' px').replace('data-s', 'data-b') : ''}${rng('b', 'fsz', 'Isi', 7, 80, c.b ? c.b.fs : 14, .5, ' px').replace('data-s', 'data-b')}<div class="seg"><button data-do="auto" aria-pressed="${!b.hsz && !b.fsz}">Otomatis pas kotak</button></div></fieldset>
@@ -3646,7 +3652,8 @@ wireSets(pan, () => g, (o, lv) => { const keep = {}; for (const q in o) keep[q] 
 pan.addEventListener('input', e => {
   const t = e.target, b = L.it[sel];
   if (t.dataset.k) { begin(); if (t.dataset.k[0] === '@') { b[t.dataset.k.slice(1)] = t.value; commit(); } else { D[t.dataset.k] = t.value; if (t.dataset.k.startsWith('hl') || PITA.includes(t.dataset.k)) { hlRefit(); g = eff(N); L = resolve(N, g); g.u = unit(g); } } clearTimeout(pan._t); pan._t = setTimeout(() => N >= 0 && paint(), 200); return; }
-  if (t.dataset.b) { const q = t.dataset.b; begin(); if (t.type === 'range') { $('output', t.previousElementSibling).textContent = t.value + t.dataset.u; b[q] = +t.value; if (q === 'r0') { if (b.sh === 'lingkaran' || b.sh === 'lengkung' || b.sh === 'kapsul') { setShape(b, 'tumpul', g.u); } b.rad = t.value + 'px'; } } else b[q] = t.value; commit(); const h = C_.slice(); h[sel] = plan(b, D, g); paint(null, h); }
+  if (t.dataset.b) { const q = t.dataset.b; begin(); if (t.type === 'range') { $('output', t.previousElementSibling).textContent = t.value + t.dataset.u; for (const b of kotakPil()) { if (banyak() && (q === 'r0' ? b.cl || b.op : !teksDi(b) || q === 'hsz' && !headOf(b, D))) continue; b[q] = +t.value; if (q === 'r0') { if (b.sh === 'lingkaran' || b.sh === 'lengkung' || b.sh === 'kapsul') { setShape(b, 'tumpul', g.u); } b.rad = t.value + 'px'; } } } else if (banyak()) { for (const b of kotakPil()) if (b.k !== 'I') b[b.k === '#' ? 'c' : 'cb'] = t.value; } else b[q] = t.value;
+    commit(); const h = C_.slice(); for (const i of banyak() ? pilB : [sel]) h[i] = plan(L.it[i], D, g); paint(null, h); }
 });
 pan.addEventListener('change', e => {
   const t = e.target, b = L.it[sel];
@@ -3660,12 +3667,18 @@ pan.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const b = L.it[sel], d = t.dataset;
   if (pitaKlik(t, push)) { g = eff(N); L = resolve(N, g); g.u = unit(g); paint(); pitaSegar(pan, 'e-', t); btns(); persist(); return; }
   if (d.add) return add(d.add); if (d.do) return act(d.do);
-  if (d.shape || d.tone || d.hd || d.al) { push(); if (d.shape) { delete b.r0; setShape(b, d.shape, g.u); } if (d.tone) { b.t = d.tone; delete b.cb; } if (d.hd) { b.hd = +d.hd; if (b.hd) b.cen = 0; delete b.sd; } if (d.al) { b.al = d.al; b.cen = d.al === 'center' ? 1 : 0; } commit(); sync(); persist(); }
+  if (d.shape || d.tone || d.hd || d.al) { push(); for (const b of kotakPil()) { const isi = !banyak() || teksDi(b); if (d.shape) { delete b.r0; setShape(b, d.shape, g.u); } if (d.tone && isi) { b.t = d.tone; delete b.cb; } if (d.hd && isi) { b.hd = +d.hd; if (b.hd) b.cen = 0; delete b.sd; } if (d.al && isi) { b.al = d.al; b.cen = d.al === 'center' ? 1 : 0; } } commit(); sync(); persist(); }
 });
 function act(a) {
   const b = L.it[sel];
   if (a === 'all') { push(); const s = { ...g }; delete s.u; delete s.gy; G = { ...G, ...s }; for (const n in E) delete E[n].g; sync(); persist(); return; }
   push();
+  if (banyak()) { const K = kotakPil(), it = L.it;
+    if (a === 'del') { L.it = it.filter(o => !K.includes(o)); if (K.some(o => o.k === 'N')) L.it.forEach(o => delete o.nk); sel = null; KT = null; lepasPil(); }
+    else { let P = K; if (a === 'auto') K.forEach(o => { delete o.hsz; delete o.fsz; }); if (a === 'dup') { P = K.map(o => { const c = cp(o); c.x += 24 * g.u; c.y += 24 * g.u; return c; }); it.push(...P); }
+      const T = KTL.map(q => ({ o: P[K.indexOf(it[q.i])], p: q.p })), s = P[K.indexOf(it[sel])], M = it.filter(o => P.includes(o)); if (a === 'up') L.it = [...it.filter(o => !P.includes(o)), ...M]; if (a === 'down') L.it = [...M, ...it.filter(o => !P.includes(o))];
+      pilB = P.map(o => L.it.indexOf(o)); KTL = T.map(q => ({ i: L.it.indexOf(q.o), p: q.p })); sel = L.it.indexOf(s); }
+    commit(); sync(); btns(); persist(); return; }
   if (a === 'del') { L.it.splice(sel, 1); sel = null; if (b.k === 'N') L.it.forEach(o => delete o.nk); }
   if (a === 'dup') { const c = cp(b); c.x += 24 * g.u; c.y += 24 * g.u; L.it.push(c); sel = L.it.length - 1; }
   if (a === 'up' && sel < L.it.length - 1) { L.it.splice(sel, 1); L.it.push(b); sel = L.it.length - 1; }
@@ -3698,6 +3711,62 @@ const gabungGaya = (a, b) => { if (!a && !b) return null; const r = {}; for (con
 /* ---------- panel Huruf ----------
    KT = tulisan yang dipilih {p, a, z}: kata ke-a sampai ke-z, a = null berarti seluruh tulisan. luas = 't' tulisan atau kata, 'b' satu bagian, 's' semua tulisan */
 let KT = null, luas = 'b', diLayout = 0;
+/* ---------- memilih beberapa sekaligus ----------
+   Tahan Shift lalu klik kotak atau tulisan (di HP: tombol "Pilih beberapa"). pilB = nomor kotak yang dipilih, KTL = tulisan yang dipilih [{i,p}].
+   sel dan KT tetap menunjuk pilihan utama, jadi berlaku hanya kalau banyak() benar. */
+let pilB = [], KTL = [], tambahPil = 0;
+const banyak = () => N >= 0 && pilB.length + KTL.length > 1 && pilB.includes(sel) && pilB.every(i => L.it[i]) && (pilB.length > 1 || KTL.length > 1);
+const teksDi = b => !'#~I'.includes(b.k), kotakPil = () => banyak() ? pilB.map(i => L.it[i]) : [L.it[sel]];
+const lepasPil = () => { pilB = sel === null || sel === 'hl' ? [] : [sel]; KTL = KT && pilB.length ? [{ i: sel, p: KT.p }] : []; };
+/* menambah atau melepas satu pilihan. p = tulisan yang diklik, kosong = bagian kotak tanpa tulisan */
+function pilihLagi(i, p) {
+  if (!banyak()) lepasPil(); const ada = pilB.includes(i), j = KTL.findIndex(q => q.i === i && q.p === p);
+  if (p && KTL.length && ada && j >= 0) { KTL.splice(j, 1); if (!KTL.some(q => q.i === i)) pilB = pilB.filter(x => x !== i); }
+  else if (ada && (!p || !KTL.some(q => q.i === i))) { pilB = pilB.filter(x => x !== i); KTL = KTL.filter(q => q.i !== i); }
+  else { if (!ada) pilB.push(i); if (p) KTL.push({ i, p }); }
+  if (!pilB.length) { sel = null; KT = null; KTL = []; return; }
+  const u = KTL[KTL.length - 1], t = [...pilB].reverse().find(x => teksDi(L.it[x])); sel = u ? u.i : t !== undefined ? t : pilB[pilB.length - 1]; KT = u ? { p: u.p, a: null, z: null } : null;
+  luas = KTL.length && pilB.every(x => !teksDi(L.it[x]) || KTL.some(q => q.i === x)) ? 't' : 'b';
+}
+/* semua tempat gaya yang diubah: {k: kunci gaya, i: nomor kotak, sendiri: gaya milik kotak Teks} */
+function sasaran() {
+  if (!banyak()) return kunciGaya().map(k => ({ k, i: sel, sendiri: punyaKotak() }));
+  const r = [], tambah = (k, i) => { const sendiri = L.it[i].k === 'X'; if (!r.some(q => q.k === k && (!sendiri && !q.sendiri || q.i === i))) r.push({ k, i, sendiri }); };
+  if (luas === 't') KTL.forEach(q => tambah(q.p, q.i)); else pilB.forEach(i => { const b = L.it[i]; if (b.k === 'X') ['@tt', '@tx'].forEach(k => tambah(k, i)); else if (teksDi(b)) tambah('@' + b.k, i); }); return r;
+}
+/* ukuran sekarang (pt) sebuah sasaran, untuk tombol − dan + */
+const ptSasaran = q => { const m = { ...(g.gy || {}), ...(L.it[q.i].gy || {}) }[q.k]; if (m && m.s) return m.s; const e = q.k.length > 2 && post.querySelector(`[data-i="${q.i}"] [data-p="${CSS.escape(q.k)}"]`), c = C_[q.i]; return Math.round((e ? parseFloat(getComputedStyle(e).fontSize) : c && c.b ? c.b.fs : 10 * PT(g)) / PT(g) * 2) / 2; };
+const langkahPt = (s, d) => Math.max(4, Math.min(200, s + d * (s >= 24 ? 2 : s >= 12 ? 1 : .5)));
+function hurufBanyak() {
+  if (!pilB.some(i => teksDi(L.it[i]))) return ''; const S = sasaran(), r = gayaKini(), P = [...new Set(S.map(ptSasaran))], sama = q => S.every(x => (({ ...(g.gy || {}), ...(L.it[x.i].gy || {}) })[x.k] || {})[q[0]] === q[1]);
+  const B = (k, t, on) => `<button type="button" data-hf="${k}" aria-pressed="${!!on}">${t}</button>`, nm = [...new Set(pilB.map(i => L.it[i]).filter(teksDi).map(b => b.k === 'X' ? 'teks' : NAME[b.k].toLowerCase()))].join(', ');
+  return `<fieldset id="huruf"><legend>Huruf</legend>${KTL.length ? `<div class="seg">${B('luas:t', KTL.length + ' tulisan terpilih', luas === 't')}${B('luas:b', 'Seluruh isi kotak', luas === 'b')}</div>` : ''}<p class="hint">${luas === 't' ? 'Mengatur ' + KTL.length + ' tulisan yang disorot.' : 'Mengatur semua tulisan di: ' + nm + '.'}</p>
+<label for="hf-s">Ukuran${P.length > 1 ? ' (sekarang berbeda-beda)' : ''}</label><div class="row ukur"><button type="button" data-hf="kecil" aria-label="Kecilkan huruf">−</button><input type="number" id="hf-s" min="4" max="200" step="0.5" value="${P.length > 1 ? '' : P[0]}" placeholder="${Math.min(...P)}-${Math.max(...P)}"><span>pt</span><button type="button" data-hf="besar" aria-label="Besarkan huruf">+</button>${B('auto', 'Otomatis', sama(['s', undefined]))}</div>
+${pilB.some(i => C_[i] && (C_[i].gz < 1 || C_[i].b && C_[i].b.kecil)) ? '<p class="warn">Ada ukuran yang tidak muat di kotaknya, jadi dikecilkan sampai muat. Perbesar kotaknya kalau mau lebih besar.</p>' : ''}
+<label for="hf-f">Jenis huruf</label><select id="hf-f"><option value="">Ikut pengaturan umum</option>${Object.keys(HURUF).map(n => `<option${sama(['f', n]) ? ' selected' : ''}>${n}</option>`).join('')}</select>
+<div class="seg">${B('w', 'Tebal', sama(['w', 800]))}${B('n', 'Biasa', sama(['w', 500]))}<label class="btn wrn">Warna<input type="color" id="hf-c" value="${r.c || '#0b2468'}"></label>${B('hapus', 'Hapus gaya', 0)}</div>
+${pilB.every(i => 'X#~I'.includes(L.it[i].k)) ? '' : `<label class="chk"><input type="checkbox" id="hf-l" ${diLayout ? '' : 'checked'}> Berlaku di semua layout</label>`}</fieldset>`;
+}
+const tombolPil = () => `<div class="seg"><button type="button" data-pil="mode" aria-pressed="${!!tambahPil}">Pilih beberapa</button>${banyak() ? '<button type="button" data-pil="lepas">Lepas pilihan</button>' : ''}</div>`;
+function panelBanyak() {
+  const K = kotakPil(), u = g.u, T = K.filter(teksDi), W = K.filter(b => b.k !== 'I'), nk = [...new Set(K.map(b => b.k))], b0 = L.it[sel], c = C_[sel] || {}, semua = f => K.every(f), kc = W.find(b => b.k !== '#');
+  const lurus = K.filter(b => !b.cl && !b.op), J = T.filter(b => headOf(b, D)), sld = (q, l, a, z, v, s) => rng('b', q, l, a, z, v, s, ' px').replace('data-s', 'data-b');
+  return `<h3>${pilB.length > 1 ? pilB.length + ' kotak dipilih' : KTL.length + ' tulisan dipilih'}</h3><p class="hint">Tahan Shift lalu klik untuk menambah atau melepas pilihan. Pengaturan di bawah berlaku untuk semua yang dipilih.</p>${tombolPil()}
+${hurufBanyak()}<div class="seg"><button data-do="up">Ke depan</button><button data-do="down">Ke belakang</button><button data-do="dup">Gandakan</button><button data-do="del">Hapus</button></div>
+${W.length ? `<fieldset><legend>Warna kotak</legend><div class="row">${kc ? TONES.map(([t, l]) => `<button class="sw" data-tone="${t}" aria-label="${l}" aria-pressed="${W.every(b => b.k === '#' || !b.cb && b.t === t)}" style="background:${colors(t, D).bg}"></button>`).join('') : ''}<input type="color" data-b="cb" aria-label="Warna sendiri" value="${kc ? kc.cb || colors(kc.t, D).bg : '#a9c4e4'}"></div></fieldset>` : ''}
+<fieldset><legend>Bentuk</legend><div class="shapes">${Object.entries(SHAPES).filter(([q]) => q !== 'polos' || T.length === K.length).map(([q, [l, s]]) => `<button data-shape="${q}" aria-label="${l}" title="${l}" aria-pressed="${semua(b => b.sh === q)}"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">${s}</svg></button>`).join('')}</div>${lurus.length ? sld('r0', 'Kelengkungan', 0, 150, Math.min(150, parseFloat(lurus[0].rad) || 0), 1) : ''}</fieldset>
+${pilB.length > 1 && nk.length === 1 && RANCANG[nk[0]] ? `<fieldset><legend>Bentuk isi</legend>${rancang('e', nk[0], b0.ds !== undefined ? b0.ds : D['ds' + b0.k])}</fieldset>` : ''}
+${T.length ? `<fieldset><legend>Judul dan isi di layout ini</legend>${J.length ? sld('hsz', 'Ukuran judul', 10, 120, c.fs || 24, 1) : ''}${sld('fsz', 'Ukuran isi', 7, 80, c.b ? c.b.fs : 14, .5)}<div class="seg"><button data-do="auto" aria-pressed="${T.every(b => !b.hsz && !b.fsz)}">Otomatis pas kotak</button></div><div class="seg">${[[0, 'Judul polos'], [1, 'Judul label'], [2, 'Judul pita']].map(([q, l]) => `<button data-hd="${q}" aria-pressed="${T.every(b => b.hd === q)}">${l}</button>`).join('')}</div><div class="seg"><button data-al="left" aria-pressed="${T.every(b => !(b.cen || b.al === 'center'))}">Rata kiri</button><button data-al="center" aria-pressed="${T.every(b => !!(b.cen || b.al === 'center'))}">Rata tengah</button></div></fieldset>` : ''}
+${pilB.length > 1 ? `<fieldset><legend>Letak dan ukuran kotak</legend><div class="seg">${[['kr', 'Rata kiri'], ['tx', 'Tengah'], ['kn', 'Rata kanan'], ['at', 'Rata atas'], ['ty', 'Tengah tegak'], ['bw', 'Rata bawah']].map(([q, l]) => `<button type="button" data-rata="${q}">${l}</button>`).join('')}</div><div class="seg"><button type="button" data-rata="w">Samakan lebar</button><button type="button" data-rata="h">Samakan tinggi</button></div><p class="hint">Lebar dan tinggi mengikuti kotak yang terakhir dipilih.</p></fieldset>` : ''}`;
+}
+pan.addEventListener('click', e => {
+  const t = e.target.closest('[data-pil],[data-rata]'); if (!t) return; const m = t.dataset.pil, q = t.dataset.rata;
+  if (m) { if (m === 'mode') tambahPil = !tambahPil; else { tambahPil = 0; sel = null; KT = null; lepasPil(); } frame(); panel(); const f = $('[data-pil="mode"]', pan); if (f) f.focus({ preventScroll: true }); return; }
+  if (!banyak()) return; push(); const K = kotakPil().filter(b => b.k !== '~'), a = K.reduce((r, b) => ({ x: Math.min(r.x, b.x), y: Math.min(r.y, b.y), X: Math.max(r.X, b.x + b.w), Y: Math.max(r.Y, b.y + b.h) }), { x: 1e9, y: 1e9, X: -1e9, Y: -1e9 }), s = L.it[sel];
+  for (const b of K) { if (q === 'kr') b.x = a.x; if (q === 'kn') b.x = a.X - b.w; if (q === 'tx') b.x = (a.x + a.X - b.w) / 2; if (q === 'at') b.y = a.y; if (q === 'bw') b.y = a.Y - b.h; if (q === 'ty') b.y = (a.y + a.Y - b.h) / 2; if (b !== s && q === 'w') resizeBox(b, s.w, b.h, g.u); if (b !== s && q === 'h') resizeBox(b, b.w, s.h, g.u); }
+  commit(); sync(); btns(); persist();
+});
+
 const kataDi = p => { const e = post.querySelector(`[data-p="${CSS.escape(p)}"]`); return e ? e.textContent.trim().split(/\s+/).filter(Boolean) : []; };
 const bagianKotak = () => { const b = L.it[sel]; return KT && seksi(KT.p) !== 'X' ? seksi(KT.p) : b.k; };
 const kunciGaya = () => luas === 's' ? ['@'] : luas === 'b' ? ['@' + bagianKotak()] : !KT ? [] : KT.a === null ? [KT.p] : Array.from({ length: KT.z - KT.a + 1 }, (_, i) => KT.p + '#' + (KT.a + i));
@@ -3705,6 +3774,7 @@ const punyaKotak = () => sel !== null && sel !== 'hl' && L.it[sel] && L.it[sel].
 const gayaKini = () => { const b = L.it[sel], m = { ...(g.gy || {}), ...(b.gy || {}) }, k = kunciGaya()[0], r = { ...m[k] }; if (k && k[0] !== '@' || /^@t/.test(k || '')) { const p = k.split('#')[0]; for (const q of [k.includes('#') ? p : '', '@' + seksi(p), '@']) for (const x of ['f', 'w', 'c', ...(q === p ? ['s'] : [])]) if (r[x] === undefined && m[q] && m[q][x] !== undefined) r[x] = m[q][x]; } else if (k !== '@' && r.f === undefined && m['@']) r.f = m['@'].f; return r; };
 const ptKini = () => { const r = gayaKini(); if (r.s) return r.s; let e = null; if (luas === 't' && KT) e = post.querySelector(`[data-p="${CSS.escape(KT.p)}"]`); if (e) return Math.round(parseFloat(getComputedStyle(e).fontSize) / PT(g) * 2) / 2; const c = C_[sel]; return c && c.b ? Math.round(c.b.fs / PT(g) * 2) / 2 : 10; };
 function hurufPanel() {
+  if (banyak()) return hurufBanyak();
   const b = L.it[sel]; if (!b || '#~I'.includes(b.k)) return ''; if (b.k === 'X' && !KT) return `<fieldset id="huruf"><legend>Huruf</legend><p class="hint">Ketuk tulisannya di kertas untuk mengatur ukuran dan jenis hurufnya.</p></fieldset>`;
   if (b.k === 'X') luas = 't'; if (luas === 't' && !KT) luas = 'b';
   const r = gayaKini(), W = luas === 't' ? kataDi(KT.p) : [], nm = (NAME[bagianKotak()] || 'ini').toLowerCase(), pt = ptKini(), adaS = r.s !== undefined, B = (k, t, on, x = '') => `<button type="button" data-hf="${k}" aria-pressed="${!!on}"${x}>${t}</button>`;
@@ -3718,12 +3788,14 @@ ${b.k === 'X' ? '' : `<label class="chk"><input type="checkbox" id="hf-l" ${diLa
 }
 /* menyimpan perubahan gaya. nilai undefined = kembali ke asli */
 function ubahGaya(o) {
-  const b = L.it[sel], K = kunciGaya(); if (!b || !K.length) return; push();
-  const isi = m => { m = { ...m }; for (const k of K) { const r = { ...m[k] }; for (const q in o) o[q] === undefined ? delete r[q] : r[q] = o[q]; if (Object.keys(r).length) m[k] = r; else delete m[k]; } return Object.keys(m).length ? m : undefined; };
+  const b = L.it[sel], K = b ? sasaran() : []; if (!K.length) return; push(); const O = K.map(q => typeof o === 'function' ? o(q) : o);
+  const pas = (m, k, o) => { m = { ...m }; const r = { ...m[k] }; for (const q in o) o[q] === undefined ? delete r[q] : r[q] = o[q]; if (Object.keys(r).length) m[k] = r; else delete m[k]; return Object.keys(m).length ? m : undefined; };
   const taruh = (w, m) => { if (m) w.gy = m; else delete w.gy; };
-  if (punyaKotak()) { taruh(b, isi(b.gy)); commit(); } else if (diLayout) { E[N] = { ...(E[N] || {}) }; taruh(E[N], isi(E[N].gy)); if (!Object.keys(E[N]).length) delete E[N]; }
-  else { taruh(D, isi(D.gy)); if (E[N] && E[N].gy) { const m = cp(E[N].gy); for (const k of K) if (m[k]) { for (const q in o) delete m[k][q]; if (!Object.keys(m[k]).length) delete m[k]; } E[N] = { ...E[N] }; taruh(E[N], Object.keys(m).length ? m : undefined); } }
-  if ('s' in o && luas === 'b' && b.fsz) { delete b.fsz; commit(); }
+  K.forEach(({ k, i, sendiri }, n) => { const o = O[n], b = L.it[i];
+    if (sendiri) taruh(b, pas(b.gy, k, o)); else if (diLayout) { E[N] = { ...(E[N] || {}) }; taruh(E[N], pas(E[N].gy, k, o)); if (!Object.keys(E[N]).length) delete E[N]; }
+    else { taruh(D, pas(D.gy, k, o)); if (E[N] && E[N].gy && E[N].gy[k]) { const x = {}; for (const q in o) x[q] = undefined; E[N] = { ...E[N] }; taruh(E[N], pas(E[N].gy, k, x)); } }
+    if ('s' in o && k === '@' + b.k && b.fsz) { delete b.fsz; K.ubahKotak = 1; } if (sendiri) K.ubahKotak = 1; });
+  if (K.ubahKotak) commit(); o = O[0];
   muatHuruf(o.f ? [o.f] : []).then(() => { if (N >= 0) { sync(); btns(); persist(); } });
 }
 /* kata yang diblok langsung di kertas */
@@ -3736,6 +3808,10 @@ document.addEventListener('selectionchange', () => { if (!editing || !KT || KT.p
 const gantiHuruf = () => { const f = $('#huruf'); if (f) { f.outerHTML = hurufPanel(); } };
 /* sorotan pada tulisan yang dipilih */
 function sorot() {
+  if (banyak()) return editing || luas !== 't' ? '' : KTL.map(q => sorotSatu(q.i, { p: q.p, a: null })).join('');
+  return sorotSatu(sel, KT);
+}
+function sorotSatu(sel, KT) {
   if (!KT || editing || luas !== 't' || sel === null) return ''; const e = post.querySelector(`[data-i="${sel}"] [data-p="${CSS.escape(KT.p)}"]`); if (!e) return ''; const o = $('#zoom').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(e);
   if (KT.a !== null) { let i = -1, a, z; const T = [], w = document.createTreeWalker(e, 4); let n, off = 0; while (n = w.nextNode()) { T.push([n, off]); off += n.length; } for (const m of e.textContent.matchAll(/\S+/g)) { i++; if (i === KT.a) a = m.index; if (i === KT.z) z = m.index + m[0].length; } if (a === undefined || z === undefined) return ''; const cari_ = (x, akhir) => T.find(([q, f]) => akhir ? x > f && x <= f + q.length : x >= f && x < f + q.length), A = cari_(a), Z = cari_(z, 1); if (!A || !Z) return ''; r.setStart(A[0], a - A[1]); r.setEnd(Z[0], z - Z[1]); }
   return [...r.getClientRects()].filter(q => q.width > 1).map(q => `<div class="srt" style="left:${q.left - o.left}px;top:${q.top - o.top}px;width:${q.width}px;height:${q.height}px"></div>`).join('');
@@ -3745,8 +3821,9 @@ pan.addEventListener('click', e => {
   if (d.kt) { if (d.kt === '*') KT.a = KT.z = null; else { const i = +d.kt; if (KT.a === null) KT.a = KT.z = i; else if (i === KT.a && i === KT.z) KT.a = KT.z = null; else if (i === KT.a - 1) KT.a = i; else if (i === KT.z + 1) KT.z = i; else KT.a = KT.z = i; } gantiHuruf(); frame(); const q = $(`[data-kt="${d.kt}"]`, pan); if (q) q.focus({ preventScroll: true }); return; }
   const [k, v] = d.hf.split(':'), kini = gayaKini();
   if (k === 'luas') { luas = v; gantiHuruf(); frame(); $(`[data-hf="${d.hf}"]`, pan).focus({ preventScroll: true }); return; }
+  if (banyak() && (k === 'kecil' || k === 'besar')) { ubahGaya(q => ({ s: langkahPt(ptSasaran(q), k === 'besar' ? 1 : -1) })); return; }
   if (k === 'kecil' || k === 'besar') { const s = +$('#hf-s').value || ptKini(); ubahGaya({ s: Math.max(4, Math.min(200, s + (k === 'besar' ? 1 : -1) * (s >= 24 ? 2 : s >= 12 ? 1 : .5))) }); }
-  if (k === 'auto') ubahGaya({ s: undefined }); if (k === 'w') ubahGaya({ w: kini.w === 800 ? undefined : 800 }); if (k === 'n') ubahGaya({ w: kini.w === 500 ? undefined : 500 });
+  if (k === 'auto') ubahGaya({ s: undefined }); if (banyak() && (k === 'w' || k === 'n')) { ubahGaya({ w: t.getAttribute('aria-pressed') === 'true' ? undefined : k === 'w' ? 800 : 500 }); return; } if (k === 'w') ubahGaya({ w: kini.w === 800 ? undefined : 800 }); if (k === 'n') ubahGaya({ w: kini.w === 500 ? undefined : 500 });
   if (k === 'hapus') ubahGaya({ s: undefined, f: undefined, w: undefined, c: undefined });
 });
 pan.addEventListener('change', e => { const t = e.target; if (t.id === 'hf-s') { const v = parseFloat(t.value); if (v) ubahGaya({ s: Math.max(4, Math.min(200, v)) }); } if (t.id === 'hf-f') ubahGaya({ f: t.value || undefined }); if (t.id === 'hf-c') ubahGaya({ c: t.value }); if (t.id === 'hf-l') diLayout = t.checked ? 0 : 1; });
