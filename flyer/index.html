@@ -62,13 +62,14 @@ aside h2{font:inherit;margin:0}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--mar2)}
 input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif}
 input:focus-visible{outline:3px solid var(--mar2);outline-offset:1px}
-#pesan{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:5;background:#121d42;color:#fff;border:1px solid #3a4a85;padding:10px 18px;border-radius:12px;font-weight:600;max-width:90vw;width:max-content}
+#pesan{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:5;background:#121d42;color:#fff;border:1px solid #3a4a85;padding:10px 18px;border-radius:12px;font-weight:600;max-width:90vw;width:max-content}
 #pesan button{background:none;border:0;color:#ff9db8;margin-left:10px;min-height:32px}
 /* foto, headline, dan logo di atas kertas: bisa digeser dan diubah ukurannya */
 #atas{position:absolute;inset:0;overflow:hidden}
 .ft{position:absolute;border:2px solid transparent;border-radius:6px;cursor:move;touch-action:none;user-select:none}
 .ft:hover{border-color:rgba(214,51,95,.6)}.ft.on,.ft:focus-visible{border-color:var(--mar2);outline:none}
 .ft i{display:none;position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--mar2)}
+.ft.byk i{display:none!important}#blok,#sapu{position:absolute;border:2px dashed var(--mar2);border-radius:4px;pointer-events:none;z-index:2}#sapu{border-style:solid;border-width:1px;background:rgba(214,51,95,.12)}#blok.grup{border-style:solid}#blok i{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--mar2);pointer-events:auto;touch-action:none}#blok .a{left:-10px;top:-10px;cursor:nwse-resize}#blok .b{right:-10px;top:-10px;cursor:nesw-resize}#blok .c{left:-10px;bottom:-10px;cursor:nesw-resize}#blok .d{right:-10px;bottom:-10px;cursor:nwse-resize}
 .ft.on:not(.alas){z-index:1}.ft.on i{display:block}
 .ft .a{left:-2px;top:-2px;cursor:nwse-resize}.ft .b{right:-2px;top:-2px;cursor:nesw-resize}.ft .c{left:-2px;bottom:-2px;cursor:nesw-resize}.ft .d{right:-2px;bottom:-2px;cursor:nwse-resize}
 .slot .angka{grid-column:1/-1;margin-top:6px;grid-template-columns:auto minmax(0,1fr);font-size:13px;font-weight:600}
@@ -113,6 +114,10 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);co
 #kertas{display:block;width:100%;height:100%;background:#fff;box-shadow:0 14px 40px rgba(18,29,66,.2)}
 html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 24px;background:var(--card);border-top:1px solid var(--line);color:var(--mute);font-size:14px;font-weight:600}
+.posisi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 24px;background:var(--card);border-top:1px solid var(--line);font-size:13px}.posisi{justify-content:space-between}#pnama{margin:0;flex:1 1 0;font-size:13px;min-width:0;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rata,.mm{display:flex;gap:6px;align-items:center}.rata button{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.rata button:hover:enabled{border-color:var(--mar2)}.rata svg{width:20px;height:20px}.rata i{width:6px}
+.mm label{display:flex;align-items:center;gap:5px;font-weight:600;color:var(--mute)}.mm input{width:66px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 4px 0 8px;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif}.posisi :disabled{opacity:.45;cursor:default}
+.pilb{display:flex;gap:6px;flex-wrap:wrap}.pilb button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:13px}.pilb button:hover:enabled{border-color:var(--mar2)}.pilb button:disabled{opacity:.45;cursor:default}.pilb [aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
 .zoom{display:flex;align-items:center;gap:6px}
 .zoom button{min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink)}
 .zoom button:hover:enabled{border-color:var(--mar2)}
@@ -123,7 +128,7 @@ html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
   body{height:auto;min-height:100dvh;grid-template:auto auto auto/minmax(0,1fr)}
   header{padding:12px 16px;gap:12px;flex-wrap:wrap}header img{height:36px}header div{flex:1 1 calc(100% - 130px);min-width:0}header .hb{padding:0 12px}h1{font-size:19px}
   .hb{padding:0 14px}
-  .kerja{grid-row:2;height:62vh;height:62dvh}.meja{padding:16px}
+  .kerja{grid-row:2;height:84vh;height:84dvh}.bar{flex-wrap:wrap}.pilb{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.pilb button{padding:0 4px;font-size:12px}.posisi{padding:8px 16px;gap:8px}#pnama{flex-basis:100%}.rata{width:100%;justify-content:space-between}.rata i{display:none}.rata button{flex:1}.mm{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.mm label{display:block;font-size:12px}.mm input{width:100%;font-size:16px;padding:0 2px 0 6px}.meja{padding:16px}
   .bar{padding:8px 16px;border-bottom:1px solid var(--line)}
   aside{border-right:0;overflow:visible;padding:10px 10px 24px}
 }
@@ -138,8 +143,9 @@ html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
 </header>
 <aside id="sisi" aria-label="Bagian flyer"></aside>
 <main class="kerja">
-  <div class="meja" id="meja" tabindex="0" aria-label="Meja kerja"><div id="lembar"><canvas id="kertas" role="img" aria-label="Kertas flyer A4"></canvas><div id="atas"></div><div id="bgl" tabindex="0" role="button" aria-label="Background. Seret atau pakai tombol panah untuk memindahkan." hidden></div></div></div>
-  <div class="bar"><span>Kertas</span><div class="zoom">
+  <div class="meja" id="meja" tabindex="0" aria-label="Meja kerja"><div id="lembar"><canvas id="kertas" role="img" aria-label="Kertas flyer A4"></canvas><div id="atas"></div><div id="blok" hidden><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><div id="sapu" hidden></div><div id="bgl" tabindex="0" role="button" aria-label="Background. Seret atau pakai tombol panah untuk memindahkan." hidden></div></div></div>
+  <div class="posisi" id="posisi" role="group" aria-label="Posisi benda di kertas"><div class="rata" id="prata"></div><div class="mm" id="pmm"></div></div>
+  <div class="bar"><p id="pnama"></p><div class="pilb" role="group" aria-label="Pilih dan gabung benda"><button type="button" id="pbyk" aria-pressed="false" title="Shift+klik benda, atau tarik kotak di kertas">Pilih beberapa</button><button type="button" id="pgab" title="Ctrl+G">Gabungkan</button><button type="button" id="ppis" title="Ctrl+Shift+G">Pisahkan</button><button type="button" id="pacu" aria-pressed="false" title="Menyala: semua yang dipilih digeser bersama terhadap tepi kertas. Mati: benda disejajarkan satu sama lain">Rata ke kertas</button></div><div class="zoom">
     <button type="button" class="t" id="kecil" aria-label="Perkecil">&minus;</button><output id="persen" aria-live="polite"></output><button type="button" class="t" id="besar" aria-label="Perbesar">+</button>
     <button type="button" id="pas">Pas layar</button></div></div>
 </main>
@@ -542,11 +548,12 @@ function isiBackground(w){
    S disimpan di localStorage, gambarnya di IndexedDB dengan kunci "logo:<id>". */
 const LS="mdFlyer1",LOGO=new Map(); /* id -> {img,url,nama} */
 /* logo yang diatur sendiri: S.atur = {logo:{<id>:{x,y,w}}, kotak:{x,y,w,h} atau null}, x,y = titik tengah dalam piksel kertas */
-const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],logos:[],jejer:{per:0,jarak:4,besar:100,y:null},sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah",dari:"tengah"},atur:null,res:300,nama:"Flyer"};
+const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],logos:[],jejer:{per:0,jarak:4,besar:100,y:null},grup:[],sisi:{},plate:{shape:"capsule",round:40,size:1,tata:"tengah",dari:"tengah"},atur:null,res:300,nama:"Flyer"};
 (()=>{let o;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!o)return;const q=o.plate||{},P=S.plate;
   if(Array.isArray(o.logos))S.logos=o.logos.filter(x=>typeof x==="string");for(const id of S.logos)if((o.sisi||{})[id]==="l")S.sisi[id]="l";
   const n=(v,a,b)=>typeof v==="number"&&v>=a&&v<=b;
   {const j=o.jejer,J=S.jejer;if(j){if([0,1,2,3,4,5,6,7,8].includes(j.per))J.per=j.per;if(n(j.jarak,-30,60))J.jarak=j.jarak;if(n(j.besar,30,100))J.besar=j.besar;if(n(j.y,5,95))J.y=j.y}}
+  if(Array.isArray(o.grup))S.grup=o.grup.filter(g=>Array.isArray(g)&&g.length>1&&g.every(k=>typeof k==="string"));
   if(Array.isArray(o.foto))S.foto=o.foto.filter(x=>x&&typeof x.id==="string"&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.s,.05,3)).map(({id,x,y,s})=>({id,x,y,s}));
   if(Array.isArray(o.bentuk))S.bentuk=o.bentuk.filter(x=>x&&typeof x.id==="string"&&Object.hasOwn(BENTUK,x.j)&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.w,60,6000)&&n(x.r,-180,180)&&n(x.o,.05,1)&&[0,1,2].includes(x.l)&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(c=>/^#[0-9a-f]{6}$/i.test(c))).map(({id,j,x,y,w,r,o,f,l,c})=>({id,j,x,y,w,r,o,f:!!f,l,c}));
   if(["capsule","rect","squircle","none"].includes(q.shape))P.shape=q.shape;if(["tengah","pojok","sendiri"].includes(q.tata))P.tata=q.tata;if(q.dari==="pojok")P.dari="pojok";
@@ -705,8 +712,8 @@ function isiFoto(w){
     d.append(...L.map((o,no)=>{const F=FOTO.get(o.id),r=document.createElement("div"),im=document.createElement("img"),a=document.createElement("div"),u=document.createElement("label"),g=document.createElement("input"),nm=p((L.length>1?no+1+". ":"")+F.nama);r.className="slot";im.src=F.url;im.alt="";nm.title=F.nama;
       const ubah=tombol("Ubah",()=>bukaAlat("foto",o.id)),hapus=tombol("Hapus",()=>{const k=potretFoto();S.foto=S.foto.filter(x=>x!==o);segarFoto();pesan("Foto dihapus dari flyer.",k)});ubah.setAttribute("aria-label","Ubah foto "+F.nama);hapus.setAttribute("aria-label","Hapus foto "+F.nama);
       const naik=[[-1,"\u2191","depan"],[1,"\u2193","belakang"]].map(([k,t,n])=>{const b=tombol(t,()=>urutFoto(o,k)," ic");b.dataset.d=k;b.disabled=!L[no+k];b.setAttribute("aria-label","Pindahkan "+F.nama+" ke "+n);b.title="Pindah ke "+n;return b});a.append(...(L.length>1?naik:[]),ubah,hapus);a.className="aksi";u.className="angka";g.type="range";g.min=12;g.max=Math.round(batasS(o)*100);g.value=o.s*100;g.oninput=()=>{o.s=g.value/100;pilihBenda("foto:"+o.id);geserFoto()};u.append("Ukuran",g);r.append(im,nm,u,a);return r}));
-    const B=[tombol(L.length?"Buka editor foto":"Buat foto",()=>bukaAlat("foto")," p")];if(L.length)B.push(tombol("Hapus semua",()=>{const k=potretFoto();S.foto=[];segarFoto();pesan("Semua foto dihapus dari flyer.",k)}));
-    const b=document.createElement("div");b.className="baris";b.append(...B);w.replaceChildren(...(L.length>1?[jejerUi(L)]:[]),d,b,p(L.length?"Seret foto di kertas untuk memindahkan, tarik sudutnya untuk mengubah ukuran.":"Unggah satu atau beberapa foto sekaligus, atur bentuk, nama, jabatan, dan urutannya, lalu pasang ke flyer."))};
+    const B=[tombol(L.length?"Buka editor foto":"Buat foto",()=>bukaAlat("foto")," p")];if(L.length>1)B.push(tombol("Pilih semua",()=>{pilihBanyak(L.map(o=>"foto:"+o.id));if(innerWidth<=900)meja.scrollIntoView({block:"start"})}));if(L.length)B.push(tombol("Hapus semua",()=>{const k=potretFoto();S.foto=[];segarFoto();pesan("Semua foto dihapus dari flyer.",k)}));
+    const b=document.createElement("div");b.className="baris";b.append(...B);w.replaceChildren(...(L.length>1?[jejerUi(L)]:[]),d,b,p(L.length?L.length>1?"Shift+klik atau tarik kotak di kertas untuk memilih beberapa foto, lalu sejajarkan atau gabungkan dari baris di bawah kertas.":"Seret foto di kertas untuk memindahkan, tarik sudutnya untuk mengubah ukuran.":"Unggah satu atau beberapa foto sekaligus, atur bentuk, nama, jabatan, dan urutannya, lalu pasang ke flyer."))};
   /* pengaturan jejeran. Setiap perubahan langsung menata semua foto */
   const jejerUi=L=>{const J=S.jejer,d=document.createElement("div"),h=document.createElement("h3"),sg=document.createElement("div");d.className="sub jejer";h.textContent="Jejerkan semua foto";sg.className="seg tiga";sg.setAttribute("role","group");sg.setAttribute("aria-label","Jumlah foto sebaris");
     const rapi=berjejer(),pakai=(fn,x)=>{const k=potretFoto(),r=berjejer();fn();jejerkan();segarFoto();if(!r)pesan(x||"Foto dijejerkan sesuai urutan.",k)};
@@ -832,20 +839,67 @@ function daftarBenda(){const L=[...bendaB(0),...bendaB(1),...fotoAda().map(o=>({
     for(const id of ada){const o=A.logo[id];L.push({k:"logo:"+id,o,nama:"Logo "+LOGO.get(id).nama,kotak:()=>{const {w,h}=besarLogo(id);return{x:o.x-w/2,y:o.y-h/2,w,h}},besar:(f,a)=>{o.w=batas(a.w*f,60,2000)},ui:()=>logoUi()})}}
   return[...L,...bendaB(2)]}
 let benda=[];
-function letakBenda(){[...$("atas").children].forEach((e,i)=>{const b=benda[i],k=b.kotak();e.style.left=k.x/A4.W*100+"%";e.style.top=k.y/A4.H*100+"%";e.style.width=k.w/A4.W*100+"%";e.style.height=k.h/A4.H*100+"%";e.style.transform=b.o.r?`rotate(${b.o.r}deg)`:"";e.classList.toggle("on",b.k===fpilih)})}
+/* ---- memilih beberapa benda ----
+   pil = kunci semua benda yang dipilih, fpilih = yang terakhir. S.grup = [[kunci,...],...]: anggota satu grup selalu terpilih bersama. */
+let pil=[],pilByk=false,tekan=false;
+const anggota=k=>{const g=S.grup.find(g=>g.includes(k)),L=g?g.filter(x=>benda.some(b=>b.k===x)):[];return L.length>1?L:[k]},terpilih=()=>benda.filter(b=>pil.includes(b.k));
+/* dijalankan setiap kali pilihan atau letak berubah, juga kalau fpilih diganti langsung */
+function rapikanPil(){pil=pil.filter(k=>benda.some(b=>b.k===k));if(!fpilih)pil=[];else if(!pil.includes(fpilih))pil=benda.some(b=>b.k===fpilih)?anggota(fpilih):[]}
+function pilihBanyak(L){const l=fpilih;pil=[...new Set(L.flatMap(anggota))];if(!pil.includes(fpilih))fpilih=pil[pil.length-1]||"";letakBenda();if(l!==fpilih&&(l+" "+fpilih).includes("bentuk:"))bentukUi()}
+const alihkan=k=>{const A=anggota(k);if(pil.includes(k)){const L=pil.filter(x=>!A.includes(x));if(fpilih===k||A.includes(fpilih))fpilih="";pilihBanyak(L)}else{fpilih=k;pilihBanyak([...pil,...A])}};
+/* semua letak yang ikut bergerak, masing-masing sekali saja (kotak logo membawa logo di dalamnya) */
+const semuaO=L=>[...new Set(L.flatMap(b=>[b.o,...(b.ikut?b.ikut():[])]))];
+const batasGeser=(L,dx,dy)=>[batas(dx,Math.max(...L.map(b=>-b.o.x)),Math.min(...L.map(b=>A4.W-b.o.x))),batas(dy,Math.max(...L.map(b=>-b.o.y)),Math.min(...L.map(b=>A4.H-b.o.y)))];
+function geserL(L,dx,dy){if(!L.length)return;[dx,dy]=batasGeser(L,dx,dy);for(const o of semuaO(L)){o.x+=dx;o.y+=dy}}
+const kotakL=L=>{const K=L.map(kotakLuar),x=Math.min(...K.map(k=>k.x)),y=Math.min(...K.map(k=>k.y));return{x,y,w:Math.max(...K.map(k=>k.x+k.w))-x,h:Math.max(...K.map(k=>k.y+k.h))-y}};
+/* mengubah ukuran banyak benda sekaligus dari keadaan awalnya, (cx,cy) tetap di tempat */
+const awalL=L=>L.map(b=>({b,a:{...b.o},q:b.kotak()}));
+function skalaL(A,f,cx,cy){for(const {b,a,q} of A){Object.assign(b.o,a);b.besar(f,a,a.x+q.w/2*f,a.y+q.h/2*f);b.o.x=batas(cx+(a.x-cx)*f,0,A4.W);b.o.y=batas(cy+(a.y-cy)*f,0,A4.H)}}
+const uiL=L=>{const F=L.filter((b,i)=>L.findIndex(c=>c.k.split(":")[0]===b.k.split(":")[0])===i);for(const b of F)b.ui()};
+const potretL=L=>{const A=semuaO(L).map(o=>[o,{...o}]);return()=>{for(const [o,a] of A)Object.assign(o,a);geserBenda();uiL(L)}};
+/* satuan = satu grup atau satu benda lepas */
+function satuan(){const L=terpilih(),U=[];for(const b of L){const A=anggota(b.k),u=U.find(u=>u.A.includes(b.k));if(u)u.L.push(b);else U.push({A,L:[b]})}return U}
+function gabung(){const L=[...pil];if(L.length<2)return;const l=JSON.parse(JSON.stringify(S.grup));S.grup=[...S.grup.map(g=>g.filter(k=>!L.includes(k))).filter(g=>g.length>1),L];geserBenda();pesan(L.length+" benda digabung jadi satu grup.",()=>{S.grup=l;geserBenda()})}
+function pisah(){const l=S.grup,n=l.filter(g=>g.some(k=>pil.includes(k)));if(!n.length)return;S.grup=l.filter(g=>!n.includes(g));geserBenda();pesan("Grup dipisah. Klik satu benda untuk mengaturnya sendiri.",()=>{S.grup=l;geserBenda()})}
+function letakBenda(){rapikanPil();const byk=pil.length>1;[...$("atas").children].forEach((e,i)=>{const b=benda[i],k=b.kotak();e.style.left=k.x/A4.W*100+"%";e.style.top=k.y/A4.H*100+"%";e.style.width=k.w/A4.W*100+"%";e.style.height=k.h/A4.H*100+"%";e.style.transform=b.o.r?`rotate(${b.o.r}deg)`:"";e.classList.toggle("on",pil.includes(b.k));e.classList.toggle("byk",byk)});
+  const f=$("blok");f.hidden=!byk;if(byk){const k=kotakL(terpilih());f.style.left=k.x/A4.W*100+"%";f.style.top=k.y/A4.H*100+"%";f.style.width=k.w/A4.W*100+"%";f.style.height=k.h/A4.H*100+"%";f.classList.toggle("grup",satuan().length===1)}posisiUi()}
 const geserBenda=()=>{simpan();letakBenda();gambarLagi()};
-function pilihBenda(k){const l=fpilih;fpilih=k;letakBenda();if(l!==k&&(l+" "+k).includes("bentuk:"))bentukUi()}
+function pilihBenda(k){const l=fpilih;fpilih=k;pil=k?anggota(k):[];letakBenda();if(l!==k&&(l+" "+k).includes("bentuk:"))bentukUi()}
 function bendaAtas(){benda=daftarBenda();$("atas").replaceChildren(...benda.map(b=>{const e=document.createElement("div"),o=b.o;e.className="ft"+(b.alas?" alas":"");e.dataset.id=b.k;e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label",b.nama+". Seret atau pakai tombol panah untuk memindahkan.");
     e.innerHTML='<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>'+(b.putar?'<i class="r"></i>':"");let aw=null;
-    const ke=(x,y,ikut)=>{x=batas(x,0,A4.W);y=batas(y,0,A4.H);for(const l of ikut){l.x+=x-o.x;l.y+=y-o.y}o.x=x;o.y=y;geserBenda()},ikut=()=>b.ikut?b.ikut():[];
-    e.onpointerdown=v=>{if(v.button||aw)return;e.setPointerCapture(v.pointerId);pilihBenda(b.k);const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width,px=(v.clientX-r.left)*k,py=(v.clientY-r.top)*k;aw={id:v.pointerId,a:{...o},ikut:ikut(),px,py,k,l:r.left,t:r.top,besar:v.target!==e,putar:v.target.className==="r",d:Math.max(20,Math.hypot(px-o.x,py-o.y))}};
+    e.onpointerdown=v=>{if(v.button||aw)return;tekan=true;setTimeout(()=>tekan=false,60);if(v.shiftKey||pilByk){alihkan(b.k);return}
+      e.setPointerCapture(v.pointerId);const sudah=pil.length>1&&pil.includes(b.k);if(!sudah)pilihBenda(b.k);const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width,px=(v.clientX-r.left)*k,py=(v.clientY-r.top)*k,L=terpilih();
+      aw={id:v.pointerId,a:{...o},L,O:semuaO(L).map(o=>[o,o.x,o.y]),P:L.map(b=>({o:{x:b.o.x,y:b.o.y}})),sudah,px,py,k,l:r.left,t:r.top,besar:v.target!==e,putar:v.target.className==="r",d:Math.max(20,Math.hypot(px-o.x,py-o.y))}};
     e.onpointermove=v=>{if(!aw||v.pointerId!==aw.id)return;const x=(v.clientX-aw.l)*aw.k,y=(v.clientY-aw.t)*aw.k;
       if(aw.putar){let d=Math.round(Math.atan2(y-o.y,x-o.x)*180/Math.PI+90);if(v.shiftKey)d=Math.round(d/15)*15;else if(Math.abs(d-Math.round(d/90)*90)<3)d=Math.round(d/90)*90;o.r=((d+180)%360+360)%360-180;geserBenda()}
-      else if(aw.besar){b.besar(Math.hypot(x-o.x,y-o.y)/aw.d,aw.a,x,y);geserBenda()}else ke(aw.a.x+x-aw.px,aw.a.y+y-aw.py,aw.ikut)};
-    e.onpointerup=e.onpointercancel=v=>{if(aw&&v.pointerId===aw.id){aw=null;b.ui()}};
-    e.onfocus=()=>pilihBenda(b.k);if(b.ubah)e.ondblclick=b.ubah;
-    e.onkeydown=v=>{const m=panah(v);if(v.key==="Enter"&&b.ubah){v.preventDefault();b.ubah()}if(b.hapus&&(v.key==="Delete"||v.key==="Backspace")){v.preventDefault();b.hapus()}if(!m)return;v.preventDefault();ke(o.x+m[0],o.y+m[1],ikut())};
+      else if(aw.besar){b.besar(Math.hypot(x-o.x,y-o.y)/aw.d,aw.a,x,y);geserBenda()}else{if(!aw.gerak&&Math.hypot(x-aw.px,y-aw.py)<4*aw.k)return;aw.gerak=true;const [dx,dy]=batasGeser(aw.P,x-aw.px,y-aw.py);for(const [o,ox,oy] of aw.O){o.x=ox+dx;o.y=oy+dy}geserBenda()}};
+    e.onpointerup=e.onpointercancel=v=>{if(aw&&v.pointerId===aw.id){const {sudah,gerak,L}=aw;aw=null;if(sudah&&!gerak&&v.type==="pointerup")pilihBenda(b.k);else uiL(L)}};
+    e.onfocus=()=>{if(!tekan&&!pil.includes(b.k))pilihBenda(b.k)};if(b.ubah)e.ondblclick=b.ubah;
+    e.onkeydown=v=>{const m=panah(v);if(v.key==="Enter"&&b.ubah){v.preventDefault();b.ubah()}if(b.hapus&&(v.key==="Delete"||v.key==="Backspace")){v.preventDefault();b.hapus()}if(!m)return;v.preventDefault();if(!pil.includes(b.k))pilihBenda(b.k);geserL(terpilih(),...m);geserBenda()};
     return e}));letakBenda()}
+
+/* ============ POSISI PERSIS ============
+   Baris di bawah kertas untuk benda yang sedang dipilih. Angkanya mm dari tepi kertas, dihitung dari kotak luar benda (termasuk kalau diputar). */
+const MM=A4.W/210;let tepi=10;try{const t=parseFloat(localStorage.getItem("mdFlyerTepi"));if(t>=0&&t<=100)tepi=t}catch(e){}
+const kotakLuar=b=>{const k=b.kotak(),r=(b.o.r||0)*Math.PI/180;if(!r)return k;const c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r)),w=k.w*c+k.h*s,h=k.w*s+k.h*c;return{x:k.x+(k.w-w)/2,y:k.y+(k.h-h)/2,w,h}};
+/* tombol rata: satu benda atau satu grup diratakan ke tepi kertas. Beberapa benda diratakan satu sama lain, kecuali "Rata ke kertas" menyala */
+let keKertas=false;
+const RATA=[["kiri","Rata kiri","M3 2v16M6 5h11v4H6zM6 11h7v4H6z"],["tengah","Tengah kiri-kanan","M10 2v16M4 5h12v4H4zM6.500 11h7v4h-7z"],["kanan","Rata kanan","M17 2v16M3 5h11v4H3zM7 11h7v4H7z"],["atas","Rata atas","M2 3h16M5 6v11h4V6zM11 6v7h4V6z"],["tegak","Tengah atas-bawah","M2 10h16M5 4v12h4V4zM11 6.500v7h4v-7z"],["bawah","Rata bawah","M2 17h16M5 3v11h4V3zM11 7v7h4V7z"],["sebarx","Samakan jarak mendatar","M2 3v14M18 3v14M5.500 6h3v8h-3zM11.500 6h3v8h-3z"],["sebary","Samakan jarak tegak","M3 2h14M3 18h14M6 5.500h8v3H6zM6 11.500h8v3H6z"]];
+function ratakan(q){const L=terpilih();if(!L.length)return;const U=satuan(),batal=potretL(L),n=U.length;
+  if(q==="sebarx"||q==="sebary"){if(n<3)return;const [p,u]=q==="sebarx"?["x","w"]:["y","h"],V=U.map(x=>({L:x.L,k:kotakL(x.L)})).sort((a,b)=>a.k[p]+a.k[u]/2-b.k[p]-b.k[u]/2),a=V[0].k[p],z=Math.max(...V.map(v=>v.k[p]+v.k[u])),j=(z-a-V.reduce((t,v)=>t+v.k[u],0))/(n-1);let c=a;for(const v of V){const d=c-v.k[p];geserL(v.L,p==="x"?d:0,p==="y"?d:0);c+=v.k[u]+j}}
+  else{const rel=n>1&&!keKertas,t=tepi*MM,A=rel?kotakL(L):{x:t,y:t,w:A4.W-2*t,h:A4.H-2*t};
+    for(const G of rel?U.map(u=>u.L):[L]){const k=kotakL(G);let {x,y}=k;if(q==="kiri")x=A.x;if(q==="tengah")x=A.x+(A.w-k.w)/2;if(q==="kanan")x=A.x+A.w-k.w;if(q==="atas")y=A.y;if(q==="tegak")y=A.y+(A.h-k.h)/2;if(q==="bawah")y=A.y+A.h-k.h;geserL(G,x-k.x,y-k.y)}}
+  geserBenda();uiL(L);if(n>1)pesan(n+(q.startsWith("sebar")?" benda diberi jarak yang sama.":" benda disejajarkan."),batal)}
+RATA.forEach(([q,n,d],i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.setAttribute("aria-label",n);b.innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;b.onclick=()=>ratakan(q);if(i===3||i===6)$("prata").append(document.createElement("i"));$("prata").append(b)});
+const PMM=[["x","Kiri","Jarak dari tepi kiri, mm"],["y","Atas","Jarak dari tepi atas, mm"],["w","Lebar","Lebar, mm"],["h","Tinggi","Tinggi, mm"],["t","Tepi","Jarak ke tepi kertas untuk tombol rata, mm"]].map(([k,n,j])=>{const l=document.createElement("label"),i=document.createElement("input");i.type="number";i.step=k==="t"?1:.5;i.title=j;i.setAttribute("aria-label",j);if(k==="t"){i.min=0;i.max=100;i.value=tepi}l.append(n,i);$("pmm").append(l);
+  i.oninput=()=>{const v=parseFloat(i.value);if(!isFinite(v))return;if(k==="t"){tepi=batas(v,0,100);try{localStorage.setItem("mdFlyerTepi",tepi)}catch(e){}return}
+    const L=terpilih();if(!L.length)return;const a=kotakL(L);if(k==="x")geserL(L,v*MM-a.x,0);else if(k==="y")geserL(L,0,v*MM-a.y);
+    else{if(v<=0)return;const f=v*MM/a[k];if(L.length>1)skalaL(awalL(L),f,a.x,a.y);else{const b=L[0],q=b.kotak(),o=b.o;b.besar(f,{...o},o.x+q.w/2*(k==="w"?f:1),o.y+q.h/2*(k==="h"?f:1));const c=kotakLuar(b);geserL(L,a.x-c.x,a.y-c.y)}}geserBenda()};
+  i.onchange=()=>{const L=terpilih();if(k==="t")i.value=tepi;else if(L.length){uiL(L);posisiUi(true)}};i.onblur=()=>posisiUi(true);i.onkeydown=e=>{if(e.key==="Enter")i.onchange()};return[k,i]});
+function posisiUi(paksa){const L=terpilih(),b=L.length,k=b&&kotakL(L),n=satuan().length,j=!b?(pilByk?"Klik beberapa benda di kertas":"Klik benda di kertas untuk mengatur posisinya"):b===1?L[0].nama:n===1?"Grup, "+b+" benda":b+" benda dipilih";$("pnama").textContent=$("pnama").title=j;
+  [...$("prata").querySelectorAll("button")].forEach((x,i)=>x.disabled=i>5?n<3:!b);$("pbyk").setAttribute("aria-pressed",pilByk);$("pgab").disabled=n<2;$("ppis").disabled=!S.grup.some(g=>g.filter(k=>pil.includes(k)).length>1);$("pacu").disabled=n<2;$("pacu").setAttribute("aria-pressed",keKertas);
+  for(const [q,i] of PMM){if(q==="t")continue;i.disabled=!b;if(!b)i.value="";else if(paksa||document.activeElement!==i)i.value=Math.round(k[q]/MM*10)/10}}
+posisiUi();
 
 /* ============ JENDELA EDITOR FOTO, HEADLINE, DAN LABEL ============
    Tiap alat adalah halaman sendiri di dalam iframe. Pesannya {<alat>:"pasang"} dan dijawab {<alat>:"siap"|"gagal"|"hasil",...}. */
@@ -862,7 +916,7 @@ function bukaAlat(k,id=""){const a=ALAT[alat=k];a.minta=id;$("fjudul").textConte
   if(a.fr){if(a.siap)mintaAlat(k,id);return}
   bingkai(k,f=>{f.src=k+".html?v="+VERSI},()=>periksaAlat(k))}
 /* VERSI dinaikkan setiap kali halaman alat berubah, supaya browser tidak memakai salinan lama */
-const VERSI="20261231g",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
+const VERSI="20261231h",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
 /* alat dianggap terbuka kalau sudah mengirim "siap". Kalau tidak juga datang, gagal() dijalankan */
 function bingkai(k,isi,gagal){const a=ALAT[k],f=a.fr=document.createElement("iframe");f.title=a.n;f.hidden=alat!==k;f.allow="clipboard-write";isi(f);let t=0;
   f.onload=()=>{clearTimeout(t);t=setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;gagal()},6000)};document.querySelector(".fi").append(f);return f}
@@ -908,7 +962,21 @@ meja.addEventListener("wheel",e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();ge
 new ResizeObserver(()=>{if(!zoom)ukur()}).observe(meja);ukur();
 
 /* klik di luar benda: lepas pilihan */
-meja.addEventListener("pointerdown",e=>{if(!e.target.closest(".ft"))pilihBenda("")});
+/* tarik kotak di tempat kosong untuk memilih banyak. Di layar sentuh, tarikan dipakai untuk menggulung, jadi hanya aktif saat "Pilih beberapa" menyala */
+meja.addEventListener("pointerdown",e=>{if(e.target.closest(".ft,#blok,#bgl"))return;if(e.target===meja&&(e.offsetX>meja.clientWidth||e.offsetY>meja.clientHeight))return;const tambah=e.shiftKey||pilByk,lama=tambah?[...pil]:[];if(!tambah)pilihBenda("");if(e.button||e.pointerType==="touch"&&!pilByk||bgAtur)return;
+  const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width,at=v=>[(v.clientX-r.left)*k,(v.clientY-r.top)*k],[x0,y0]=at(e),w=$("sapu");let jalan=false;
+  const gerak=v=>{if(v.pointerId!==e.pointerId)return;const [x,y]=at(v);if(!jalan&&Math.hypot(x-x0,y-y0)<5*k)return;jalan=true;const X=Math.min(x,x0),Y=Math.min(y,y0),W=Math.abs(x-x0),H=Math.abs(y-y0);w.hidden=false;w.style.left=X/A4.W*100+"%";w.style.top=Y/A4.H*100+"%";w.style.width=W/A4.W*100+"%";w.style.height=H/A4.H*100+"%";
+    pilihBanyak([...lama,...benda.filter(b=>{const q=kotakLuar(b);return q.x<X+W&&q.x+q.w>X&&q.y<Y+H&&q.y+q.h>Y}).map(b=>b.k)])};
+  const lepas=v=>{if(v.pointerId!==e.pointerId)return;w.hidden=true;removeEventListener("pointermove",gerak);removeEventListener("pointerup",lepas);removeEventListener("pointercancel",lepas)};
+  addEventListener("pointermove",gerak);addEventListener("pointerup",lepas);addEventListener("pointercancel",lepas);if(e.pointerType==="mouse")getSelection()?.removeAllRanges()});
+/* sudut kotak pilihan: mengubah ukuran semuanya bersama */
+{let aw=null;const f=$("blok"),at=v=>{const r=$("lembar").getBoundingClientRect(),k=A4.W/r.width;return[(v.clientX-r.left)*k,(v.clientY-r.top)*k]};
+f.onpointerdown=v=>{if(v.button||aw)return;v.preventDefault();f.setPointerCapture(v.pointerId);const L=terpilih(),k=kotakL(L),[x,y]=at(v),c=v.target.className,cx=c==="a"||c==="c"?k.x+k.w:k.x,cy=c==="a"||c==="b"?k.y+k.h:k.y;aw={id:v.pointerId,L,A:awalL(L),cx,cy,d:Math.max(20,Math.hypot(x-cx,y-cy))}};
+f.onpointermove=v=>{if(!aw||v.pointerId!==aw.id)return;const [x,y]=at(v);skalaL(aw.A,Math.max(.05,Math.hypot(x-aw.cx,y-aw.cy)/aw.d),aw.cx,aw.cy);geserBenda()};
+f.onpointerup=f.onpointercancel=v=>{if(aw&&v.pointerId===aw.id){const L=aw.L;aw=null;uiL(L)}}}
+$("pbyk").onclick=()=>{pilByk=!pilByk;posisiUi()};$("pgab").onclick=gabung;$("ppis").onclick=pisah;$("pacu").onclick=()=>{keKertas=!keKertas;posisiUi()};
+addEventListener("keydown",e=>{if(document.querySelector("dialog[open]")||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="range")return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+  if(c&&k==="g"){e.preventDefault();e.shiftKey?pisah():gabung()}else if(c&&k==="a"&&benda.length){e.preventDefault();pilihBanyak(benda.map(b=>b.k))}else if(k==="escape"&&pil.length)pilihBenda("")});
 
 /* ============ EKSPOR PNG ============ */
 const RES=[[100,"Ringan, untuk contoh"],[150,"Untuk WhatsApp dan media sosial"],[300,"Untuk cetak"],[600,"Cetak paling tajam, file besar"]],ukRes=d=>[Math.round(A4.W*d/300),Math.round(A4.H*d/300)];
