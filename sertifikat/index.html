@@ -82,7 +82,7 @@ textarea.one{field-sizing:content;resize:none;overflow:hidden}
 .sty select,.sty input[type=number]{border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;min-height:40px;padding:0 8px;min-width:0;width:100%}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:8px 0}.g2 label,.nr label{font-size:12px;font-weight:600;color:var(--mute);margin:0}.g2 .wide{grid-column:1/-1}
 .tb{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.tb button{min-width:40px;height:40px;padding:0 8px;border:2px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}.tb [aria-pressed=true]{border-color:var(--mar2);color:var(--mar2)}.tb svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#lsizen{border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;min-height:40px;padding:0 8px;width:100%}.nf{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px}.nf label{margin-top:0}.nf .hint{overflow-wrap:anywhere}
+#lsizen{border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;min-height:40px;padding:0 8px;width:100%}.tetap{display:block;font-size:14px}.nf{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px}.nf label{margin-top:0}.nf .hint{overflow-wrap:anywhere}
 .nr{display:grid;grid-template-columns:1fr 78px;gap:0 10px;align-items:center;margin-top:8px}.nr label{grid-column:1/-1}
 .sub{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:40px;padding:0 13px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}.seg [aria-pressed=true]{border-color:var(--mar2)}
@@ -135,7 +135,8 @@ textarea.one{field-sizing:content;resize:none;overflow:hidden}
       <input type="file" id="lfile" accept="image/png,image/jpeg,image/webp" multiple hidden>
       <p class="hint" id="logohint"></p>
       <div class="nr"><label for="lsize">Ukuran semua logo (%)</label><input type="range" id="lsize" min="30" max="200" step="1"><input type="number" id="lsizen" min="30" max="200" step="1" aria-label="Ukuran semua logo, angka"></div>
-      <div id="platebox"><h3>Bentuk kotak logo</h3><div class="seg" id="shape"><button type="button" data-s="capsule">Kapsul</button><button type="button" data-s="rect">Rectangle</button><button type="button" data-s="squircle">Squircle</button></div>
+      <h3>Susunan logo</h3><div class="seg" id="tata"><button type="button" data-s="tengah">Di tengah</button><button type="button" data-s="pojok">Kiri dan kanan</button></div>
+      <div id="platebox"><h3>Bentuk kotak logo</h3><div class="seg" id="shape"><button type="button" data-s="capsule">Kapsul</button><button type="button" data-s="rect">Rectangle</button><button type="button" data-s="squircle">Squircle</button><button type="button" data-s="none">Tanpa kotak</button></div>
       <div id="roundbox"><label for="round" style="margin-top:12px">Lengkung sudut rectangle</label><input type="range" id="round" min="0" max="100" step="5"></div></div></details></section>
     <section id="slotsec"><details open><summary>QR Scan Me</summary><div id="slots"></div>
       <div id="scanbox"><h3>Posisi Scan Me</h3><div class="row"><button class="btn" id="scanside">Pindah ke kiri</button><button class="btn" id="scanreset">Posisi awal</button></div><p class="hint">Bisa juga digeser langsung di sertifikat, atau dengan tombol panah.</p></div></details><input type="file" id="sfile" accept="image/png,image/jpeg,image/webp" hidden></section>
@@ -185,8 +186,8 @@ function medsos(g,{x,y,isi,z=1},warna,lambang){isi.forEach((k,i)=>{g.save();g.tr
 const PIAGAM={judul:{y:741,s:304,ls:12.5,w:4100},nomor:{y:881},pemberi:{y:997}};
 const TPL={
   online:{id:"online",W:4750,H:3359,out:3750/4750,bgp:1,over:rangka,pojok:1,
-    /* scan = kotak Scan Me, pita = letak pita medsos, sudut = tempat logo kiri dan kanan */
-    scan:[4004,2054,406,506,48],pita:[3249,110],sudut:{l:{x:124,y:300},r:{x:4584,y:331}},foot:{band:"#a5d3d3",icon:"#015060",glyph:"#ffffff",pita:0},
+    /* scan = kotak Scan Me, pita = letak pita medsos, pojok = logo bawaannya di kiri dan kanan atas */
+    scan:[4004,2054,406,506,48],pita:[3249,110],foot:{band:"#a5d3d3",icon:"#015060",glyph:"#ffffff",pita:0},
     kata:{semua:"kedua dokumen",piagam:"piagam",paket:"Unduh kedua dokumen sekaligus.",hal:2},
     logos:[],
     docs:[
@@ -198,18 +199,19 @@ const TPL={
     {k:"scan",l:"QR Scan Me (info juknis)",x:4042,y:2182,w:338,h:338},
     {k:"ikon1",isi:MEDSOS,z:1.18,x:1065.5,y:3264,w:500,h:92,need:"sosmed1"},
     {k:"ikon2",isi:["ig"],z:1.18,x:3118.8,y:3264,w:80,h:92,need:"sosmed2"}],
+    /* tetap = selalu tampil dan isinya tidak bisa diubah, hanya gayanya. Yang bernilai sama diatur gayanya bersama */
     fields:[
     {k:"judul",per:1,l:"Judul",v:"SERTIFIKAT",x:2375,y:670,w:4100,s:397.5,f:POP,b:700,c:TOSKA,n:1},
     {k:"nomor",l:"Nomor dokumen pertama",v:"No. 877/POSI/KSM/XII/2026",x:2375,y:830,w:3000,s:67.6,f:POP,b:400,c:TOSKA,n:1},
     {k:"pemberi",l:"Pemberi penghargaan",v:"*Pusat Olimpiade Sains Indonesia (POSI)* memberikan penghargaan kepada:",x:2375,y:958.5,w:3300,s:67.7,f:POP,b:400,c:TOSKA,n:1},
-    {k:"lnama",l:"Label nama",v:"Nama:",x:2375,y:1038,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
-    {k:"lsekolah",l:"Label asal sekolah",v:"Asal Sekolah/Instansi:",x:2375,y:1203,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
-    {k:"lprov",l:"Label provinsi",v:"Provinsi:",x:2375,y:1369,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
-    {k:"lbidang",l:"Label bidang",v:"Bidang:",x:2375,y:1547,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
-    {k:"ljenjang",l:"Label jenjang",v:"Jenjang:",x:2375,y:1705,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
-    {k:"nilai",per:1,l:"Label nilai",v:"Nilai:",x:2375,y:1876,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
-    {k:"atas",per:1,l:"Kalimat partisipasi",v:"atas partisipasinya sebagai",x:2375,y:2074,w:2400,s:56.4,f:POP,b:400,c:TOSKA,n:1},
-    {k:"sebagai",per:1,sebaris:"atas",l:"Sebagai (sebaris dengan kalimat partisipasi)",v:"PESERTA",x:2375,y:2073,w:2600,s:84,ls:10.4,f:POP,b:700,c:"#ff1303",st:["#fff",12],n:1},
+    {k:"lnama",tetap:"label",l:"Label nama",v:"Nama:",x:2375,y:1038,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
+    {k:"lsekolah",tetap:"label",l:"Label asal sekolah",v:"Asal Sekolah/Instansi:",x:2375,y:1203,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
+    {k:"lprov",tetap:"label",l:"Label provinsi",v:"Provinsi:",x:2375,y:1369,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
+    {k:"lbidang",tetap:"label",l:"Label bidang",v:"Bidang:",x:2375,y:1547,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
+    {k:"ljenjang",tetap:"label",l:"Label jenjang",v:"Jenjang:",x:2375,y:1705,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
+    {k:"nilai",tetap:"label",per:1,l:"Label nilai",v:"Nilai:",x:2375,y:1876,w:1600,s:45.3,f:POP,b:400,c:TOSKA,n:1},
+    {k:"atas",tetap:"atas",per:1,l:"Kalimat partisipasi",v:"atas partisipasinya sebagai",x:2375,y:2074,w:2400,s:56.4,f:POP,b:400,c:TOSKA,n:1},
+    {k:"sebagai",tetap:"sebagai",per:1,sebaris:"atas",l:"Tulisan PESERTA",v:"PESERTA",x:2375,y:2073,w:2600,s:84,ls:10.4,f:POP,b:700,c:"#ff1303",st:["#fff",12],n:1},
     {k:"event",l:"Nama event",v:"KOMPETISI SAINS MADRASAH 2026",x:2375,y:2239,w:3150,s:152.3,f:"Lora,serif",b:700,c:TOSKA,n:1},
     {k:"tingkat",row:1,lh0:1.348,l:"Baris 1 di bawah nama event",v:"Siswa Jenjang MI/SD, MTs/SMP, MA/SMA/SMK, Mahasiswa dan Guru",x:2375,y:2325,w:2900,s:56.4,f:POP,b:700,c:TOSKA,n:1},
     {k:"lokasi",row:1,lh0:1.348,l:"Baris 2 di bawah nama event",v:"yang dilaksanakan secara *daring* pada *20 Desember 2026*",x:2375,y:2401,w:2900,s:56.4,f:POP,b:400,c:TOSKA,n:1},
@@ -309,7 +311,7 @@ const st={};
 let lama=false;const isiLama=t=>lama&&t==="offline";
 /* Template Online diganti (tl:2). Dari contoh tampilan yang dulu hanya nomor dan tanggal yang sudah diubah yang dibawa */
 function versiBaru(t,o){if(t!=="online"||o.tl===2)return o;const q=o.shared||{},n={};if(str(q.nomor)&&q.nomor!=="Nomor: 001/ONLINE/XII/2026")n.nomor=q.nomor;if(str(q.tanggal)&&q.tanggal!=="Medan, 23 Desember 2026")n.tanggal=q.tanggal;if(q.file)n.file=q.file;return{shared:n,resep:o.resep}}
-const STANDAR={offline:["judul","pemberi","atas","sebagai","scan","sosmed1","sosmed2","legal"],online:["judul","pemberi","lnama","lsekolah","lprov","lbidang","ljenjang","nilai","atas","sebagai","scan","sosmed1","sosmed2","legal"]};
+const STANDAR={offline:["judul","pemberi","atas","sebagai","scan","sosmed1","sosmed2","legal"],online:["judul","pemberi","scan","sosmed1","sosmed2","legal"]};
 function build(saved){
   lama=!!saved.st&&saved.v!==2;
   /* draf lama yang masih berisi teks contoh ikut dikosongkan. Desain yang sudah disimpan tidak disentuh */
@@ -317,7 +319,7 @@ function build(saved){
 for(const t in TPL){
   const T=TPL[t],o=versiBaru(t,(saved.st||{})[t]||{}),y=o.style||{},lm=lama&&t==="offline";
   const S=st[t]=st[t]||{def:{main:null,p:null},sdef:{},small:{}};Object.assign(S,{shared:{},docs:{},sig:[],doc:T.docs.some(d=>d.k===o.doc)?o.doc:T.docs[0].k,bg:{main:null,p:null},slot:{},
-    style:{font:FONTS.some(f=>f[0]===y.font)?y.font:""},sty:{},logos:[],plate:{shape:"capsule",round:20},sisi:{},foot:{...T.foot},resep:{main:null,p:null}});
+    style:{font:FONTS.some(f=>f[0]===y.font)?y.font:""},sty:{},logos:[],plate:{shape:T.pojok?"none":"capsule",round:20},sisi:{},foot:{...T.foot},resep:{main:null,p:null}});
   const isHex=c=>/^#[0-9a-f]{6}$/i.test(c),num=(a,b)=>v=>typeof v==="number"&&v>=a&&v<=b,yn=v=>typeof v==="boolean",of=(...a)=>v=>a.includes(v);
   const TY={ff:v=>str(v)&&!!famOf(v),w:num(100,1000),it:of("","italic","oblique"),ul:yn,sk:yn,sz:num(.2,4),ls:num(-200,1000),ws:num(-300,2000),lh:num(.6,4),kern:yn,al:of("left","center","right","justify"),tc:of("","upper","lower","cap"),sm:yn,bs:num(-100,100),cr:num(-180,180),vt:yn,wd:num(50,150)};
   for(const k in o.sty||{}){const a=o.sty[k]||{},b=S.sty[k]={};if(isHex(a.c1))b.c1=a.c1;if(a.c2===null||isHex(a.c2))b.c2=a.c2;if(typeof a.so==="boolean")b.so=a.so;if(isHex(a.sc))b.sc=a.sc;if(a.sw>0&&a.sw<=200)b.sw=+a.sw;if(["miter","round","soft"].includes(a.r))b.r=a.r;for(const p in TY)if(TY[p](a[p]))b[p]=a[p]}
@@ -325,7 +327,7 @@ for(const t in TPL){
   if(T.logos)S.logos=Array.isArray(o.logos)?o.logos.filter(id=>str(id)&&(!/^logo[123]$/.test(id)||(((saved.files||{})[t]||{}).slot||{})[id])):[];
   for(const k in T.foot){const v=(o.foot||{})[k];if(k==="pita"?v===1:isHex(v))S.foot[k]=v}
   for(const id of S.logos)if((o.sisi||{})[id]==="l")S.sisi[id]="l";
-  if(o.plate){if(["capsule","rect","squircle"].includes(o.plate.shape))S.plate.shape=o.plate.shape;if(o.plate.round>=0&&o.plate.round<=100)S.plate.round=+o.plate.round;if(o.plate.size>=.3&&o.plate.size<=2)S.plate.size=+o.plate.size}
+  if(o.plate){if(["capsule","rect","squircle","none"].includes(o.plate.shape))S.plate.shape=o.plate.shape;if(["tengah","pojok"].includes(o.plate.tata))S.plate.tata=o.plate.tata;if(o.plate.round>=0&&o.plate.round<=100)S.plate.round=+o.plate.round;if(o.plate.size>=.3&&o.plate.size<=2)S.plate.size=+o.plate.size}
   for(const f of T.fields)if(!f.per)S.shared[f.k]=o.shared&&str(o.shared[f.k])?o.shared[f.k]:lm?f.v:"";
   if(o.shared&&str(o.shared.file)&&o.shared.file)S.shared.file=o.shared.file.slice(0,80);
   for(const d of T.docs){const p=o.docs&&o.docs[d.k]||{},v=S.docs[d.k]={};for(const f of T.fields)if(f.per)v[f.k]=str(p[f.k])?p[f.k]:lm?first(f,d):""}
@@ -343,7 +345,7 @@ for(const t in TPL){
 function first(f,d){return f.k in d.v?d.v[f.k]:f.v}
 /* isi desain tanpa posisi menu. local = gambar baru yang belum ada di Drive */
 const usedIds=t=>[...st[t].sig.map(p=>p.id),...st[t].logos,...TPL[t].imgs.filter(o=>o.l).map(o=>o.k)];
-function data(){const o={},files={};for(const t in st){const S=st[t],{shared,docs,sig,style,scan,sty,logos,plate}=S;o[t]={shared,docs,sig,style,scan,sty,logos,plate};if(Object.keys(TPL[t].foot).some(k=>S.foot[k]!==TPL[t].foot[k]))o[t].foot={...S.foot};if(TPL[t].pojok){o[t].tl=2;o[t].sisi=S.sisi}if(S.resep.main||S.resep.p)o[t].resep=S.resep;
+function data(){const o={},files={};for(const t in st){const S=st[t],{shared,docs,sig,style,scan,sty,logos,plate}=S;o[t]={shared,docs,sig,style,scan,sty,logos,plate};if(Object.keys(TPL[t].foot).some(k=>S.foot[k]!==TPL[t].foot[k]))o[t].foot={...S.foot};if(TPL[t].pojok)o[t].tl=2;if(TPL[t].pojok||Object.keys(S.sisi).length)o[t].sisi=S.sisi;if(S.resep.main||S.resep.p)o[t].resep=S.resep;
   const F=files[t]={bg:{},slot:{}},ref=x=>x.fid?{fid:x.fid,...(x.name?{name:x.name}:{})}:x.none?{none:1}:{local:1};
   for(const g of["main","p"])if(S.bg[g])F.bg[g]=ref(S.bg[g]);
   for(const k of usedIds(t))if(S.slot[k])F.slot[k]=ref(S.slot[k])}return{v:lama?1:2,st:o,files}}
@@ -359,7 +361,7 @@ function save(){if(gone)return;const v=data();v.tab=tab;v.meta=meta;if(pend)v.lo
 function utuh(v){if(!v.meta||!v.meta.h||!v.st)return false;const {tab:_,meta:m,local,...x}=JSON.parse(JSON.stringify(v));for(const t in x.st)delete x.st[t].doc;return!local&&sidik(x)===m.h}
 /* Nomor berurut: angka pertama pada nomor dokumen pertama ditambah sesuai urutan */
 function nomor(t,d){const i=TPL[t].docs.findIndex(x=>x.k===d);return st[t].shared.nomor.replace(/\d+/,n=>String(+n+i).padStart(n.length,"0"))}
-function value(t,d,f){return f.val!==undefined?f.val:f.per?st[t].docs[d][f.k]:f.k==="nomor"&&TPL[t].docs.length>1?nomor(t,d):st[t].shared[f.k]}
+function value(t,d,f){return f.val!==undefined?f.val:f.tetap?first(f,TPL[t].docs.find(x=>x.k===d)):f.per?st[t].docs[d][f.k]:f.k==="nomor"&&TPL[t].docs.length>1?nomor(t,d):st[t].shared[f.k]}
 let caps={};
 function capOf(f,b){const k=b+f;if(!caps[k]){ask(`${b} 40px ${f}`);const g=document.createElement("canvas").getContext("2d");g.font=`${b} 1000px ${f}`;caps[k]=g.measureText("E").actualBoundingBoxAscent/1000||.7}return caps[k]}
 /* Gaya tiap teks (warna, gradasi, stroke), sama untuk semua dokumen. so = stroke nyala, sc/sw/r = warna, tebal, sudut. */
@@ -431,18 +433,20 @@ function trim(img){let b=trims.get(img);if(b)return b;const k=Math.min(1,400/Mat
   if(x1<0){x0=y0=0;x1=w-1;y1=h-1}
   b={x:Math.max(0,x0-1)/k,y:Math.max(0,y0-1)/k};b.w=Math.min(img.width,(x1+2)/k)-b.x;b.h=Math.min(img.height,(y1+2)/k)-b.y;trims.set(img,b);return b}
 /* Logo berjajar di tengah. Jumlah bebas: makin banyak makin kecil, lalu pindah ke beberapa baris bila itu membuatnya lebih besar. */
-/* Online: logo tanpa kotak putih, berjajar dari sudut kiri atau kanan atas ke arah tengah */
+/* susunan logo: di tengah, atau di kiri dan kanan atas */
+const SUDUT={l:{x:124,y:300},r:{x:4584,y:331}},diPojok=t=>(st[t].plate.tata||(TPL[t].pojok?"pojok":"tengah"))==="pojok";
+/* Kiri dan kanan: logo tanpa kotak putih, berjajar dari sudut kiri atau kanan atas ke arah tengah */
 function logoPojok(T,S,L){const items=[],z=S.plate.size||1;
   for(const sisi of["l","r"]){const B=L.filter(l=>(S.sisi[l.id]||"r")===sisi).map(l=>{const b=trim(l.img),a=b.w/b.h,h=Math.min(228,620/a)*z;return{...l,b,a,h,w:h*a}});if(!B.length)continue;
-    const jarak=60*z,total=B.reduce((n,l)=>n+l.w,0)+jarak*(B.length-1),k=Math.min(1,(B.length===L.length?4460:2150)/total),{x:x0,y:cy}=T.sudut[sisi],tinggi=Math.max(...B.map(l=>l.h))*k,y=Math.max(cy,45+tinggi/2);
+    const jarak=60*z,total=B.reduce((n,l)=>n+l.w,0)+jarak*(B.length-1),k=Math.min(1,(B.length===L.length?4460:2150)/total),{x:x0,y:cy}=SUDUT[sisi],tinggi=Math.max(...B.map(l=>l.h))*k,y=Math.max(cy,45+tinggi/2);
     let x=sisi==="l"?x0:x0-total*k;for(const l of B){items.push({...l,x,y:y-l.h*k/2,w:l.w*k,h:l.h*k});x+=(l.w+jarak)*k}}
   return{plate:null,items}}
 function logoLayout(t){
-  const T=TPL[t],S=st[t],L=S.logos.map(id=>({id,img:slotImg(t,id)})).filter(l=>l.img);if(!L.length)return{plate:null,items:[]};if(T.pojok)return logoPojok(T,S,L);
+  const T=TPL[t],S=st[t],L=S.logos.map(id=>({id,img:slotImg(t,id)})).filter(l=>l.img);if(!L.length)return{plate:null,items:[]};if(diPojok(t))return logoPojok(T,S,L);
   for(const l of L){l.b=trim(l.img);l.a=l.b.w/l.b.h;l.r=Math.min(1,3/l.a)} /* logo sangat lebar dibuat lebih pendek */
   const maxW=4040,cx=T.W/2,z=S.plate.size||1,semua=[];let best=null;
   for(let rows=1;rows<=Math.min(12,L.length);rows++){
-    const H=rows>1?380:293,y0=rows>1?66:100,gapY=rows>1?Math.max(8,34-rows*4):0,h0=rows>1?(H-52-gapY*(rows-1))/rows:210,gap=h0*.2,wd=l=>l.a*h0*l.r;
+    const H=rows>1?(T.pojok?320:380):293,y0=T.pojok?(rows>1?45:70):rows>1?66:100,gapY=rows>1?Math.max(8,34-rows*4):0,h0=rows>1?(H-52-gapY*(rows-1))/rows:210,gap=h0*.2,wd=l=>l.a*h0*l.r;
     /* bagi rata menurut lebar, dan tiap baris paling sedikit satu logo */
     const total=L.reduce((a,l)=>a+wd(l)+gap,0),R0=Array.from({length:rows},()=>[]);let acc=0,ri=0;
     L.forEach((l,i)=>{const mid=acc+(wd(l)+gap)/2;while(ri<rows-1&&R0[ri].length&&(mid>total*(ri+1)/rows||L.length-i<=rows-1-ri))ri++;R0[ri].push(l);acc+=wd(l)+gap});
@@ -533,7 +537,7 @@ function paint(c,t,d,k,edit){
   const img=W*k<=1600&&small(t,d)||bgOf(t,d),pandu=edit&&panduan(),has=n=>!!slotImg(t,n)||!!edit&&n==="scan"&&!st[t].slot.scan&&(isiLama(t)||pandu||!!st[t].shared.scan.trim());
   if(tanpaLatar);else if(img)cover(g,img,W,H);else{g.fillStyle="#fff";g.fillRect(0,0,W,H)}
   const ada=(...a)=>isiLama(t)||a.some(n=>st[t].shared[n].trim());
-  if(T.over)T.over(g,k,has,st[t].scan,T.logos?logoLayout(t).plate:null,st[t].plate.shape,st[t].plate.round,st[t].foot,ada("sosmed1","sosmed2")&&st[t].foot.pita!==0,ada("legal")&&!!st[t].foot.legal,T);
+  if(T.over)T.over(g,k,has,st[t].scan,T.logos&&st[t].plate.shape!=="none"?logoLayout(t).plate:null,st[t].plate.shape,st[t].plate.round,st[t].foot,ada("sosmed1","sosmed2")&&st[t].foot.pita!==0,ada("legal")&&!!st[t].foot.legal,T);
   for(const o of images(t)){if(o.logo){const {b,img:m}=o.logo;g.drawImage(m,b.x,b.y,b.w,b.h,o.x,o.y,o.w,o.h);continue}if(o.isi){if(st[t].shared[o.need].trim())medsos(g,o,st[t].foot.icon,st[t].foot.glyph);continue}const i=slotImg(t,o.k);if(i)contain(g,i,o);
     else if(edit&&(o.sig||o.k==="scan"&&has("scan")))hole(g,o.x,o.y,o.w,o.h,o.sig?["Klik untuk","isi QR / ttd"]:["Klik untuk","isi QR"],o.w*.122)}
   if(pandu&&T.logos&&!st[t].logos.length)for(const b of kotakLogo(t))hole(g,b.x,b.y,b.w,b.h,b.sisi?["Klik untuk","tambah logo"]:["Klik untuk tambah logo"],b.sisi?56:72);
@@ -553,7 +557,7 @@ const panduan=()=>$("pandu").checked;
 /* tempat gambar yang belum diisi, hanya terlihat di editor */
 const kotakBg=t=>TPL[t].pojok?{x:420,y:1400,w:1300,h:330}:BGBOX,BGBOX={x:1625,y:1180,w:1500,h:360},LOGOBOX={x:1765,y:100,w:1220,h:293};
 /* kotak petunjuk logo. Online: satu di tiap sudut atas */
-const kotakLogo=t=>TPL[t].pojok?[{x:124,y:186,w:620,h:228,sisi:"l"},{x:3964,y:217,w:620,h:228,sisi:"r"}]:[LOGOBOX];
+const kotakLogo=t=>diPojok(t)?[{x:124,y:186,w:620,h:228,sisi:"l"},{x:3964,y:217,w:620,h:228,sisi:"r"}]:[TPL[t].pojok?{...LOGOBOX,y:70}:LOGOBOX];
 function hole(g,x,y,w,h,lines,s){
   g.save();g.fillStyle="rgba(255,255,255,.75)";g.fillRect(x,y,w,h);g.setLineDash([24,16]);g.lineWidth=6;g.strokeStyle=MAR;g.strokeRect(x,y,w,h);
   g.fillStyle=MAR;g.font=`700 ${s}px ${POP}`;g.textAlign="center";lines.forEach((l,i)=>g.fillText(l,x+w/2,y+h/2+s*((i-(lines.length-1)/2)*1.35+.35)));g.restore()}
@@ -613,7 +617,7 @@ function styleBox(f){
   const t=tab,all=!f,F=f||{k:"*",s:67.6,c:BLK,f:POP,b:400},box=document.createElement("details"),sum=document.createElement("summary"),sw=document.createElement("i"),body=document.createElement("div"),
     mk=(tag,p={},...ch)=>{const e=Object.assign(document.createElement(tag),p);e.append(...ch);return e};
   box.className="sty";box.dataset.sty=F.k;sum.append(sw,all?"Atur semua teks":"Gaya teks");box.append(sum,body);
-  const keys=()=>all?styFields(t):[f];
+  const keys=()=>all?styFields(t):f.grup||[f];
   /* nilai sekarang. Untuk semua teks, nilai yang berbeda-beda menjadi undefined */
   const get=()=>{if(!all)return styOf(t,f);const a=keys().map(x=>styOf(t,x)),o={};for(const k in a[0])if(a.every(y=>y[k]===a[0][k]))o[k]=a[0][k];return o};
   const set=p=>{const S=st[t],n={...S.sty};for(const x of keys()){const c=n[x.k]={...n[x.k],...p};
@@ -670,7 +674,7 @@ function styleBox(f){
       sub("Rotasi, vertikal, dan variable font",num("Character Rotation (derajat)","cr",-180,180,1),line(chk("Vertical Text",vt)),
         num("Variable Font: tebal","w",100,1000,1,{mid:400,up:(y,r,n)=>{const F0=y.ff&&famOf(y.ff);r.disabled=n.disabled=!(F0&&F0.v);if(F0&&F0.v){r.min=F0.w[0];r.max=F0.w[1];r.value=y.w===undefined?400:y.w}}}),
         num("Variable Font: lebar (%)","wd",50,150,12.5,{mid:100,up:(y,r,n)=>{const F0=y.ff&&famOf(y.ff);r.disabled=n.disabled=!(F0&&F0.wd);if(F0&&F0.wd){r.min=Math.max(50,F0.wd[0]);r.max=Math.min(150,F0.wd[1]);r.value=y.wd===undefined?100:y.wd}}}),vn));
-    if(!all){const rs=mk("button",{type:"button",className:"btn",textContent:"Kembalikan teks ini",onclick:()=>{const S=st[t],old=[S.sty,S.style.font],n={...S.sty};delete n[f.k];S.sty=n;if(f.k==="judul")S.style.font="";restyle();msg("Gaya teks ini kembali ke awal.",()=>{[S.sty,S.style.font]=old;restyle()})}});rs.style.marginTop="12px";
+    if(!all){const rs=mk("button",{type:"button",className:"btn",textContent:"Kembalikan teks ini",onclick:()=>{const S=st[t],old=[S.sty,S.style.font],n={...S.sty};for(const x of keys())delete n[x.k];S.sty=n;if(f.k==="judul")S.style.font="";restyle();msg("Gaya teks ini kembali ke awal.",()=>{[S.sty,S.style.font]=old;restyle()})}});rs.style.marginTop="12px";
       ups.push(()=>rs.disabled=!Object.keys(st[t].sty[f.k]||{}).length&&!(f.k==="judul"&&st[t].style.font));body.append(rs)}
     paint=()=>{const y=get();for(const u of ups)u(y)};
   }
@@ -697,16 +701,18 @@ function logos(){
   $("logos").replaceChildren(...S.logos.map((id,i)=>{const row=document.createElement("div"),img=slotImg(t,id),th=document.createElement(img?"img":"i"),n=document.createElement("span"),swap=j=>{[S.logos[i],S.logos[j]]=[S.logos[j],S.logos[i]];refresh()},
       l=mkBtn("‹","Geser logo "+(i+1)+" ke kiri",()=>swap(i-1)),r=mkBtn("›","Geser logo "+(i+1)+" ke kanan",()=>swap(i+1));
     row.className="slot";if(img){th.src=img.src;th.alt=""}n.textContent=img?i+1:i+1+" (kosong)";l.className=r.className="btn ic";l.disabled=!i;r.disabled=i===S.logos.length-1;
-    row.append(th,n,l,r,...(TPL[t].pojok?[mkBtn(S.sisi[id]==="l"?"Kiri":"Kanan","Pindahkan logo "+(i+1)+" ke "+(S.sisi[id]==="l"?"kanan":"kiri"),()=>{if(S.sisi[id]==="l")delete S.sisi[id];else S.sisi[id]="l";refresh()})]:[]),mkBtn(img?"Ganti":"Isi",(img?"Ganti":"Isi")+" logo "+(i+1),()=>pickSlot(id)),mkBtn("Hapus","Hapus logo "+(i+1),()=>{const old=[...S.logos];S.logos.splice(i,1);refresh();msg("Logo dihapus.",()=>{S.logos=old;refresh()})}));return row}));
-  $("logoreset").disabled=!S.logos.length;$("platebox").hidden=!!TPL[t].pojok;$("logohint").textContent=TPL[t].pojok?"Logo pertama masuk ke kiri atas, berikutnya ke kanan atas. Klik Kiri atau Kanan untuk memindahkannya.":"Bisa pilih beberapa gambar sekaligus. Jumlahnya bebas, ukurannya menyesuaikan dan selalu di tengah.";
+    row.append(th,n,l,r,...(diPojok(t)?[mkBtn(S.sisi[id]==="l"?"Kiri":"Kanan","Pindahkan logo "+(i+1)+" ke "+(S.sisi[id]==="l"?"kanan":"kiri"),()=>{if(S.sisi[id]==="l")delete S.sisi[id];else S.sisi[id]="l";refresh()})]:[]),mkBtn(img?"Ganti":"Isi",(img?"Ganti":"Isi")+" logo "+(i+1),()=>pickSlot(id)),mkBtn("Hapus","Hapus logo "+(i+1),()=>{const old=[...S.logos];S.logos.splice(i,1);refresh();msg("Logo dihapus.",()=>{S.logos=old;refresh()})}));return row}));
+  $("logoreset").disabled=!S.logos.length;for(const b of $("tata").children)b.setAttribute("aria-pressed",(b.dataset.s==="pojok")===diPojok(t));$("platebox").hidden=diPojok(t);$("logohint").textContent=diPojok(t)?"Logo pertama masuk ke kiri atas, berikutnya ke kanan atas. Klik Kiri atau Kanan untuk memindahkannya.":"Bisa pilih beberapa gambar sekaligus. Jumlahnya bebas, ukurannya menyesuaikan dan selalu di tengah.";
   for(const b of $("shape").children)b.setAttribute("aria-pressed",b.dataset.s===S.plate.shape);$("round").value=S.plate.round;ukuranUi();$("roundbox").hidden=S.plate.shape!=="rect"}
 const ukuranUi=()=>{const v=Math.round((st[tab].plate.size||1)*100);$("lsize").value=v;$("lsizen").value=v};
 const ukuranLogo=v=>{if(v===""||!isFinite(v))return ukuranUi();const p=st[tab].plate,z=Math.min(200,Math.max(30,Math.round(+v)))/100;if(z===1)delete p.size;else p.size=z;ukuranUi();save();spots();draw()};
 $("lsize").oninput=()=>ukuranLogo($("lsize").value);$("lsizen").onchange=()=>ukuranLogo($("lsizen").value);
 let sisiBaru;$("logoadd").onclick=()=>{sisiBaru=undefined;$("lfile").click()};
 $("lfile").onchange=async e=>{const t=tab,fs=[...e.target.files];e.target.value="";let n=0;
-  for(const f of fs){const id="logo"+Date.now()+"x"+n++;if(await setSlot(t,id,f)){const S=st[t];if(TPL[t].pojok&&(n===1&&sisiBaru?sisiBaru==="l":!S.logos.some(x=>S.sisi[x]==="l")))S.sisi[id]="l";S.logos.push(id)}}refresh()};
+  for(const f of fs){const id="logo"+Date.now()+"x"+n++;if(await setSlot(t,id,f)){const S=st[t];if(diPojok(t)&&(n===1&&sisiBaru?sisiBaru==="l":!S.logos.some(x=>S.sisi[x]==="l")))S.sisi[id]="l";S.logos.push(id)}}refresh()};
 $("logoreset").onclick=()=>{const S=st[tab],old=S.logos;S.logos=[];refresh();msg("Semua logo dihapus.",()=>{S.logos=old;refresh()})};
+$("tata").onclick=e=>{const v=e.target.dataset.s;if(!v)return;const S=st[tab];if(v===(TPL[tab].pojok?"pojok":"tengah"))delete S.plate.tata;else S.plate.tata=v;
+  if(v==="pojok"&&S.logos.length&&!S.logos.some(x=>S.sisi[x]==="l"))S.sisi[S.logos[0]]="l";refresh()};
 $("shape").onclick=e=>{const v=e.target.dataset.s;if(v){st[tab].plate.shape=v;refresh()}};
 $("round").oninput=()=>{st[tab].plate.round=+$("round").value;save();draw()};
 /* daftar penanda tangan */
@@ -738,7 +744,8 @@ function spots(){
     const ln=value(t,st[t].doc,f).trim().split("\n"),x0=f.al0==="left"?f.x:f.x-(f.pw||f.w)/2,step=f.step||f.s*(f.lhx||1.45);
     let w=f.pw||f.w,h=f.n>1?f.n*f.s*1.45:f.s*1.35+(ln.length-1)*step,x=x0,y=f.y-f.s*.35-h/2+(f.down?(ln.length-1)*step/2:0);
     if(f.vt){w=Math.min(w,f.s*1.4*ln.length);h=Math.min(f.w,Math.max(...ln.map(l=>l.length))*f.s*1.08);x=f.al==="left"?x0:f.al==="right"?x0+f.pw-w:x0+(f.pw-w)/2;y=Math.max(40,Math.min(H-h-40,f.y-f.s*.35-h/2))}
-    const b=spot(x,y,w,h,"Ubah "+f.l.toLowerCase(),()=>{const i=$("f-"+f.k);i.closest("details").open=true;i.focus();i.select()},"");
+    const b=spot(x,y,w,h,"Ubah "+f.l.toLowerCase(),()=>{if(f.tetap){const d=document.querySelector(`[data-tetap="${f.tetap}"]`);d.closest("details").open=true;const y=d.querySelector(".sty");y.open=true;y.querySelector("summary").focus();d.scrollIntoView({block:"nearest"});msg("Teks ini tetap. Yang bisa diatur hanya warna dan gayanya.");return}
+      const i=$("f-"+f.k);i.closest("details").open=true;i.focus();i.select()},"");if(f.tetap)b.title="Teks tetap, klik untuk mengatur gayanya";
     if(f.top&&!f.vt)b.style.top=(f.y-f.s*1.05)/H*100+"%";if(f.img==="scan")b.style.pointerEvents="none";b.dataset.k=f.k;return b}));
 }
 /* geseran untuk memindahkan kotak SCAN ME ke sisi seberang */
@@ -769,14 +776,16 @@ $("sigtidy").onclick=()=>{tidy(st[tab]);refresh()};
 function form(){
   const open=[...$("form").querySelectorAll(".sty[open]")].map(x=>x.dataset.sty);
   const t=tab,T=TPL[t],S=st[t],many=T.docs.length>1,h=x=>{const e=document.createElement("h3");e.textContent=x;return e},
-    own=T.fields.filter(f=>f.per).map(f=>input(f,S.docs[S.doc][f.k],v=>S.docs[S.doc][f.k]=v)),
-    all=T.fields.filter(f=>!f.per).map(f=>{const d=input(f,S.shared[f.k],v=>S.shared[f.k]=v);if(many&&f.k==="nomor"){const p=document.createElement("p");p.className="hint";p.style.marginTop="5px";p.textContent="Diisi sekali. Dokumen berikutnya otomatis bertambah satu.";d.append(p)}return d});
-  $("form").replaceChildren(...(many?[h("Khusus "+T.docs.find(d=>d.k===S.doc).l),...own,h("Sama di "+T.kata.semua)]:own),...all);
+    own=T.fields.filter(f=>f.per&&!f.tetap).map(f=>input(f,S.docs[S.doc][f.k],v=>S.docs[S.doc][f.k]=v)),
+    all=T.fields.filter(f=>!f.per&&!f.tetap).map(f=>{const d=input(f,S.shared[f.k],v=>S.shared[f.k]=v);if(many&&f.k==="nomor"){const p=document.createElement("p");p.className="hint";p.style.marginTop="5px";p.textContent="Diisi sekali. Dokumen berikutnya otomatis bertambah satu.";d.append(p)}return d});
+  const kunciT=[...new Set(T.fields.map(f=>f.tetap).filter(Boolean))],tetap=!kunciT.length?[]:[h("Teks tetap"),el("p",{className:"hint",textContent:"Selalu tampil dan isinya terkunci. Warna dan gaya teksnya tetap bisa diatur."}),
+    ...kunciT.map(k=>{const g=T.fields.filter(f=>f.tetap===k),d=el("div",{className:"f"},el("b",{className:"tetap",textContent:k==="label"?"Label data peserta":g[0].l}),styleBox({...g[0],grup:g}));d.dataset.tetap=k;return d})];
+  $("form").replaceChildren(...(many?[h("Khusus "+T.docs.find(d=>d.k===S.doc).l),...own,h("Sama di "+T.kata.semua)]:own),...all,...tetap);
   $("form").querySelectorAll(".sty").forEach(x=>x.open=open.includes(x.dataset.sty));
 }
 function fontUi(){const n=styOf(tab,TPL[tab].fields[0]).ff;for(const b of $("fonts").children)b.setAttribute("aria-pressed",b.dataset.n===n)}
 function styleUi(){
-  $("tariksec").hidden=!TPL[tab].sig;$("standarinfo").textContent="Mengisi judul, kalimat, "+(TPL[tab].pojok?"label nama dan sekolah, ":"")+"media sosial, dan legalitas POSI di kolom yang masih kosong.";
+  $("tariksec").hidden=!TPL[tab].sig;$("standarinfo").textContent="Mengisi judul, kalimat, "+"media sosial, dan legalitas POSI di kolom yang masih kosong.";
   footUi();
   const t=tab,S=st[t],y=S.style,j=TPL[t].fields[0],base=j.f===POP?"Poppins":"";$("allsty").replaceChildren(styleBox(null));
   $("fonts").replaceChildren(...FONTS.map(([n,f,b])=>{const e=document.createElement("button");e.type="button";e.textContent="Sertifikat";const nm=document.createElement("small");nm.textContent=n;e.append(nm);e.setAttribute("aria-label",n);e.style.fontFamily=f;e.style.fontWeight=b;

@@ -18,7 +18,7 @@ button,.hb{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer
 :is(button,a,.meja):focus-visible{outline:3px solid var(--mar2);outline-offset:-3px}
 header{grid-column:1/-1;background:linear-gradient(110deg,#0c1533,#1a2a5e 70%,#5c1a45);color:#fff;display:flex;align-items:center;gap:20px;padding:12px 24px}
 header img{height:44px;width:auto}
-header div{flex:1}
+header div{flex:1;min-width:0}
 h1{font-size:22px;line-height:1.2;margin:0}
 header p{margin:2px 0 0;font-size:13px;color:#cfd6f2}
 .hb{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;white-space:nowrap}
@@ -89,6 +89,13 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);co
 .palet{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:10px}.palet button{height:36px;border:1px solid var(--line);border-radius:9px}.palet button:hover{border-color:var(--mar2)}
 /* mode mengatur posisi background */
 #bgl{position:absolute;inset:0;cursor:move;touch-action:none;outline:4px dashed var(--mar2);outline-offset:-4px}#bgl:focus-visible{outline-style:solid}
+/* simpan dan daftar flyer */
+.hb{background:none}.hb.p{background:#fff}.hb:disabled{opacity:.55;cursor:default}header h1,header p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tdlg{width:min(460px,94vw);padding:20px}#tdlg h2{margin:0 0 6px;font-size:19px}#tdlg p{margin:0 0 16px;color:var(--mute);font-size:14px;overflow-wrap:anywhere}#tdlg .baris{justify-content:flex-end}
+#tnama,#scari{display:block;width:100%;min-height:44px;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif}#tnama[hidden]{display:none}
+#sdlg{width:min(860px,96vw);max-height:90dvh}#sdlg[open]{display:flex;flex-direction:column}.sisi2{padding:16px 18px;overflow:auto}#sisi2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:12px}#sisi2>p{grid-column:1/-1;margin:0;color:var(--mute)}
+.kartu{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--line);border-radius:14px}.gb{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:210/297;width:96px}.gb img{display:block;width:100%;height:100%;object-fit:cover}.gb img:not([src]){visibility:hidden}
+.kartu b{display:block;overflow-wrap:anywhere;line-height:1.35}.kartu p{margin:3px 0 0;font-size:13px;color:var(--mute)}.kartu .aktif{color:var(--mar2);font-weight:700}.kartu .baris{margin-top:10px;gap:6px}.kartu .btn{min-height:40px;padding:0 12px;font-size:13px}
 /* ekspor */
 .hb.p{background:#fff;border-color:#fff;color:#0c1533}
 #edlg{width:min(440px,94vw);max-height:94dvh;overflow:auto}#edlg form{padding:20px}#edlg h2{margin:0 0 4px;font-size:19px}#edlg p{margin:0 0 12px;color:var(--mute);font-size:14px}
@@ -113,7 +120,7 @@ html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .zoom output{min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:900px){
   body{height:auto;min-height:100dvh;grid-template:auto auto auto/minmax(0,1fr)}
-  header{padding:12px 16px;gap:12px;flex-wrap:wrap}header img{height:36px}h1{font-size:19px}
+  header{padding:12px 16px;gap:12px;flex-wrap:wrap}header img{height:36px}header div{flex:1 1 calc(100% - 130px);min-width:0}header .hb{padding:0 12px}h1{font-size:19px}
   .hb{padding:0 14px}
   .kerja{grid-row:2;height:62vh;height:62dvh}.meja{padding:16px}
   .bar{padding:8px 16px;border-bottom:1px solid var(--line)}
@@ -125,8 +132,8 @@ html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
 <body>
 <header>
   <img id="logo" src="logo-posi.png" alt="POSI">
-  <div><h1>Buat Flyer</h1><p>A4 tegak, 210 × 297 mm</p></div>
-  <button type="button" class="hb p" id="ekspor">Ekspor PNG</button><a class="hb" href="../editor/#buat">Kembali ke Editor</a>
+  <div><h1 id="nmf">Buat Flyer</h1><p id="stat" role="status">A4 tegak, 210 × 297 mm</p></div>
+  <button type="button" class="hb p" id="simpan">Simpan</button><button type="button" class="hb" id="tersimpan">Flyer tersimpan</button><button type="button" class="hb" id="ekspor">Ekspor PNG</button><a class="hb" href="../editor/#buat">Kembali ke Editor</a>
 </header>
 <aside id="sisi" aria-label="Bagian flyer"></aside>
 <main class="kerja">
@@ -140,6 +147,8 @@ html.dk #kertas{box-shadow:0 14px 40px rgba(0,0,0,.5)}
 <dialog id="edlg" aria-labelledby="ejudul"><form method="dialog"><h2 id="ejudul">Ekspor PNG</h2><p>Pilih resolusi gambar flyer.</p><fieldset id="epil" aria-label="Resolusi"></fieldset>
   <label class="nf">Nama file<input type="text" id="enama" maxlength="80" autocomplete="off"></label><p id="econtoh" hidden></p><p id="esalah" role="alert" hidden></p>
   <div class="baris"><button type="button" class="btn" id="etutup">Batal</button><button type="submit" class="btn p" id="eunduh">Unduh PNG</button></div></form></dialog>
+<dialog id="sdlg" aria-labelledby="sjudul"><div class="fh"><h2 id="sjudul">Flyer tersimpan</h2><button type="button" class="btn p" id="sbaru">Flyer baru</button><button type="button" class="btn" id="stutup">Tutup</button></div><div class="sisi2"><input type="search" id="scari" placeholder="Cari nama flyer" aria-label="Cari nama flyer" autocomplete="off"><div id="sisi2"></div></div></dialog>
+<dialog id="tdlg" aria-labelledby="tjudul"><h2 id="tjudul"></h2><p id="tket"></p><input type="text" id="tnama" maxlength="80" aria-label="Nama flyer" autocomplete="off" hidden><div class="baris" id="ttombol"></div></dialog>
 <div id="pesan" role="status" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -458,7 +467,7 @@ async function muatLayout(svg){const img=new Image();img.src="data:image/svg+xml
   const cv=document.createElement("canvas");cv.width=A4.W;cv.height=A4.H;cv.getContext("2d").drawImage(img,0,0,A4.W,A4.H);return{svg,img,cv}}
 function gambarLayout(g,layar){if(S.layout&&lay)g.drawImage(layar?lay.cv:lay.img,0,0,A4.W,A4.H)}
 const ruangAtas=()=>S.layout&&S.layout.atas>=700?S.layout.atas:0;
-async function pasangLayout(d,l){S.layout=d;lay=l;simpan();layoutUi();gambarLagi();await idb("readwrite",s=>l?s.put(l.svg,"layout"):s.delete("layout")).catch(e=>{console.error(e);if(l)pesan("Layout terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, pasang lagi.")})}
+async function pasangLayout(d,l){S.layout=d;lay=l;simpan();tandai();layoutUi();gambarLagi();await idb("readwrite",s=>l?s.put(l.svg,"layout"):s.delete("layout")).catch(e=>{console.error(e);if(l)pesan("Layout terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, pasang lagi.")})}
 const potretLayout=()=>{const d=S.layout,l=lay;return()=>pasangLayout(d,l)};
 async function terimaLayout({svg,...d}){const l=await muatLayout(svg),k=potretLayout(),ada=S.layout;delete S.layoutLama;buka("layout",true);pesan(`Layout ${d.no} terpasang.`,ada?k:null);await pasangLayout(d,l)}
 /* gambar flyer tanpa layout, untuk contoh di layout.html: latar = background, depan = foto, headline, label, logo */
@@ -500,7 +509,7 @@ function kotakBg(){const i=bg.img,o=S.bg,r=Math.max(A4.W/i.naturalWidth,A4.H/i.n
   o.x=b(o.x,Math.abs(w-A4.W)/2);o.y=b(o.y,Math.abs(h-A4.H)/2);return{x:(A4.W-w)/2+o.x,y:(A4.H-h)/2+o.y,w,h}}
 const geserBg=()=>{kotakBg();simpan();gambarLagi()};
 function aturBg(on){on=!!(on&&bg);if(on===bgAtur)return;bgAtur=on;$("bgl").hidden=!on;if(on){pilihBenda("");$("bgl").focus({preventScroll:true});if(innerWidth<=900)meja.scrollIntoView({block:"start"})}bgUi()}
-function pasangBg(b,pos){bg=b;S.bg=pos||bgAwal();if(!b)aturBg(false);simpan();gambar();idb("readwrite",s=>b?s.put({blob:b.blob,nama:b.nama},"background"):s.delete("background")).catch(e=>{console.error(e);if(b&&bg===b)bgUi("Gambar terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, unggah lagi.")})}
+function pasangBg(b,pos){bg=b;S.bg=pos||bgAwal();if(!b)aturBg(false);simpan();tandai();gambar();idb("readwrite",s=>b?s.put({blob:b.blob,nama:b.nama},"background"):s.delete("background")).catch(e=>{console.error(e);if(b&&bg===b)bgUi("Gambar terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, unggah lagi.")})}
 async function unggahBg(f){if(!f)return;const ke=++bgKe;
   if(!GAMBAR.test(f.type)){buka("background",true);bgUi("Pilih gambar PNG, JPG, atau WebP.");return}
   let b;try{b=await muat(f,f.name)}catch(e){if(ke===bgKe){buka("background",true);bgUi("Gambar ini tidak bisa dibuka. Coba file lain.")}return}
@@ -545,7 +554,13 @@ const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],log
   if(o.atur&&o.atur.logo){S.atur={logo:{},kotak:null};for(const id of S.logos){const l=o.atur.logo[id];if(jauh(l))S.atur.logo[id]={x:l.x,y:l.y,w:l.w}}const k=o.atur.kotak;if(jauh(k)&&n(k.h,20,2*A4.H))S.atur.kotak={x:k.x,y:k.y,w:k.w,h:k.h}}
   if(P.tata==="sendiri"&&!S.atur)P.tata=P.dari;if([100,150,300,600].includes(o.res))S.res=o.res;if(typeof o.nama==="string"&&o.nama)S.nama=o.nama.slice(0,80);
   if(q.round>=0&&q.round<=100)P.round=+q.round;if(q.size>=.3&&q.size<=2)P.size=+q.size})();
-function simpan(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){console.error(e)}}
+const LM="mdFlyerSimpan";let META={f:{}},statusUi=()=>{},beku=false; /* lihat SIMPAN BERSAMA */
+try{const m=JSON.parse(localStorage.getItem(LM));if(m&&typeof m==="object")META={...m,f:m.f&&typeof m.f==="object"?m.f:{}}}catch(e){}
+let simpanke=0; /* bertambah setiap ada perubahan, supaya perubahan saat sedang mengunggah tidak dianggap sudah tersimpan */
+const isiS=()=>JSON.stringify({...S,res:0});let lamaS=isiS();
+/* mencatat bahwa flyer berubah sejak terakhir disimpan ke tim */
+function tandai(){simpanke++;if(!META.u){META.u=1;try{localStorage.setItem(LM,JSON.stringify(META))}catch(e){}}statusUi()}
+function simpan(){if(beku)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){console.error(e)}const b=isiS();if(b!==lamaS){lamaS=b;tandai()}}
 let gf=0;const gambarLagi=()=>{cancelAnimationFrame(gf);gf=requestAnimationFrame(gambar)};
 /* Bentuk kotak putih di belakang logo */
 function platePath(g,{x,y,w,h},shape,round){
@@ -672,7 +687,7 @@ async function terimaFoto(items){let gagal=false;const baru=[];
     await idb("readwrite",s=>s.put({blob:x.blob,nama:x.nama,ukur:x.ukur},"foto:"+x.id)).catch(e=>{console.error(e);gagal=true});
     if(!S.foto.some(o=>o.id===x.id)){const o={id:x.id,x:A4.W/2,y:A4.H/2,s:.6};S.foto.push(o);baru.push(o)}}
   if(baru.length===S.foto.length)rapikanFoto(S.foto);else baru.forEach((o,i)=>{const a=S.foto[0];o.s=a.s;o.x=Math.min(A4.W-200,A4.W/2+i*90);o.y=Math.min(A4.H-300,A4.H/2+i*90)});
-  if(baru.length)fpilih="foto:"+baru[0].id;buka("foto",true);segarFoto();if(innerWidth>900)$("isi-foto").parentNode.scrollIntoView({block:"nearest"});
+  if(baru.length)fpilih="foto:"+baru[0].id;buka("foto",true);segarFoto();tandai();if(innerWidth>900)$("isi-foto").parentNode.scrollIntoView({block:"nearest"});
   if(gagal)pesan("Foto terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, pasang lagi.")}
 const potretFoto=()=>{const a=S.foto.map(o=>({...o}));return()=>{S.foto=a;segarFoto()}};
 function isiFoto(w){
@@ -702,7 +717,7 @@ function gambarTempel(g){g.imageSmoothingQuality="high";for(const t in TEMPEL)if
 const segarT=k=>{bendaAtas();TEMPEL[k].ui();layoutUi();geserBenda()};
 async function terimaT(k,x){const T=TEMPEL[k],b=await muat(x.blob,x.nama),l=T.g;T.g=b;if(l)setTimeout(()=>URL.revokeObjectURL(l.url),2000);
   if(!S.tempel[k])S.tempel[k]={x:A4.W/2,...T.awal(b.img.naturalHeight/b.img.naturalWidth)};
-  fpilih=k;buka(k,true);segarT(k);if(innerWidth>900)$("isi-"+k).parentNode.scrollIntoView({block:"nearest"});
+  fpilih=k;buka(k,true);segarT(k);tandai();if(innerWidth>900)$("isi-"+k).parentNode.scrollIntoView({block:"nearest"});
   await idb("readwrite",s=>s.put({blob:x.blob,nama:x.nama},k)).then(()=>pesan(T.n+" terpasang di flyer.")).catch(e=>{console.error(e);pesan(T.n+" terpasang, tapi browser tidak bisa menyimpannya. Kalau halaman ditutup, pasang lagi.")})}
 const isiTempel=k=>w=>{const T=TEMPEL[k],n=T.n.toLowerCase();
   T.ui=()=>{const buat=tombol((adaT(k)?"Ubah ":"Buat ")+n,()=>bukaAlat(k)," p");
@@ -899,6 +914,115 @@ $("edlg").querySelector("form").onsubmit=async e=>{e.preventDefault();const t=$(
 addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>e.preventDefault());
 meja.addEventListener("dragover",()=>meja.classList.add("seret"));meja.addEventListener("dragleave",()=>meja.classList.remove("seret"));
 meja.addEventListener("drop",e=>{meja.classList.remove("seret");const j=e.dataTransfer.getData("text/x-bentuk"),r=$("lembar").getBoundingClientRect(),k=A4.W/r.width;if(Object.hasOwn(BENTUK,j)){tambahB(j,batas((e.clientX-r.left)*k,0,A4.W),batas((e.clientY-r.top)*k,0,A4.H));return}const fs=e.dataTransfer.files;if(!fs.length)return;if(document.querySelector(".bg.on[data-id=logo]"))tambahLogo(fs);else unggahBg(fs[0])});
+
+/* ============ SIMPAN BERSAMA (Drive + Spreadsheet, Apps Script yang sama dengan Editor) ============
+   Meja kerja di browser ini hanya memuat satu flyer. "Simpan" mengirim semua isinya, termasuk isi editor layout, headline, label, dan foto,
+   supaya anggota tim lain bisa mengubahnya lagi. Setiap gambar menjadi satu file di Drive dan hanya diunggah kalau berubah (dibandingkan dengan sidik SHA-256).
+   META = {id,base,oleh,f:{sidik:idFile},u}: id kosong = belum pernah disimpan, base = waktu versi yang dibuka, u = 1 kalau ada perubahan yang belum disimpan. */
+const API_URL="https://script.google.com/macros/s/AKfycbyFKA1erX9fM1jVxmTdYVE3OitvcIipLVyrtDFiTKMiTfpgw7aB-cYLdTOv324sfc7d/exec"; /* harus sama dengan API_URL di Editor */
+const cred=()=>{try{const user=localStorage.getItem("cek-user-admin"),pass=localStorage.getItem("cek-pass-admin");return user&&pass?{user,pass}:null}catch(e){return null}},kirimApi=b=>fetch(API_URL,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json());
+async function api(body){const c=cred();if(!c)throw new Error("Masuk dulu lewat halaman Editor.");let r;try{r=await kirimApi({...c,as:"admin",...body})}catch(e){throw new Error("Tidak bisa terhubung ke server. Cek koneksi internet.")}
+  /* server versi lama menjawab ok untuk perintah yang belum dikenalnya, jadi isi jawaban ikut diperiksa */
+  const isi={fly_up:"fileId",fly_file:"data",fly_list:"items",fly_get:"item",fly_save:"id"}[body.action],lama="Apps Script belum di-deploy ke versi draf-v33-flyer.";
+  if(r.ok){if(isi&&!r[isi]&&!r.conflict&&!r.hilang)throw new Error(lama);return r}
+  if(r.error==="unauthorized"){const l=await kirimApi({...c,as:"admin",action:"login"}).catch(()=>null);throw new Error(l&&l.ok&&l.role==="admin"?lama:"Login Editor sudah tidak berlaku. Masuk lagi lewat halaman Editor.")}
+  throw new Error(r.error||"gagal")}
+const jam=t=>new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"});
+const simpanMeta=()=>{try{localStorage.setItem(LM,JSON.stringify(META))}catch(e){console.error(e)}};
+const adaIsi=()=>!!(bg||S.layout||S.foto.length||S.logos.length||S.bentuk.length||Object.keys(S.tempel).length),kotor=()=>!!META.u&&(!!META.id||adaIsi());
+let sibuk="";
+statusUi=x=>{if(x!==undefined)sibuk=x;$("nmf").textContent=S.nama!=="Flyer"||META.id?S.nama:"Buat Flyer";
+  $("stat").textContent=sibuk||(META.id?META.u?"Ada perubahan yang belum disimpan":`Tersimpan oleh ${META.oleh||"tim"}, ${jam(META.base)}`:adaIsi()?"Belum disimpan":"A4 tegak, 210 × 297 mm");
+  for(const i of["simpan","tersimpan"])$(i).disabled=!!sibuk};
+/* satu database IndexedDB lain milik alat. Dibuat sama persis dengan yang dibuat alatnya */
+const gudang=(db,st,mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open(db,1);r.onupgradeneeded=()=>r.result.createObjectStore(st);r.onerror=()=>no(r.error);r.onsuccess=()=>{const x=r.result.transaction(st,mode),q=fn(x.objectStore(st));x.oncomplete=()=>{r.result.close();ok(q&&q.result)};x.onabort=x.onerror=()=>{r.result.close();no(x.error)}}});
+const G_LAYOUT=["layout-flyer","isi"],G_HEAD=["phf","f"],G_FOTO=["badge-foto","k"],ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const sidik=async b=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer()))].slice(0,16).map(x=>x.toString(16).padStart(2,"0")).join("");
+const dataUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+/* gambar besar dipadatkan ke WebP supaya cepat dikirim. Ukuran pikselnya tetap, kecuali lebih dari 6000 */
+async function padatkan(b){if(b.size<3e6||!GAMBAR.test(b.type))return b;const u=URL.createObjectURL(b),i=new Image();try{i.src=u;await i.decode();const k=Math.min(1,6000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+  const h=await new Promise(ok=>c.toBlob(ok,"image/webp",.93));c.width=0;return h&&h.type==="image/webp"&&h.size<b.size?h:b}catch(e){return b}finally{URL.revokeObjectURL(u)}}
+/* mengumpulkan semua isi meja kerja: {isi, file: Map(kunci -> Blob)} */
+async function kumpulkan(){
+  const file=new Map(),m={},isi={v:1,S:JSON.parse(JSON.stringify(S)),m},ambil=async(k,punya)=>{const x=punya||await idb("readonly",s=>s.get(k));if(!x||!x.blob)throw new Error("Ada gambar yang belum selesai dimuat. Tunggu sebentar, lalu simpan lagi.");file.set(k,x.blob);m[k]={nama:x.nama,...(x.ukur?{ukur:x.ukur}:{})}};
+  delete isi.S.res;
+  if(bg)await ambil("background",bg);
+  if(S.layout){const x=lay?lay.svg:await idb("readonly",s=>s.get("layout"));if(!x)throw new Error("Layout belum selesai dimuat. Tunggu sebentar, lalu simpan lagi.");file.set("layout",new Blob([x],{type:"image/svg+xml"}))}
+  for(const id of S.logos)await ambil("logo:"+id,LOGO.get(id));for(const o of S.foto)await ambil("foto:"+o.id,FOTO.get(o.id));for(const k in S.tempel)await ambil(k,TEMPEL[k].g);
+  if(S.tempel.headline){isi.headline=ls("phf1");let o={};try{o=JSON.parse(isi.headline)||{}}catch(e){}if(o.src==="img"){const f=await gudang(...G_HEAD,"readonly",s=>s.get("desain"));if(f){file.set("a:headline",f);m["a:headline"]={nama:f.name||"desain.png",tipe:f.type}}}}
+  if(S.tempel.target)isi.target=ls("label-peserta");
+  isi.layout=await gudang(...G_LAYOUT,"readonly",s=>s.get("proyek"))||null;
+  if(S.foto.length){let F=null;try{F=JSON.parse(await gudang(...G_FOTO,"readonly",s=>s.get("S")))}catch(e){}
+    if(F&&Array.isArray(F.ppl)){F.ppl=F.ppl.filter(p=>S.foto.some(o=>o.id===p.id));F.cur=0;
+      for(const p of F.ppl){const x=await gudang(...G_FOTO,"readonly",s=>s.get("p"+p.id));if(x)for(const b of["src","clean","mask"])if(x[b])file.set(`a:foto:${b}:${p.id}`,x[b])}
+      for(const o of F.own||[]){const x=await gudang(...G_FOTO,"readonly",s=>s.get("f"+o.n));if(x)file.set("a:huruf:"+o.n,new Blob([x],{type:"application/octet-stream"}))}
+      isi.foto=JSON.stringify(F)}}
+  file.set("isi",new Blob([JSON.stringify(isi)],{type:"application/json"}));return file}
+/* mengerjakan beberapa sekaligus */
+async function bareng(L,n,fn){let i=0;const kerja=async()=>{while(i<L.length)await fn(L[i++])};await Promise.all(rg_(n).map(kerja))}const rg_=n=>Array.from({length:n},(_,i)=>i);
+const pratinjau=()=>{const c=document.createElement("canvas");c.width=240;c.height=339;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(cv,0,0,240,339);return c.toDataURL("image/jpeg",.72)};
+const keEditor=()=>{location.href="../editor/#buat"},perluMasuk=x=>tanya("Masuk ke Editor dulu",x,[["Buka Editor",keEditor,1]]);
+async function simpanFlyer(paksa){
+  if(sibuk)return false;if(!cred()){perluMasuk("Flyer disimpan memakai akun Editor. Isi flyer ini tetap ada di browser, jadi tidak hilang.");return false}
+  if(!adaIsi()){pesan("Flyernya masih kosong.");return false}
+  if(!META.id&&!paksa||S.nama==="Flyer"){const n=await mintaNama();if(!n)return false;S.nama=n;simpan()}
+  try{statusUi("Menyiapkan...");if(ALAT.foto.fr)await new Promise(r=>setTimeout(r,1000)); /* editor foto menyimpan dengan jeda */
+    const ke=simpanke,file=await kumpulkan(),H=new Map(),th=pratinjau(),nama=S.nama;for(const [k,b] of file)H.set(k,await sidik(b));
+    for(let ulang=0;;ulang++){
+      const perlu=[...new Set(H.values())].filter(h=>!META.f[h]).map(h=>[h,[...H].find(x=>x[1]===h)[0]]);let n=0;if(perlu.length)statusUi(`Mengunggah 0 dari ${perlu.length}...`);
+      await bareng(perlu,3,async([h,k])=>{const b=await padatkan(file.get(k));if(b.size>20*1048576)throw new Error(`Salah satu gambar terlalu besar (${Math.round(b.size/1048576)} MB, maksimal 20 MB).`);
+        const r=await api({action:"fly_up",name:k.replace(/:.*/,""),data:await dataUrl(b)});META.f[h]=r.fileId;simpanMeta();statusUi(`Mengunggah ${++n} dari ${perlu.length}...`)});
+      statusUi("Menyimpan...");const f={};for(const [k,h] of H)f[k]=[META.f[h],h];
+      const r=await api({action:"fly_save",item:{id:META.id||"",base:META.base||0,force:!!paksa,event:nama,ket:S.layout?"Layout "+S.layout.no:"Tanpa layout",files:[...new Set(Object.values(f).map(x=>x[0]))],data:JSON.stringify({v:1,f}),th}});
+      if(r.hilang){if(ulang)throw new Error("Ada file yang hilang di Drive.");for(const h in META.f)if(r.hilang.includes(META.f[h]))delete META.f[h];continue}
+      if(r.conflict){statusUi("");tanya("Sudah diubah orang lain",`${r.oleh||"Orang lain"} menyimpan flyer ini pada ${jam(r.t)}, setelah kamu membukanya. Punyamu belum disimpan.`,[["Simpan sebagai flyer baru",()=>{META.id="";META.base=0;S.nama=(S.nama+" (salinan)").slice(0,80);simpanFlyer(true)},1],["Timpa dengan punyaku",()=>simpanFlyer(true)]]);return false}
+      META={id:r.id,base:r.t,oleh:r.oleh,f:Object.fromEntries(Object.values(f).map(x=>[x[1],x[0]])),u:ke===simpanke?0:1};simpanMeta();break}
+    try{history.replaceState(null,"","?id="+META.id)}catch(e){}statusUi("");pesan("Flyer tersimpan.");return true}
+  catch(e){console.error(e);statusUi("");pesan("Belum tersimpan. "+(e.message||e));return false}}
+/* ---- membuka: semua file diunduh dulu, baru isi meja kerja diganti, lalu halaman dimuat ulang ---- */
+const tutupAlat=()=>{for(const k in ALAT)if(ALAT[k].fr){ALAT[k].fr.remove();ALAT[k].fr=null;ALAT[k].siap=false}};
+async function isiMeja(isi,B,meta){
+  tutupAlat();sibuk=sibuk||"Membuka...";beku=true;await new Promise(r=>setTimeout(r,60));
+  const m=isi.m||{},setLs=(k,v)=>v?localStorage.setItem(k,v):localStorage.removeItem(k);
+  await idb("readwrite",s=>{const q=s.clear();for(const [k,b] of B)if(k!=="isi"&&k!=="layout"&&!k.startsWith("a:"))s.put({blob:b,...m[k]},k);if(isi.svg)s.put(isi.svg,"layout");return q});
+  await gudang(...G_LAYOUT,"readwrite",s=>isi.layout?s.put(isi.layout,"proyek"):s.delete("proyek"));
+  const hd=B.get("a:headline"),mh=m["a:headline"]||{};await gudang(...G_HEAD,"readwrite",s=>hd?s.put(new File([hd],mh.nama||"desain.png",{type:hd.type}),"desain"):s.delete("desain"));setLs("phf1",isi.headline);setLs("label-peserta",isi.target);
+  let F=null;try{F=JSON.parse(isi.foto||await gudang(...G_FOTO,"readonly",s=>s.get("S")))}catch(e){}if(F&&!isi.foto){F.ppl=[];F.cur=0}
+  const P=F?await Promise.all(F.ppl.map(async p=>["p"+p.id,{src:B.get("a:foto:src:"+p.id)||null,clean:B.get("a:foto:clean:"+p.id)||null,mask:B.get("a:foto:mask:"+p.id)||null}])):[],Hr=await Promise.all([...B].filter(x=>x[0].startsWith("a:huruf:")).map(async([k,b])=>["f"+k.slice(8),await b.arrayBuffer()]));
+  await gudang(...G_FOTO,"readwrite",s=>{const q=s.getAllKeys();q.onsuccess=()=>{for(const k of q.result)if(/^p/.test(k))s.delete(k);for(const [k,x] of P)if(x.src)s.put(x,k);for(const [k,x] of Hr)s.put(x,k);if(F)s.put(JSON.stringify(F),"S")};return q});
+  localStorage.setItem(LS,JSON.stringify({...isi.S,res:S.res}));localStorage.setItem(LM,JSON.stringify(meta));location.replace(location.pathname+(meta.id?"?id="+meta.id:""))}
+async function bukaFlyer(id,salin){
+  if(sibuk)return;$("sdlg").close();
+  try{statusUi("Membuka flyer...");const it=(await api({action:"fly_get",id})).item,L=Object.entries(it.data.f||{}),B=new Map(),f={};let n=0;if(!it.data.f||!it.data.f.isi)throw new Error("Isi flyer ini tidak lengkap.");
+    const fid=[...new Set(L.map(x=>x[1][0]))];await bareng(fid,4,async i=>{const r=await api({action:"fly_file",fileId:i}),a=atob(r.data),u=new Uint8Array(a.length);for(let j=0;j<u.length;j++)u[j]=a.charCodeAt(j);const b=new Blob([u],{type:r.mime});for(const [k,x] of L)if(x[0]===i)B.set(k,b);statusUi(`Memuat ${++n} dari ${fid.length}...`)});
+    for(const [,x] of L)f[x[1]]=x[0];const isi=JSON.parse(await B.get("isi").text());if(B.has("layout"))isi.svg=await B.get("layout").text();
+    isi.S.nama=salin?(it.event+" (salinan)").slice(0,80):it.event;await isiMeja(isi,B,salin?{f,u:1}:{id:it.id,base:it.t,oleh:it.oleh,f,u:0})}
+  catch(e){console.error(e);if(beku){location.reload();return}statusUi("");pesan("Flyer belum bisa dibuka. "+(e.message||e))}}
+const flyerBaru=()=>{statusUi("Menyiapkan...");isiMeja({S:{}},new Map(),{f:{},u:0}).catch(e=>{console.error(e);location.reload()})};
+/* sebelum meja kerja diganti: tawarkan simpan dulu */
+function amankan(fn,judul="Flyer ini belum disimpan"){if(!kotor()){fn();return}tanya(judul,`Perubahan di "${S.nama}" akan hilang dari browser ini kalau tidak disimpan.`,[["Simpan dulu",async()=>{if(await simpanFlyer())fn()},1],["Buang perubahannya",fn]])}
+/* ---- jendela kecil untuk bertanya ---- */
+function tanya(j,x,B){const d=$("tdlg");$("tjudul").textContent=j;$("tket").textContent=x;$("tnama").hidden=true;$("ttombol").replaceChildren(tombol("Batal",()=>d.close()),...B.map(([t,fn,u])=>tombol(t,()=>{d.close();fn()},u?" p":"")));if(!d.open)d.showModal()}
+const mintaNama=()=>new Promise(ok=>{const d=$("tdlg"),i=$("tnama");let v="";tanya("Simpan flyer","Beri nama supaya mudah dicari, misalnya nama kompetisinya. Nama ini juga dipakai untuk file PNG.",[["Simpan",()=>{},1]]);i.hidden=false;i.value=S.nama==="Flyer"?"":S.nama;
+  const t=$("ttombol").lastChild,cek=()=>{t.disabled=!i.value.trim()},kirim=()=>{v=i.value.replace(/[\\/:*?"<>|\x00-\x1f]+/g," ").replace(/\s+/g," ").trim().slice(0,80);d.close()};t.onclick=kirim;i.oninput=cek;i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(i.value.trim())kirim()}};cek();d.addEventListener("close",()=>ok(v),{once:true});i.focus()});
+/* ---- daftar flyer tersimpan ---- */
+let daftarF=null;
+function daftarUi(info){const q=$("scari").value.trim().toLowerCase(),L=(daftarF||[]).filter(x=>x.event.toLowerCase().includes(q));if(!info&&!L.length)info=daftarF&&daftarF.length?"Tidak ada flyer dengan nama itu.":"Belum ada flyer tersimpan. Klik Simpan untuk menyimpan flyer yang sedang dibuat.";
+  $("sisi2").replaceChildren(...(info?[p(info)]:L.map(x=>{const d=document.createElement("div"),b=document.createElement("button"),i=document.createElement("img"),a=document.createElement("div"),n=document.createElement("b"),k=document.createElement("div");d.className="kartu";b.type="button";b.className="gb";b.setAttribute("aria-label","Buka "+x.event);b.onclick=()=>amankan(()=>bukaFlyer(x.id));if(/^data:image\//.test(x.th))i.src=x.th;i.alt="";b.append(i);n.textContent=x.event;
+    const h=tombol("Hapus",()=>{if(!h.dataset.y){h.dataset.y=1;h.textContent="Yakin hapus?";setTimeout(()=>{delete h.dataset.y;h.textContent="Hapus"},3500);return}h.disabled=true;h.textContent="Menghapus...";
+      api({action:"fly_del",id:x.id}).then(()=>{daftarF=daftarF.filter(y=>y!==x);daftarUi();if(META.id===x.id){META={f:{},u:1};simpanMeta();try{history.replaceState(null,"",location.pathname)}catch(e){}statusUi()}pesan("Flyer dihapus.")}).catch(e=>{daftarUi();pesan("Gagal menghapus. "+(e.message||e))})});
+    k.className="baris";k.append(tombol("Buka",()=>amankan(()=>bukaFlyer(x.id))," p"),tombol("Duplikat",()=>amankan(()=>bukaFlyer(x.id,true))),h);a.append(n,p((x.nomor?x.nomor+". ":"")+`Diperbarui ${x.oleh}, ${jam(x.t)}`),...(x.id===META.id?[p("Sedang dibuka","aktif")]:[]),k);d.append(b,a);return d})))}
+$("tersimpan").onclick=async()=>{if(!cred()){perluMasuk("Daftar flyer tim hanya bisa dilihat dengan akun Editor.");return}$("scari").value="";$("sdlg").showModal();daftarUi(daftarF?"":"Memuat daftar...");
+  try{daftarF=(await api({action:"fly_list"})).items;daftarUi()}catch(e){console.error(e);daftarUi("Daftar belum bisa dimuat. "+(e.message||e))}};
+$("scari").oninput=()=>{if(daftarF)daftarUi()};$("stutup").onclick=()=>$("sdlg").close();$("sbaru").onclick=()=>{$("sdlg").close();amankan(flyerBaru)};
+$("simpan").onclick=()=>simpanFlyer();addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();if(!document.querySelector("dialog[open]"))simpanFlyer()}});
+/* ---- alamat ?id= (buka), ?dup= (duplikat), ?baru=1 (dari menu Buat Desain) ---- */
+(async()=>{const Q=new URLSearchParams(location.search),id=Q.get("id"),dup=Q.get("dup"),bersih=()=>{try{history.replaceState(null,"",location.pathname+(META.id?"?id="+META.id:""))}catch(e){}};await new Promise(r=>setTimeout(r,400));
+  if(!META.id&&META.u===undefined&&adaIsi()){META.u=1;simpanMeta()}statusUi();
+  if(id&&id===META.id){if(!cred())return;try{const it=(await api({action:"fly_get",id})).item;if(it.t!==META.base){if(kotor())tanya("Ada versi yang lebih baru",`${it.oleh} menyimpan flyer ini pada ${jam(it.t)}. Di browser ini ada perubahanmu yang belum disimpan.`,[["Lanjutkan punyaku",()=>{},1],["Pakai versi terbaru",()=>bukaFlyer(id)]]);else bukaFlyer(id)}}catch(e){console.error(e)}return}
+  if(id||dup){if(!cred()){bersih();perluMasuk("Flyer tim hanya bisa dibuka dengan akun Editor.");return}bersih();amankan(()=>bukaFlyer(id||dup,!id));return}
+  if(Q.get("baru")){bersih();if(kotor())tanya("Ada flyer yang belum disimpan",`"${S.nama}" masih ada di browser ini. Mau dilanjutkan?`,[["Buat flyer baru",()=>amankan(flyerBaru)],["Lanjutkan",()=>{},1]]);else if(META.id||adaIsi())flyerBaru();return}
+  if(META.id)bersih()})();
 
 /* logo: coba di folder ini, lalu di folder utama */
 const logo=$("logo");let lt=0;const bad=()=>{if(lt++)logo.hidden=true;else logo.src="/logo-posi.png"};
