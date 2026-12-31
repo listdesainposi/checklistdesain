@@ -152,7 +152,7 @@ const BAGIAN=[
   {id:"narahubung",n:"Narahubung",isi:null},
   {id:"daftar",n:"Link pendaftaran + barcode",isi:null},
   {id:"juknis",n:"Link juknis + barcode",isi:null},
-  {id:"medsos",n:"Media sosial dan background",isi:null},
+  {id:"medsos",n:"Media sosial dan background",isi:isiMedsos},
   {id:"foto",n:"Foto",isi:isiFoto}
 ];
 const A4={W:2480,H:3508}; /* 210 x 297 mm pada 300 dpi */
@@ -161,7 +161,7 @@ let bg=null; /* background: {blob,nama,img,url} */
 function buka(id,tetap){for(const d of $("sisi").children){const on=d.dataset.id===id&&(tetap||!d.classList.contains("on"));d.classList.toggle("on",on);d.querySelector("button").setAttribute("aria-expanded",on);d.lastChild.hidden=!on;if(d.dataset.id==="background"&&!on)aturBg(false)}}
 /* ============ LAYOUT: dari layout.html ============
    layout.html berisi 100 layout yang isi dan kotaknya bisa diubah, dibuat pada kertas A4 penuh, lalu mengirim satu SVG transparan.
-   S.layout = {no,nama,warna,atas,contoh}: atas = tinggi ruang kosong di atas kotak dalam piksel kertas (untuk logo, headline, label),
+   S.layout = {no,nama,warna,atas,pita,contoh}: pita = 1 kalau layoutnya sudah memuat bagian medsos dan keterangan terdaftar, atas = tinggi ruang kosong di atas kotak dalam piksel kertas (untuk logo, headline, label),
    contoh = nama bagian yang isinya masih contoh. SVG-nya di IndexedDB dengan kunci "layout" dan tetap tajam di semua resolusi. */
 let lay=null,layoutUi=()=>{}; /* lay = {svg,img,cv}: cv = gambar jadi untuk layar, supaya menggeser benda lain tetap ringan */
 async function muatLayout(svg){const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();await new Promise(r=>setTimeout(r,250)); /* memberi waktu huruf di dalam SVG */
@@ -183,10 +183,13 @@ function isiLayout(w){
     const B=[tombol("Ubah layout",()=>bukaAlat("layout","u"+L.no)," p"),tombol("Ganti layout",()=>bukaAlat("layout",String(L.no))),tombol("Hapus",()=>{const k=potretLayout();pasangLayout(null,null);pesan("Layout dihapus dari flyer.",k)})];
     if(ruangAtas()&&["headline","target"].some(adaT))B.push(tombol("Rapikan bagian atas",()=>{const l=JSON.stringify(S.tempel);for(const k of["headline","target"])if(adaT(k)){const i=TEMPEL[k].g.img;Object.assign(S.tempel[k],{x:A4.W/2,...TEMPEL[k].awal(i.naturalHeight/i.naturalWidth)})}
       const segar=()=>{bendaAtas();for(const k in TEMPEL)TEMPEL[k].ui();geserBenda()};segar();pesan("Headline dan label ditata di atas kotak.",()=>{S.tempel=JSON.parse(l);segar()})}));
-    const X=[c,p(`Layout ${L.no}, ${L.nama}`)];if(L.contoh.length)X.push(p("Isinya masih contoh: "+L.contoh.join(", ")+".","salah"));
+    const X=[c,p(`Layout ${L.no}, ${L.nama}`)];if(!L.pita)X.push(p("Layout ini belum punya pita medsos dan keterangan terdaftar. Klik Ubah layout, lalu Pakai di flyer.","salah"));if(L.contoh.length)X.push(p("Isinya masih contoh: "+L.contoh.join(", ")+".","salah"));
     w.replaceChildren(...X,baris(...B),ck,p("Klik Ubah layout untuk mengganti teks, bentuk kotak, dan tinggi ruang di atasnya. Kalau ada background, warna dasarnya tertutup gambar."))};
   layoutUi();
   (async()=>{if(!S.layout){await idb("readwrite",s=>s.delete("layout"));return}const svg=await idb("readonly",s=>s.get("layout"));if(lay)return;let l;try{if(!svg)throw 0;l=await muatLayout(svg)}catch(e){if(!lay){S.layout=null;simpan();layoutUi();gambarLagi()}return}if(lay||!S.layout)return;lay=l;layoutUi();gambarLagi()})().catch(e=>console.error(e))}
+
+/* medsos dan keterangan terdaftar ikut di dalam layout, jadi di sini cukup jalan ke sana */
+function isiMedsos(w){w.replaceChildren(baris(tombol("Atur di Layout",()=>bukaAlat("layout","p"+(S.layout?S.layout.no:""))," p")),p("Medsos dan keterangan terdaftar ada di pita paling bawah setiap layout. Ada banyak desain pita, dan teks, ikon, serta warnanya bisa diubah di sana."))}
 
 /* ============ 1. BACKGROUND: unggah gambar saja ============
    Awalnya memenuhi kertas dan terpotong rata di tepi. S.bg = {z,x,y}: z = besar (1 = pas memenuhi kertas), x,y = geseran dari tengah
@@ -460,7 +463,7 @@ function bukaAlat(k,id=""){const a=ALAT[alat=k];a.minta=id;$("fjudul").textConte
   if(a.fr){if(a.siap)mintaAlat(k,id);return}
   bingkai(k,f=>{f.src=k+".html?v="+VERSI},()=>periksaAlat(k))}
 /* VERSI dinaikkan setiap kali halaman alat berubah, supaya browser tidak memakai salinan lama */
-const VERSI="20261231b",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
+const VERSI="20261231c",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
 /* alat dianggap terbuka kalau sudah mengirim "siap". Kalau tidak juga datang, gagal() dijalankan */
 function bingkai(k,isi,gagal){const a=ALAT[k],f=a.fr=document.createElement("iframe");f.title=a.n;f.hidden=alat!==k;f.allow="clipboard-write";isi(f);let t=0;
   f.onload=()=>{clearTimeout(t);t=setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;gagal()},6000)};document.querySelector(".fi").append(f);return f}
