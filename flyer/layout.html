@@ -39,6 +39,11 @@ button.main,button.main:hover{background:#c0121a;border-color:#c0121a;color:#fff
 .tanam #nav{position:sticky;top:0;z-index:2;background:#fff;padding:12px 8px;margin:-28px -8px 0}.tanam #done:not(:hover){background:none;color:inherit;border-color:#a9bcd8;font-weight:500}.tanam{scroll-padding-top:130px}
 .desain{display:grid;gap:6px;max-height:330px;overflow-y:auto;padding:4px;border:1px solid #a9bcd8;border-radius:12px;background:#dfe6f0;margin-bottom:12px}[data-theme=dark] .desain{background:#a9b4c9}.desain button,.desain.desain.desain button{background:#f4f7fb;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;min-height:44px;display:flex;align-items:center}.desain button[aria-pressed=true],.desain.desain.desain button[aria-pressed=true]{border-color:#d6335f;background:#f4f7fb}.desain button>svg{display:block;width:100%;height:auto;pointer-events:none}
 button.pal,button.pal:hover{width:44px;height:44px;padding:0;border-radius:12px}button.pal[aria-pressed=true]{outline:3px solid #1673ff;outline-offset:2px}
+#dl{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border:0;border-radius:18px;padding:18px;background:#fff;color:#0b2468;overflow:auto}#dl::backdrop{background:rgba(8,15,45,.6)}#dl header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:19px}#dl-cari{width:100%;box-sizing:border-box;margin-bottom:10px;min-height:46px;padding:8px 14px;border:1px solid #a9bcd8;border-radius:12px;background:#fff;color:#0b2468;font:inherit;font-size:16px}#dl-isi{display:flex;flex-direction:column;gap:8px;align-items:flex-start}#dl-isi .dr{width:100%;text-align:left;border-radius:12px;padding:11px 14px;display:block}.dr b,.dr small{display:block;overflow-wrap:anywhere}.dr small{font-size:14px;font-weight:500;margin-top:3px}.drn{margin:4px 0;overflow-wrap:anywhere}.cat summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:700}.cat p{overflow-wrap:anywhere;white-space:pre-line}#draf .seg{flex-wrap:wrap}
+[data-theme=dark] #dl{background:#141c3f;color:#eef1fb}[data-theme=dark] #dl-cari{background:#1d2750;color:#eef1fb;border-color:#3a4a85}
+details.rancang{border:1px solid #a9bcd8;border-radius:12px;background:#fff;margin:4px 0 10px}.rancang summary{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;cursor:pointer;font-size:15px;list-style:none}.rancang summary::-webkit-details-marker{display:none}.rancang summary small{margin-left:auto;font-size:13px;font-weight:700}.rancang summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 4px}.rancang[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:420px;overflow-y:auto;padding:8px}.dua:empty{display:none}.rancang .dua button{border-radius:10px;padding:0;overflow:hidden;border:2px solid #c6d3e6;background:#fff;color:#0b2468;display:flex;flex-direction:column;justify-content:space-between}.rancang .dua button[aria-pressed=true]{border-color:#d6335f}.dua button>svg{display:block;width:100%;height:auto;pointer-events:none}.dua button>span{display:block;width:100%;padding:6px 4px;font-size:13px;font-weight:700;background:#e6eef8;text-align:center}
+[data-theme=dark] details.rancang{background:#1d2750;border-color:#3a4a85}[data-theme=dark] .rancang .dua button.dua,[data-theme=dark] .rancang.rancang .dua button{background:#fff;color:#0b2468;border-color:#fff}[data-theme=dark] .rancang.rancang .dua button[aria-pressed=true]{border-color:#ff5c8a}
 button.ik{padding:9px 11px;line-height:0;border-radius:12px}
 .depan{position:absolute;inset:0;pointer-events:none;background:var(--depan) 0 0/100% 100% no-repeat}
 .ruang{position:absolute;left:36px;right:36px;top:36px;pointer-events:none;border:3px dashed #7f8fb0;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#4c5a7c;font-weight:700;font-size:40px;text-align:center}.adadepan .ruang{display:none}
@@ -52,9 +57,10 @@ button.ik{padding:9px 11px;line-height:0;border-radius:12px}
 
 </style></head><body>
 <div class="tab"><button data-t="" aria-pressed="true">Layout</button><button data-t="1" aria-pressed="false">Isi dan gaya</button></div>
-<aside><h1>Isi template</h1><p>Isi sekali di sini, semua 100 layout ikut berubah. Tanda | memisahkan kolom. Tekan Ubah pada sebuah layout untuk mengatur bentuk dan posisinya.</p><form id="sets"></form><form id="fields"></form>
+<aside><h1>Isi template</h1><p>Isi sekali di sini, semua 100 layout ikut berubah. Tanda | memisahkan kolom. Tekan Ubah pada sebuah layout untuk mengatur bentuk dan posisinya.</p><fieldset id="draf"></fieldset><form id="sets"></form><form id="fields"></form>
 <div class="seg"><button id="proj-save">Simpan proyek</button><label class="btn">Buka proyek<input type="file" id="proj-open" accept=".json,application/json" hidden></label><button id="reset">Kembalikan contoh</button></div><p id="note" class="warn" role="status"></p></aside>
 <main><nav id="nav" aria-label="Gaya layout"></nav><div id="gallery"></div></main>
+<dialog id="dl" aria-labelledby="dl-j"><header><b id="dl-j">Pilih draf flyer</b><button type="button" id="dl-tutup">Tutup</button></header><input type="search" id="dl-cari" placeholder="Cari nama event" aria-label="Cari nama event" hidden><div id="dl-isi" aria-live="polite"></div></dialog>
 <div id="ed" role="dialog" aria-modal="true" aria-label="Ubah layout" hidden><header><b id="ed-n"></b><span><button id="undo">Urungkan</button><button id="redo">Ulangi</button><button id="ed-reset">Kembali ke asli</button><button id="ed-png">Unduh PNG</button><button id="done" class="main">Selesai</button><button id="ed-pakai" class="main">Pakai di flyer</button></span></header><div id="stage"><div id="zoom"><div id="post"></div><div id="ov"></div></div></div><div id="pan"></div></div>
 <div id="probe" aria-hidden="true"></div>
 <script>//---------------------------------------------------------------------
@@ -2392,6 +2398,8 @@ const colors = (t, D, cb) => {
   }[t];
 };
 
+/* link panjang boleh terpotong di mana saja, link pendek hanya di garis miring */
+const urlPotong = u => String(u || '').split('/').map(x => (x.length > 18 ? x.match(/.{1,10}/g) : [x]).map(y => `<span style="white-space: nowrap">${esc(y)}</span>`).join('<wbr>')).join('/<wbr>');
 const qrSvg = (text, size) => {
   const q = qrcode(0, 'M'); q.addData(/^https?:/.test(text) ? text : 'https://' + text); q.make();
   const n = q.getModuleCount(); let d = '';
@@ -2402,10 +2410,10 @@ const qrSvg = (text, size) => {
 // Pilihan susunan isi per bagian. Setiap fungsi mengembalikan HTML berukuran em.
 const col = (gap, x = '') => `display: flex; flex-direction: column; gap: ${gap}em; ${x}`;
 const VAR = {
-  T: [0, 1, 2], B: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], H: [1, 5, 2, 3], F: [1, 2, 3, 4], P: [0, 1, 2, 3], R: [0, 1, 2, 3, 4, 5],
+  T: [0, 1, 2], B: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], H: [1, 5, 2, 3], F: [1, 2, 3, 4], P: [0, 1, 2, 3], N: [0], R: [0, 1, 2, 3, 4, 5],
   L: ['v6', 'v8', 'v11', 'v14', 'h6', 'h8', 'h11', 'h14', 'V6', 'V8', 'V11', 'V14', 'V18', 'H6', 'H8', 'H11']
 };
-const CAP = { T: 21, B: 18, H: 22, F: 20, P: 21, R: 20, L: 19 };
+const CAP = { T: 21, B: 18, H: 22, F: 20, P: 21, N: 21, R: 20, L: 19 };
 const PEN = { B: { 7: .84, 8: .84, 9: .84, 11: .97 }, T: { 2: .98 }, P: { 2: .9, 3: .9 }, R: { 4: .9, 5: .9 } };
 const LAY = {
   T(v, D, C) {
@@ -2445,9 +2453,11 @@ const LAY = {
     const it = lines(D.F), f = (x, i) => `<div style="display: flex; gap: .55em; align-items: center">${ico('check', 1.15, C)}${tx('F|' + i, x)}</div>`;
     return v === 1 ? it.map(f).join('') : `<div style="display: grid; grid-template-columns: repeat(${v}, 1fr); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(it.length / v) || 1}, auto); gap: .45em 1em">${it.map(f).join('')}</div>`;
   },
-  P(v, D, C) {
+  N: (v, D, C) => kontak('', D, C, 1),
+  P(v, D, C, kt) {
     const sm = v > 1; const a = `<div style="${col(.3)}"><div style="font-size: ${sm ? 1.18 : 1.4}em; line-height: 1.15; font-weight: 800; color: ${C.hi}">${tx('P1', D.P1)}</div><div>${tx('P2', D.P2)}</div></div>`;
     const b = `<div style="background: ${C.box}; color: ${C.boxT}; border-radius: .8em; padding: ${sm ? '.4em .6em' : '.55em .8em'}; display: flex; gap: .6em; align-items: center; font-size: .92em">${sm ? '' : ico('chat', 1.9, { ac: 'rgba(255,255,255,.2)', on: '#ffffff' })}<div>${cells(D.P3).map(([l, ...x], i) => `<div>${tx('P3|' + i + '|0', l)}: <b style="white-space: nowrap; font-weight: 700">${tx('P3|' + i + '|1', x.join(' '))}</b></div>`).join('')}</div></div>`;
+    if (!D.P3.trim() || kt && kt.nk) return a;
     return v % 2 ? `<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2em; align-items: center">${a}${b}</div>` : a + b;
   },
   R(v, D, C) {
@@ -2464,14 +2474,230 @@ const LAY = {
     const it = cells(D.L), q = +v.slice(1), side = 'vh'.includes(v[0]), up = 'vV'.includes(v[0]);
     const f = ([l, u = ''], i) => {
       const t = `<div style="font-weight: 700; ${up ? 'text-align: center' : ''}">${tx('L|' + i + '|0', l)}</div>`;
-      const b = `<div style="background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.1em; padding: .32em .9em; text-align: center"><span data-p="L|${i}|1">${String(u).split('/').map(x => `<span style="white-space: nowrap">${esc(x)}</span>`).join('/<wbr>')}</span></div>`;
+      const b = `<div style="background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.1em; padding: .32em .9em; text-align: center"><span data-p="L|${i}|1">${urlPotong(u)}</span></div>`;
       return up ? `<div style="${col(.5, 'align-items: center; justify-content: center')}">${t}${qrSvg(u, q)}${b}</div>`
         : `<div style="display: flex; gap: .9em; align-items: center; justify-content: center">${qrSvg(u, q)}<div style="${col(.5, 'align-items: flex-start')}">${t}${b}</div></div>`;
     };
     return `<div style="display: grid; grid-template-columns: repeat(${side ? it.length || 1 : 1}, 1fr); gap: 1em 1.4em">${it.map(f).join('')}</div>`;
   }
 };
-const HEAD = { T: 'hT', B: 'hB', H: 'hH', F: 'hF', P: 'hP', R: 'hR' };
+const HEAD = { T: 'hT', B: 'hB', H: 'hH', F: 'hF', P: 'hP', N: 'hN', R: 'hR' };
+
+// ===== Desain isi per bagian =====
+/* RANCANG[k] = daftar [id, nama]. Desain terpilih disimpan di D['ds' + k] (semua layout) atau b.ds / b.dn (satu kotak saja).
+   '' = susunan asli. Setiap desain punya beberapa susunan (kolom, tegak, mendatar), yang paling muat dipilih otomatis oleh best().
+   Bentuk nama susunan: 'D:<id>:<susunan>', untuk tempat 'D:<id tempat>:<id narahubung>:<susunan>'. id jangan diganti karena tersimpan. */
+const RANCANG = {
+  T: [['garis', 'Garis waktu'], ['nomor', 'Langkah bernomor'], ['ikonrel', 'Garis berikon'], ['kalender', 'Kalender'], ['kartu', 'Kartu'], ['garisatas', 'Kartu garis atas'], ['label', 'Label'], ['panah', 'Panah'], ['tabel', 'Tabel'], ['zigzag', 'Zigzag'], ['kapsul', 'Kapsul'], ['tangga', 'Tangga'], ['tanggal', 'Tanggal besar'], ['warna', 'Kartu warna']],
+  B: [['kepala', 'Kartu berkepala'], ['chip', 'Chip'], ['chipgaris', 'Chip garis'], ['centang', 'Centang'], ['nomor', 'Bernomor'], ['kiri', 'Garis kiri'], ['tabel', 'Tabel'], ['garisbawah', 'Judul garis bawah'], ['bingkai', 'Bingkai'], ['tengah', 'Rata tengah'], ['samping', 'Label samping'], ['warna', 'Kartu warna'], ['kartu', 'Kartu lembut'], ['panah', 'Panah']],
+  H: [['kartuatas', 'Kartu ikon'], ['podium', 'Podium'], ['utama', 'Piala besar'], ['medali', 'Medali'], ['hexa', 'Segi enam'], ['kartu', 'Kartu'], ['kapsul', 'Kapsul'], ['pita', 'Pita'], ['garis', 'Garis pemisah'], ['chip', 'Chip'], ['angka', 'Angka besar'], ['bintang', 'Bintang'], ['kiri', 'Garis kiri'], ['warna', 'Kartu warna']],
+  F: [['kartu', 'Kartu'], ['kapsul', 'Kapsul'], ['kotak', 'Kotak centang'], ['ikon', 'Ikon'], ['kartuatas', 'Kartu ikon'], ['nomor', 'Bernomor'], ['garis', 'Garis pemisah'], ['chip', 'Chip'], ['chipgaris', 'Chip garis'], ['bintang', 'Bintang'], ['panah', 'Panah'], ['kiri', 'Garis kiri'], ['rel', 'Garis titik'], ['warna', 'Kartu warna']],
+  P: [['pin', 'Pin'], ['kartu', 'Kartu pin'], ['pita', 'Pita nama'], ['peta', 'Peta kecil'], ['gedung', 'Gedung'], ['papan', 'Papan nama'], ['tiket', 'Tiket'], ['tengah', 'Rata tengah'], ['kiri', 'Garis kiri'], ['kapsul', 'Kapsul nama'], ['garisbawah', 'Garis bawah'], ['warna', 'Kartu warna']],
+  N: [['kapsul', 'Kapsul'], ['kartu', 'Kartu'], ['tombol', 'Tombol nomor'], ['balon', 'Balon chat'], ['wa', 'Hijau WhatsApp'], ['inisial', 'Lingkaran inisial'], ['telepon', 'Telepon'], ['tabel', 'Tabel'], ['putus', 'Garis putus'], ['kiri', 'Garis kiri'], ['tengah', 'Teks tengah'], ['warna', 'Kartu warna']],
+  R: [['kartu', 'Kartu harga'], ['kepala', 'Kartu berkepala'], ['labelharga', 'Label harga'], ['tiket', 'Tiket'], ['kupon', 'Kupon'], ['unggulan', 'Harga unggulan'], ['tabel', 'Tabel'], ['kiri', 'Garis kiri'], ['pita', 'Pita'], ['tengah', 'Rata tengah'], ['kapsul', 'Kapsul harga'], ['warna', 'Kartu warna']],
+  L: [['kartu', 'Kartu'], ['bingkai', 'Bingkai pindai'], ['kepala', 'Kartu berkepala'], ['hp', 'Layar HP'], ['balon', 'Balon'], ['kupon', 'Kupon'], ['pita', 'Pita'], ['warna', 'Kartu warna'], ['kapsul', 'Kapsul'], ['garis', 'Garis pemisah'], ['tombol', 'Tombol panah'], ['polos', 'Polos']]
+};
+Object.assign(ICON, {
+  phone: '<path d="M7 4h3l1.500 4-2 1.500a10 10 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2z"></path>',
+  school: '<path d="M4 20V10l8-5 8 5v10zM9.500 20v-5h5v5M8 12h.01M16 12h.01M12 10h.01"></path>',
+  book: '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"></path>',
+  people: '<circle cx="9" cy="8.500" r="3"></circle><path d="M3.500 19c0-3.500 2.500-5.500 5.500-5.500s5.500 2 5.500 5.500M15 6a3 3 0 0 1 0 5.500M17 14c2 .6 3.500 2.300 3.500 5"></path>',
+  next: '<path d="M9 5.500l6.500 6.500L9 18.500"></path>'
+});
+const dd = (s, h = '') => `<div style="${s}">${h}</div>`, ds2 = (s, h = '') => `<span style="${s}">${h}</span>`;
+const kol = (n, g = '.6em .8em', x = '') => `display: grid; grid-template-columns: repeat(${n}, 1fr); gap: ${g}; ${x}`;
+const brs = (g = '.65em', x = '') => `display: flex; align-items: center; gap: ${g}; ${x}`;
+const garisSvg = (n, size, c, w = 1.9, f = 'none') => `<svg aria-hidden="true" width="${size}em" height="${size}em" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block; width: ${size}em; height: ${size}em">${ICON[n]}</svg>`;
+const bulatan = (h, size, C, x = '') => ds2(`flex: none; width: ${size}em; height: ${size}em; border-radius: 50%; background: ${C.ac}; color: ${C.on}; display: flex; align-items: center; justify-content: center; ${x}`, ds2('font-weight: 800; line-height: 1', h));
+const hexaIkon = (n, size, C) => ds2(`flex: none; width: ${size}em; height: ${size * 1.1}em; background: ${C.ac}; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; align-items: center; justify-content: center`, garisSvg(n, size * .6, C.on));
+/* rapat = susunan hemat tempat (akhiran r) */
+let rapat = 0; const pad = () => rapat ? '.24em .55em' : '.55em .75em';
+const lembut = C => `background: ${C.soft}; border-radius: .9em; padding: ${pad()}; box-sizing: border-box`, isiAc = C => `background: ${C.ac}; color: ${C.on}; border-radius: .9em; padding: ${pad()}; box-sizing: border-box`;
+const pil = (C, h, x = '') => dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.2em; padding: .24em .85em; ${x}`, h);
+const EKOR = 'polygon(0 0, 100% 0, calc(100% - .75em) 50%, 100% 100%, 0 100%)';
+/* ikon yang cocok dengan kata di dalam teks */
+const ikonKata = (s, i, asal) => { const t = String(s).toLowerCase(); for (const [r, n] of [[/uang|tunai|rupiah|beasiswa/, 'money'], [/medali/, 'medal'], [/piala|trofi|juara/, 'cup'], [/^e-|digital|online|akses|website/, 'screen'], [/piagam|sertifikat/, 'cert'], [/soal|buku|modul|copy|pembahasan/, 'book'], [/teman|koneksi|relasi|komunitas/, 'people'], [/sekolah/, 'school']]) if (r.test(t)) return n; return asal || 'star'; };
+
+/* satu butir daftar, dipakai Hadiah dan Benefit */
+function butir(s, x, i, C, n, jml, tot) {
+  if (s === 'kartu') return dd(lembut(C) + '; ' + brs(), ico(n, 1.8, C) + dd('', x));
+  if (s === 'kapsul') return dd(`background: ${C.soft}; border-radius: 2em; padding: .3em 1em .3em .35em; ` + brs(), ico(n, 1.7, C) + dd('', x));
+  if (s === 'nomor') return dd(brs(), bulatan(i + 1, 1.7, C) + dd('', x));
+  if (s === 'angka') return dd(brs('.6em', `border-bottom: .08em solid ${C.line}; padding-bottom: .2em`), ds2(`flex: none; min-width: 1em; font-size: 1.9em; line-height: 1; font-weight: 800; color: ${C.hi}`, i + 1) + dd('', x));
+  if (s === 'garis') return dd(brs('.6em', `border-bottom: .08em solid ${C.line}; padding: .1em 0 .45em`), garisSvg(n, 1.5, C.hi) + dd('', x));
+  if (s === 'chip') return dd(`background: ${C.ac}; color: ${C.on}; border-radius: 1.4em; padding: .32em .95em; font-weight: 700; text-align: center`, x);
+  if (s === 'chipgaris') return dd(`border: .11em solid ${C.hi}; border-radius: 1.4em; padding: .28em .9em; text-align: center`, x);
+  if (s === 'kotak') return dd(brs(), ds2(`flex: none; width: 1.25em; height: 1.25em; border: .13em solid ${C.hi}; border-radius: .3em; box-sizing: border-box; display: flex; align-items: center; justify-content: center`, garisSvg('check', 1.2, C.hi, 3.6)) + dd('', x));
+  if (s === 'bintang') return dd(brs('.5em'), garisSvg('star', 1.5, C.hi, 1.5, C.hi) + dd('', x));
+  if (s === 'ikon') return dd(brs(), ico(n, 1.8, C) + dd('', x));
+  if (s === 'panah') return dd(brs('.4em'), garisSvg('next', 1.1, C.hi, 4) + dd('', x));
+  if (s === 'kiri') return dd(`border-left: .28em solid ${C.hi}; background: ${C.soft}; border-radius: 0 .6em .6em 0; padding: .4em .7em`, x);
+  if (s === 'kartuatas') return dd(lembut(C) + `; ${col(rapat ? .15 : .4, 'align-items: center; text-align: center; justify-content: center')}`, ico(n, rapat ? 1.7 : 2.4, C) + dd('', x));
+  if (s === 'hexa') return dd(col(.4, 'align-items: center; text-align: center'), hexaIkon(n, 2.9, C) + dd('', x));
+  if (s === 'pita') return dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; padding: .36em 1.5em .36em .7em; font-weight: 700; ` + brs('.5em'), garisSvg(n, 1.4, C.on) + dd('', x));
+  if (s === 'medali') return dd(brs('.55em'), `<svg aria-hidden="true" viewBox="0 0 24 30" style="flex: none; display: block; width: 2em; height: 2.5em"><path d="M6.500 15L3.500 29l5-2 3.500 2.500 3.500-2.500 5 2-3-14z" fill="${C.hi}" opacity=".55"></path><circle cx="12" cy="11" r="10.500" fill="${C.ac}"></circle><circle cx="12" cy="11" r="8" fill="none" stroke="${C.on}" stroke-width="1"></circle><text x="12" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="${C.on}">${i + 1}</text></svg>` + dd('', x));
+  if (s === 'rel') return dd('display: flex; gap: .6em; align-items: stretch', dd('flex: none; width: .8em; display: flex; flex-direction: column; align-items: center', dd(`flex: none; width: .8em; height: .8em; margin-top: .25em; border-radius: 50%; background: ${C.hi}`) + ((i + 1) % jml && i < tot - 1 ? dd(`flex: 1; width: .14em; background: ${C.line}; margin-bottom: -.25em`) : '')) + dd('padding-bottom: .5em', x));
+  return dd(isiAc(C) + '; ' + brs('.55em'), garisSvg(n, 1.5, C.on) + dd('font-weight: 700', x)); // warna
+}
+const daftarIsi = (s, arr, it, p, C, ikon) => {
+  const B = it.map((x, i) => butir(s, tx(p + '|' + i, x), i, C, ikon(x, i), Math.ceil(it.length / (+arr || 1)), it.length));
+  if (arr === 'f') return dd('display: flex; flex-wrap: wrap; gap: .5em; justify-content: center', B.join(''));
+  const n = +arr, turun = ['nomor', 'angka', 'rel', 'garis'].includes(s) && n < it.length;
+  return dd(turun ? `display: grid; grid-template-columns: repeat(${n}, 1fr); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(it.length / n) || 1}, auto); gap: ${s === 'rel' ? '0' : '.45em'} 1em` : kol(n, rapat ? '.28em .45em' : '.5em .7em'), B.join(''));
+};
+const BULAN = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun', 'jul', 'agu', 'sep', 'okt', 'nov', 'des'];
+const tanggalnya = s => { const m = /(\d{1,2})\s+([a-z]{3,})/i.exec(s || ''), b = m && BULAN.find(q => m[2].toLowerCase().startsWith(q)); return b ? [m[1], b.toUpperCase()] : null; };
+
+const DSN = {
+  T([, s, arr], D, C) {
+    const it = cells(D.T).map(([l, ...x], i) => ({ i, l: tx('T|' + i + '|0', l), t: tx('T|' + i + '|1', x.join(' ')), raw: x.join(' '), ik: TI[i] || 'star' })), n = it.length || 1, h = arr === 'h';
+    const isi = (a, x = '') => dd(`${x}`, dd('font-size: .84em', a.l) + dd('font-weight: 700', a.t)), grd = (f, g = rapat ? '.3em .5em' : '.6em .7em') => dd(kol(h ? n : 1, g), it.map(f).join(''));
+    /* penanda yang dihubungkan garis */
+    const rel = (mark, lebar) => h
+      ? dd(kol(n, '0'), it.map((a, i) => dd('text-align: center', dd(`display: flex; align-items: center; height: ${lebar}em; margin-bottom: .4em`, dd(`flex: 1; height: .16em; background: ${i ? C.hi : 'transparent'}`) + mark(a, i) + dd(`flex: 1; height: .16em; background: ${i < n - 1 ? C.hi : 'transparent'}`)) + isi(a, 'padding: 0 .35em'))).join(''))
+      : dd('', it.map((a, i) => dd('display: flex; gap: .75em; align-items: stretch', dd(`flex: none; width: ${lebar}em; display: flex; flex-direction: column; align-items: center`, mark(a, i) + (i < n - 1 ? dd(`flex: 1; width: .16em; background: ${C.hi}`) : '')) + isi(a, i < n - 1 ? 'padding-bottom: .65em' : ''))).join(''));
+    if (s === 'garis') return rel(() => ds2(`flex: none; width: 1.1em; height: 1.1em; border-radius: 50%; border: .26em solid ${C.hi}; box-sizing: border-box`), 1.1);
+    if (s === 'nomor') return rel((a, i) => bulatan(i + 1, 1.9, C), 1.9);
+    if (s === 'ikonrel') return rel(a => ico(a.ik, 2.3, C), 2.3);
+    if (s === 'kalender') return grd(a => { const t = tanggalnya(a.raw), k = dd('flex: none; width: 3em; border-radius: .45em; overflow: hidden; background: #ffffff; color: ' + D.navy + `; text-align: center; box-shadow: 0 0 0 .1em ${C.hi}`, dd(`background: ${C.ac === '#ffffff' ? D.navy : C.ac}; color: #ffffff; font-weight: 700; line-height: 1.25`, ds2('font-size: .72em', t ? t[1] : '&nbsp;')) + dd('height: 1.75em; display: flex; align-items: center; justify-content: center', t ? ds2('font-size: 1.45em; line-height: 1; font-weight: 800', t[0]) : garisSvg(a.ik, 1.4, D.navy))); return h ? dd(col(.45, 'align-items: center; text-align: center'), k + isi(a)) : dd(brs('.8em'), k + isi(a)); });
+    if (s === 'kartu') return grd(a => dd(lembut(C) + '; ' + (h ? col(.4) : brs()), ico(a.ik, 2.1, C) + isi(a)));
+    if (s === 'garisatas') return grd(a => dd(`background: ${C.soft}; border-top: .28em solid ${C.hi}; border-radius: 0 0 .7em .7em; padding: .5em .7em`, isi(a)));
+    if (s === 'label') return grd(a => dd(col(.3, 'align-items: ' + (h ? 'center; text-align: center' : 'flex-start')), pil(C, ds2('font-size: .86em', a.l)) + dd('font-weight: 700', a.t)));
+    if (s === 'panah') return grd((a, i) => dd(`background: ${i % 2 ? C.soft : C.ac}; color: ${i % 2 ? C.fg : C.on}; clip-path: ${h && i ? 'polygon(0 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 0 100%, 1em 50%)' : 'polygon(0 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 0 100%)'}; padding: ${rapat ? .22 : .5}em 1.4em ${rapat ? .22 : .5}em ${h && i ? 1.5 : .8}em; ${h ? 'margin-right: -.55em' : ''}`, isi(a)), h ? '0' : rapat ? '.22em' : '.4em');
+    if (s === 'tabel') return dd('', it.map((a, i) => dd(`display: flex; gap: 1em; justify-content: space-between; align-items: center; padding: .42em .1em; ${i ? `border-top: .09em solid ${C.line}` : ''}`, dd('', a.l) + dd('font-weight: 700; text-align: right', a.t))).join(''));
+    if (s === 'zigzag') return dd('', it.map((a, i) => { const kiri = i % 2 === 0; return dd('display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 .7em', dd('text-align: right; padding: .1em 0 .4em', kiri ? isi(a) : '') + dd('display: flex; flex-direction: column; align-items: center', dd(`flex: none; width: 1em; height: 1em; border-radius: 50%; background: ${C.hi}; margin-top: .2em`) + dd(`flex: 1; width: .16em; background: ${i < n - 1 ? C.hi : 'transparent'}; margin-bottom: -.2em`)) + dd('padding: .1em 0 .4em', kiri ? '' : isi(a))); }).join(''));
+    if (s === 'kapsul') return grd(a => dd(`background: ${C.soft}; border-radius: 3em; padding: .35em 1.1em .35em .4em; ` + brs(), ico(a.ik, 2.3, C) + isi(a)));
+    if (s === 'tangga') return h ? dd(kol(n, '.4em', 'align-items: end'), it.map((a, i) => dd(`background: ${i === n - 1 ? C.ac : C.soft}; color: ${i === n - 1 ? C.on : C.fg}; border-radius: .6em .6em 0 0; padding: .45em .6em ${.5 + i * .9}em`, isi(a))).join('')) : dd(col(.4), it.map((a, i) => dd(`margin-left: ${i * 1.3}em; background: ${i === n - 1 ? C.ac : C.soft}; color: ${i === n - 1 ? C.on : C.fg}; border-radius: .6em; padding: .4em .7em`, isi(a))).join(''));
+    if (s === 'tanggal') return grd(a => dd(h ? `border-left: .09em solid ${C.line}; padding-left: .7em` : '', dd(`font-weight: 800; font-size: 1.14em; line-height: 1.2; color: ${C.hi}`, a.t) + dd('font-size: .86em', a.l)));
+    return grd(a => dd(isiAc(C) + '; ' + (h ? col(.35) : brs()), garisSvg(a.ik, 1.8, C.on) + isi(a)));
+  },
+  B([, s, arr], D, C) {
+    const gs = ['B1', 'B2', 'B3', 'B4'].map(k => ({ k, a: lines(D[k]) })).filter(g => g.a.length), c = +arr[0], sub = +arr[1], w = s === 'warna', hi = w ? C.on : C.hi;
+    const jd = g => tx(g.k + '|0', g.a[0]), X = g => g.a.slice(1).map((x, j) => tx(g.k + '|' + (j + 1), x));
+    const kisi = (L, f) => dd(`display: grid; grid-template-columns: repeat(${sub}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(L.length / sub) || 1}, auto); gap: .22em .9em; justify-content: start`, L.map((x, i) => dd('display: flex; gap: .45em', f(i) + dd('', x))).join(''));
+    const titik = () => ds2(`flex: none; width: .34em; height: .34em; margin-top: .48em; border-radius: 50%; background: ${hi}`), wrap = (L, css, x = '') => dd(`display: flex; flex-wrap: wrap; gap: .32em; ${x}`, L.map(q => ds2(css, q)).join(''));
+    const sambung = L => L.map((q, i) => (i ? ds2(`color: ${hi}; font-weight: 800`, ' &bull; ') : '') + q).join('');
+    const band = (g, x) => dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .32em .8em; text-align: center; ${x}`, jd(g)), tebal = (g, x = '') => dd(`font-weight: 800; color: ${hi}; ${x}`, jd(g));
+    const f = {
+      kepala: g => dd(`background: ${C.soft}; border-radius: .8em`, band(g, 'border-radius: .8em .8em 0 0') + dd('padding: .5em .8em .6em', kisi(X(g), titik))),
+      chip: g => dd(col(.35), tebal(g) + wrap(X(g), `background: ${C.soft}; border-radius: 1em; padding: .14em .7em`)),
+      chipgaris: g => dd(col(.4), dd('display: flex', pil(C, jd(g))) + wrap(X(g), `border: .09em solid ${C.hi}; border-radius: 1em; padding: .1em .65em`)),
+      centang: g => dd(col(.4), pil(C, jd(g), 'text-align: center') + kisi(X(g), () => dd('margin-top: .1em', garisSvg('check', 1.15, C.hi, 3.6)))),
+      nomor: g => dd(col(.35), tebal(g, `border-bottom: .1em solid ${C.hi}; padding-bottom: .15em`) + kisi(X(g), i => ds2(`flex: none; width: 1.35em; height: 1.35em; border-radius: 50%; background: ${C.ac}; color: ${C.on}; display: flex; align-items: center; justify-content: center`, ds2('font-size: .72em; line-height: 1; font-weight: 800', i + 1)))),
+      kiri: g => dd(`border-left: .26em solid ${C.hi}; padding-left: .75em; ${col(.25)}`, tebal(g) + kisi(X(g), titik)),
+      tabel: (g, i) => dd(`display: grid; grid-template-columns: 9em 1fr; gap: 0 1em; padding: .4em 0; ${i ? `border-top: .09em solid ${C.line}` : ''}`, tebal(g) + dd('', X(g).join(', '))),
+      garisbawah: g => dd(col(.35), dd(`font-weight: 800; border-bottom: .16em solid ${C.hi}; padding-bottom: .2em`, jd(g)) + kisi(X(g), titik)),
+      bingkai: g => dd(`border: .1em solid ${C.hi}; border-radius: .9em; padding: 0 .8em .6em; ${col(.45, 'align-items: center')}`, band(g, 'border-radius: 0 0 .7em .7em; padding: .2em .9em') + dd('align-self: stretch', kisi(X(g), titik))),
+      tengah: g => dd('text-align: center; ' + col(.2), tebal(g) + dd('', sambung(X(g)))),
+      samping: g => dd(`display: flex; background: ${C.soft}; border-radius: .8em`, dd(`border-radius: .8em 0 0 .8em; flex: none; width: 8.200em; box-sizing: border-box; background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .45em .6em; display: flex; align-items: center`, dd('', jd(g))) + dd('padding: .45em .75em; align-self: center', X(g).join(', '))),
+      warna: g => dd(isiAc(C) + '; ' + col(.3), dd('font-weight: 800', jd(g)) + kisi(X(g), titik)),
+      kartu: g => dd(lembut(C) + '; ' + col(.3), tebal(g) + kisi(X(g), titik)),
+      panah: g => dd(col(.4), dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; clip-path: polygon(0 0, calc(100% - .8em) 0, 100% 50%, calc(100% - .8em) 100%, 0 100%); padding: .3em 1.3em .3em .7em`, jd(g)) + kisi(X(g), () => dd('margin-top: .22em', garisSvg('next', .85, C.hi, 4))))
+    }[s];
+    return dd(kol(Math.min(c, gs.length) || 1, s === 'tabel' ? '0 1.4em' : '.7em .9em'), gs.map(f).join(''));
+  },
+  H([, s, arr], D, C) {
+    const it = lines(D.H), ik = (x, i) => ikonKata(x, i, HI[i]);
+    if (s === 'podium' && arr === 'v') return dd(col(.28, 'align-items: center'), it.map((x, i) => dd(`width: ${52 + 48 * (i + 1) / it.length}%; box-sizing: border-box; text-align: center; background: ${i ? C.soft : C.ac}; color: ${i ? C.fg : C.on}; font-weight: ${i ? 500 : 700}; border-radius: ${i ? '.35em' : '.9em .9em .35em .35em'}; padding: .3em .5em`, (i ? '' : dd('display: flex; justify-content: center; margin-bottom: .1em', garisSvg(ik(x, i), 1.6, C.on))) + tx('H|' + i, x))).join(''));
+    if (s === 'podium') { const n = it.length, urut = []; it.forEach((_, i) => i % 2 ? urut.push(i) : urut.unshift(i)); return dd(kol(n, '.35em', 'align-items: end'), urut.map(i => dd(col(.35, 'align-items: center; text-align: center'), ico(ik(it[i], i), 2.2, C) + dd(`align-self: stretch; background: ${i ? C.soft : C.ac}; color: ${i ? C.fg : C.on}; border-radius: .6em .6em 0 0; padding: .4em .35em ${Math.max(.4, 3 - i * .62)}em; font-weight: ${i ? 500 : 700}`, tx('H|' + i, it[i])))).join('')); }
+    if (s === 'utama') return dd(brs('1.1em'), dd(`flex: none; width: 5.500em; height: 5.500em; border-radius: 50%; background: ${C.ac}; display: flex; align-items: center; justify-content: center`, garisSvg('cup', 3.6, C.on, 1.6)) + dd(kol(+arr, '.35em .9em', 'flex: 1'), it.map((x, i) => butir('panah', tx('H|' + i, x), i, C)).join('')));
+    return daftarIsi(s, arr, it, 'H', C, ik);
+  },
+  F: ([, s, arr], D, C) => daftarIsi(s, arr, lines(D.F), 'F', C, (x, i) => ['ikon', 'kartuatas', 'garis', 'warna'].includes(s) ? ikonKata(x, i, 'check') : 'check'),
+  N: ([, s, arr], D, C) => kontak(s, D, C, +arr),
+  P([, s, nk, arr], D, C, b) {
+    const a = tempat(s, D, C, arr[0] === 'b'); if (!D.P3.trim() || b && b.nk) return a;
+    const k = kontak(nk, D, C, +arr[1], arr[0] === 'b');
+    return arr[0] === 'b' ? dd('display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.1em; align-items: center', dd('', a) + dd('', k)) : a + k;
+  },
+  R([, s, arr], D, C) {
+    const it = cells(D.R).map(([t, p, u, d, n], i) => { const q = j => tx('R|' + i + '|' + j, [t, p, u, d, n][j] || ''); return { i, t: q(0), u: u ? ds2('font-size: .8em; font-weight: 500', q(2)) : '', d: d ? dd('font-weight: 700', q(3)) : '', n: n ? dd('font-size: .86em', q(4)) : '', p: q(1) }; }), n = it.length || 1, k = arr === 'h' ? n : 1;
+    const harga = (a, z = 1.75, c = '') => dd('', `<b style="white-space: nowrap; font-size: ${z}em; line-height: 1.12; font-weight: 800; ${c ? 'color: ' + c : ''}">${a.p}</b> ${a.u}`), G = (f, g = '.65em .8em', x = '') => dd(kol(k, g, x), it.map(f).join('')), kiri = (h, x = '') => dd('display: flex; ' + x, h), tag = a => pil(C, a.t, 'white-space: nowrap');
+    const tgh = 'align-items: center; text-align: center';
+    if (s === 'kartu') return G(a => dd(lembut(C) + '; ' + col(.3), kiri(tag(a)) + harga(a) + a.d + a.n));
+    if (s === 'kepala') return G(a => dd(`background: ${C.soft}; border-radius: .9em; text-align: center`, dd(`border-radius: .9em .9em 0 0; background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .3em .7em`, a.t) + dd('padding: .45em .7em .6em', harga(a, 1.85) + a.d + a.n)));
+    if (s === 'labelharga') return G(a => dd(col(.35), dd(`background: ${C.ac}; color: ${C.on}; clip-path: polygon(1.3em 0, 100% 0, 100% 100%, 1.3em 100%, 0 50%); padding: .4em .8em .45em 1.7em; border-radius: .3em`, dd('font-weight: 700; font-size: .86em', a.t) + harga(a, 1.6)) + a.d + a.n));
+    if (s === 'tiket') return G(a => dd(`background: ${C.soft}; display: flex; align-items: stretch; border-radius: .7em`, dd(`border-radius: .7em 0 0 .7em; flex: none; background: ${C.ac}; color: ${C.on}; padding: .55em .8em; display: flex; flex-direction: column; justify-content: center`, dd('font-weight: 700; font-size: .86em', a.t) + harga(a, 1.45)) + dd(`border-left: .16em dashed ${C.bg}; padding: .55em .8em; align-self: stretch; display: flex; flex-direction: column; justify-content: center`, a.d + a.n)));
+    if (s === 'kupon') return G(a => dd(`border: .14em dashed ${C.hi}; border-radius: .8em; padding: .5em .8em; ${col(.25, tgh)}`, tag(a) + harga(a, 1.75, C.hi) + a.d + a.n));
+    if (s === 'unggulan') return G(a => dd((a.i ? `border: .1em solid ${C.line}; border-radius: .9em; padding: .55em .8em; ` : isiAc(C) + '; ') + col(.2), dd('font-weight: 700', a.t) + harga(a, a.i ? 1.55 : 1.9) + a.d + a.n));
+    if (s === 'tabel') return dd('', it.map(a => dd(`display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: .45em 0; ${a.i ? `border-top: .09em solid ${C.line}` : ''}`, dd('', dd(`font-weight: 800; color: ${C.hi}`, a.t) + a.d + a.n) + dd('text-align: right; flex: none', harga(a, 1.55)))).join(''));
+    if (s === 'kiri') return G(a => dd(`border-left: .28em solid ${C.hi}; padding-left: .8em; ${col(.15)}`, dd('font-weight: 700', a.t) + harga(a, 1.8, C.hi) + a.d + a.n));
+    if (s === 'pita') return G(a => dd(col(.35), kiri(dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; font-weight: 700; padding: .28em 1.5em .28em .8em; white-space: nowrap`, a.t)) + harga(a) + a.d + a.n));
+    if (s === 'tengah') return G(a => dd(col(.2, tgh), dd(`font-weight: 700; border-bottom: .16em solid ${C.hi}; padding: 0 .4em .1em`, a.t) + harga(a, 1.9) + a.d + a.n));
+    if (s === 'kapsul') return G(a => dd(col(.3, tgh), dd('font-weight: 700', a.t) + dd(`background: ${C.ac}; color: ${C.on}; border-radius: 2em; padding: .2em 1.1em .3em`, harga(a, 1.55)) + a.d + a.n));
+    return G(a => dd(isiAc(C) + '; ' + col(.25), dd('font-weight: 700', a.t) + harga(a, 1.8) + a.d + a.n));
+  },
+  L([, s, arr], D, C) {
+    const it = cells(D.L), rapat = arr[0] === 'a', tegak = arr[1] === 'v', q = +arr.slice(2), n = rapat ? it.length || 1 : 1;
+    const url = i => `<span data-p="L|${i}|1">${urlPotong(it[i][1])}</span>`;
+    const f = ([l, u = ''], i) => {
+      const t = dd('font-weight: 700', tx('L|' + i + '|0', l)), qr = qrSvg(u, q), alamat = pil(C, url(i), 'text-align: center'), S = (isi, x = '', g = .5) => dd((tegak ? col(g, 'align-items: center; justify-content: center; text-align: center') : brs('.9em', 'justify-content: center')) + '; ' + x, isi), T = h => dd(col(.4, tegak ? 'align-items: center' : 'align-items: flex-start'), h);
+      if (s === 'kartu') return S(qr + T(t + alamat), lembut(C));
+      if (s === 'bingkai') { const p = (x, y) => dd(`position: absolute; ${x}: 0; ${y}: 0; width: 1.1em; height: 1.1em; border-${x}: .22em solid ${C.hi}; border-${y}: .22em solid ${C.hi}; box-sizing: border-box`); return S(dd('position: relative; padding: .4em; flex: none', qr + p('left', 'top') + p('right', 'top') + p('left', 'bottom') + p('right', 'bottom')) + T(t + dd('', url(i)))); }
+      if (s === 'kepala') return dd(`background: ${C.soft}; border-radius: .9em; text-align: center`, dd(`border-radius: .9em .9em 0 0; background: ${C.ac}; color: ${C.on}; padding: .3em .7em`, t) + S(qr + dd('font-weight: 700', url(i)), 'padding: .5em .7em .55em', .35));
+      if (s === 'hp') return S(dd(`flex: none; background: ${C.ac}; border-radius: .9em; padding: .75em .45em .85em; position: relative`, dd(`position: absolute; left: 50%; top: .3em; width: 1.6em; height: .16em; margin-left: -.8em; border-radius: .1em; background: ${C.on}`) + qr + dd(`position: absolute; left: 50%; bottom: .22em; width: .4em; height: .4em; margin-left: -.2em; border-radius: 50%; background: ${C.on}`)) + T(t + dd('', url(i))));
+      if (s === 'balon') { const bl = dd(`background: ${C.ac}; color: ${C.on}; border-radius: .8em; padding: .35em .8em; position: relative; text-align: center`, t + dd(tegak ? `position: absolute; left: 50%; bottom: -.35em; width: .8em; height: .8em; margin-left: -.4em; background: ${C.ac}; transform: rotate(45deg)` : `position: absolute; left: -.35em; top: 50%; width: .8em; height: .8em; margin-top: -.4em; background: ${C.ac}; transform: rotate(45deg)`)); return tegak ? S(bl + qr + dd('font-weight: 700', url(i)), '', .6) : S(qr + T(bl + dd('font-weight: 700', url(i)))); }
+      if (s === 'kupon') return S(qr + T(t + dd(`font-weight: 700; color: ${C.hi}`, url(i))), `border: .14em dashed ${C.hi}; border-radius: .8em; padding: .5em .8em`);
+      if (s === 'pita') return S(qr + T(t + dd(`background: ${C.ac}; color: ${C.on}; clip-path: polygon(0 0, 100% 0, calc(100% - .6em) 50%, 100% 100%, 0 100%, .6em 50%); font-weight: 700; padding: .28em 1.3em; text-align: center`, url(i))));
+      if (s === 'warna') return S(qr + T(t + dd('', url(i))), isiAc(C));
+      if (s === 'kapsul') return S(qr + T(t + dd('', url(i))), `border: .12em solid ${C.hi}; border-radius: ${tegak ? 1.4 : 1.8}em; padding: .55em 1em`);
+      if (s === 'garis') return S(qr + T(t + dd(`border-top: .14em solid ${C.hi}; padding-top: .3em`, url(i))));
+      if (s === 'tombol') return S(qr + T(t + dd(`background: ${C.ac}; color: ${C.on}; border-radius: 1.4em; padding: .28em .4em .28em .9em; font-weight: 700; ` + brs('.5em'), dd('', url(i)) + ds2(`flex: none; width: 1.3em; height: 1.3em; border-radius: 50%; background: ${C.on}; display: flex; align-items: center; justify-content: center`, garisSvg('next', .8, C.ac, 4)))));
+      return S(qr + T(t + dd('', url(i))));
+    };
+    return dd(kol(n, '.7em 1em'), it.map(f).join(''));
+  }
+};
+function tempat(s, D, C, kecil) {
+  const z = kecil ? 1.16 : 1.35, nm = (c, x = '') => dd(`font-size: ${z}em; line-height: 1.15; font-weight: 800; ${c ? `color: ${c}; ` : ''}${x}`, tx('P1', D.P1)), al = dd('', tx('P2', D.P2)), ik = (n, k = 2.4) => ico(n, k, C);
+  if (!s) return dd(col(.3), nm(C.hi) + al);
+  if (s === 'pin') return dd(brs('.8em'), ik('pin', 2.8) + dd(col(.2), nm(C.hi) + al));
+  if (s === 'kartu') return dd(lembut(C) + '; ' + brs('.75em'), ik('pin') + dd(col(.2), nm() + al));
+  if (s === 'pita') return dd(col(.4), dd('display: flex', dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; padding: .35em 1.6em .35em .8em`, nm())) + al);
+  if (s === 'peta') return dd(brs('.85em'), `<svg aria-hidden="true" viewBox="0 0 60 60" style="flex: none; display: block; width: 4.600em; height: 4.600em"><rect width="60" height="60" rx="9" fill="${C.soft}"></rect><path d="M0 20L60 8M0 46L60 36M18 0L26 60M44 0L48 60" stroke="${C.bg}" stroke-width="4" fill="none"></path><path d="M31 45S19 33.500 19 24a12 12 0 0 1 24 0c0 9.500-12 21-12 21z" fill="${C.ac}"></path><circle cx="31" cy="24" r="4.600" fill="${C.on}"></circle></svg>` + dd(col(.2), nm(C.hi) + al));
+  if (s === 'gedung') return dd(brs('.8em'), garisSvg('school', 3.4, C.hi, 1.5) + dd(`border-left: .1em solid ${C.line}; padding-left: .8em; ${col(.2)}`, nm() + al));
+  if (s === 'papan') return dd(`border: .12em solid ${C.hi}; border-radius: .8em`, dd(`background: ${C.ac}; color: ${C.on}; border-radius: .66em .66em 0 0; padding: .38em .8em`, nm()) + dd('padding: .45em .8em .5em', al));
+  if (s === 'tiket') return dd(`background: ${C.soft}; border-radius: .7em; display: flex; align-items: stretch`, dd(`border-radius: .7em 0 0 .7em; flex: none; background: ${C.ac}; display: flex; align-items: center; padding: 0 .55em`, garisSvg('pin', 1.9, C.on)) + dd(`border-left: .16em dashed ${C.bg}; padding: .5em .8em; ${col(.2)}`, nm() + al));
+  if (s === 'tengah') return dd(col(.3, 'align-items: center; text-align: center'), ik('pin', 2.2) + nm(C.hi) + al);
+  if (s === 'kiri') return dd(`border-left: .28em solid ${C.hi}; padding-left: .8em; ${col(.2)}`, nm() + al);
+  if (s === 'kapsul') return dd(col(.4), dd('display: flex', dd(`background: ${C.ac}; color: ${C.on}; border-radius: 2em; padding: .3em 1.1em .35em .45em; ` + brs('.45em'), garisSvg('pin', 1.7, C.on) + nm())) + al);
+  if (s === 'garisbawah') return dd(col(.35), dd('display: flex', nm(C.hi, `border-bottom: .13em solid ${C.hi}; padding-bottom: .15em`)) + al);
+  return dd(isiAc(C) + '; ' + col(.25), nm() + al);
+}
+function kontak(s, D, C, n, kecil) {
+  const it = cells(D.P3).map(([l, ...x], i) => ({ raw: l, l: tx('P3|' + i + '|0', l), no: ds2('white-space: nowrap; font-weight: 700', tx('P3|' + i + '|1', x.join(' '))) }));
+  if (!s) return dd(`background: ${C.box}; color: ${C.boxT}; border-radius: .8em; padding: ${kecil ? '.4em .6em' : '.55em .8em'}; display: flex; gap: .6em; align-items: center; font-size: .92em`, (kecil ? '' : ico('chat', 1.9, { ac: 'rgba(255,255,255,.2)', on: '#ffffff' })) + dd('', it.map(a => dd('', a.l + ': ' + a.no)).join('')));
+  const G = (f, g = '.45em .7em') => dd(kol(Math.min(n, it.length) || 1, g), it.map(f).join('')), dua = a => dd('line-height: 1.22', dd('font-size: .84em', a.l) + a.no);
+  if (s === 'kapsul') return G(a => dd(`background: ${C.soft}; border-radius: 2em; padding: .3em 1em .3em .35em; ` + brs('.55em'), ico('chat', 1.9, C) + dua(a)));
+  if (s === 'kartu') return G(a => dd(lembut(C) + '; ' + brs('.6em'), garisSvg('chat', 1.8, C.hi) + dua(a)));
+  if (s === 'tombol') return G(a => dd(col(.2, 'align-items: center; text-align: center'), dd('font-size: .86em', a.l) + pil(C, a.no)));
+  if (s === 'balon') return G((a, i) => dd(`background: ${C.ac}; color: ${C.on}; border-radius: ${i % 2 ? '.9em .9em .15em .9em' : '.9em .9em .9em .15em'}; padding: .4em .85em`, dua(a)));
+  if (s === 'wa') return G(a => dd('background: #17803a; color: #ffffff; border-radius: 2em; padding: .3em 1.1em .3em .5em; ' + brs('.5em'), garisSvg('chat', 1.7, '#ffffff') + dua(a)));
+  if (s === 'inisial') return G(a => dd(brs('.6em'), bulatan(esc((/\d+/.exec(a.raw) || [String(a.raw).trim()[0] || ''])[0]), 2, C) + dua(a)));
+  if (s === 'telepon') return dd(brs('.8em'), ico('phone', 2.7, C) + dd('flex: 1', G(dua, '.3em .8em')));
+  if (s === 'tabel') return dd('', it.map((a, i) => dd(`display: flex; justify-content: space-between; gap: 1em; padding: .3em 0; ${i ? `border-top: .09em solid ${C.line}` : ''}`, dd('', a.l) + a.no)).join(''));
+  if (s === 'putus') return G(a => dd(`border: .12em dashed ${C.hi}; border-radius: .7em; padding: .35em .75em; text-align: center`, dua(a)));
+  if (s === 'kiri') return G(a => dd(`border-left: .24em solid ${C.hi}; padding-left: .65em`, dua(a)));
+  if (s === 'tengah') return dd('text-align: center', it.map(a => dd('', a.l + ': ' + a.no)).join(''));
+  return G(a => dd(isiAc(C) + '; ' + brs('.55em'), garisSvg('phone', 1.6, C.on) + dua(a)));
+}
+/* susunan yang dicoba untuk sebuah desain */
+function susunanDesain(k, s) {
+  if (k === 'T') return ['tabel', 'zigzag'].includes(s) ? ['v'] : ['panah', 'kartu', 'warna'].includes(s) ? ['v', 'h', 'vr'] : ['v', 'h'];
+  if (k === 'B') return ['tabel'].includes(s) ? ['11', '21'] : ['chip', 'chipgaris', 'tengah', 'samping'].includes(s) ? ['11', '21', '41'] : ['12', '13', '21', '22', '41', '42'];
+  if (k === 'H' || k === 'F') return s === 'podium' ? ['h', 'v'] : ['kartu', 'warna'].includes(s) ? ['1', '2', '3', '4', '1r', '2r', '3r'] : s === 'kartuatas' ? ['2', '3', '4', '5', '7', '1r', '2r', '3r', '4r'] : ['chip', 'chipgaris'].includes(s) ? ['f', '1', '2'] : k === 'H' && s === 'utama' ? ['1', '2'] : ['kartuatas', 'hexa'].includes(s) ? ['2', '3', '4', k === 'H' ? '5' : '7'] : s === 'rel' ? ['1', '2'] : ['1', '2', '3', '4'];
+  if (k === 'N') return ['1', '2'];
+  if (k === 'R') return s === 'tabel' ? ['v'] : ['v', 'h'];
+  return ['av', 'ah', 'sv', 'sh'].flatMap(a => [6, 8, 11, 14].map(q => a + q));
+}
+const pilihanDesain = (b, D) => { const N = k => RANCANG[k].map(x => x[0]), sah = (k, v) => N(k).includes(v) ? v : ''; return { s: sah(b.k, b.ds !== undefined ? b.ds : D['ds' + b.k]), n: b.k === 'P' ? sah('N', b.dn !== undefined ? b.dn : D.dsN) : '' }; };
+function susunanKotak(b, D) { // daftar susunan untuk kotak b. Kosong = pakai susunan asli
+  if (!RANCANG[b.k]) return null; const { s, n } = pilihanDesain(b, D);
+  if (b.k === 'P') return s || n ? ['a1', 'a2', 'b1', 'b2'].map(a => `D:${s}:${n}:${a}`) : null;
+  return s ? susunanDesain(b.k, s).map(a => `D:${s}:${a}`) : null;
+}
+const isiKotak = (v, D, C, b) => { if (typeof v !== 'string' || !v.startsWith('D:')) return LAY[b.k](v, D, C, b); rapat = v.endsWith('r') ? 1 : 0; const h = DSN[b.k](v.replace(/r$/, '').split(':'), D, C, b); rapat = 0; return h; };
+const ukuranQr = v => +(String(v).startsWith('D:') ? v.split(':')[2].slice(2) : v.slice(1));
 
 // ===== Mencari susunan dan ukuran huruf yang muat =====
 let probe;
@@ -2483,15 +2709,22 @@ function fits(html, w, h, fs) {
   if (probe._h !== html) { probe.innerHTML = html; probe._h = html; }
   return probe.scrollHeight <= h - 1 && probe.scrollWidth <= w + .5;
 }
+/* desain pilihan dipakai kalau tulisannya masih terbaca di kotak ini. Kalau tidak, kotaknya kembali ke susunan asli (ganti = 1) */
 function best(b, D, C, w, h, g, only) {
-  const k = b.k, u = g.u, vs = b.v !== undefined ? [b.v] : only !== undefined ? [only] : VAR[k];
+  const S = susunanKotak(b, D); if (!S) return cari(b, D, C, w, h, g, only, VAR[b.k]);
+  const r = cari(b, D, C, w, h, g, only, S); if (b.fsz || b.contoh || !r.over && r.fs >= 9 * g.u) return r;
+  const a = cari(b, D, C, w, h, g, only, VAR[b.k]); return !r.over && (a.over || r.fs >= a.fs * .85) ? r : { ...a, ganti: 1 };
+}
+function cari(b, D, C, w, h, g, only, semua) {
+  const k = b.k, u = g.u, vs = semua.includes(b.v) ? [b.v] : semua.includes(only) ? [only] : semua;
   let r = { s: -1, fs: 6 * u, v: vs[0], over: 1 };
   for (const v of vs) {
-    const html = LAY[k](v, D, C, b); let lo = 6 * u, hi = CAP[k] * u * Math.max(1, g.ts / 100);
+    const html = isiKotak(v, D, C, b); let lo = 6 * u, hi = CAP[k] * u * Math.max(1, g.ts / 100);
     if (!fits(html, w, h, lo)) continue;
     if (fits(html, w, h, hi)) lo = hi; else while (hi - lo > .25) { const m = (lo + hi) / 2; fits(html, w, h, m) ? lo = m : hi = m; }
     let s = lo * ((PEN[k] || {})[v] || 1);
-    if (k === 'L') s = (Math.min(lo / u, 14) + Math.min(+v.slice(1) * lo / u, 190) / 11);
+    if (k === 'T' && String(v).startsWith('D:') && v.endsWith(':h') && w / lo / (cells(D.T).length || 1) < 9.5) s *= .8; if (/^D:.*r$/.test(v)) s *= .88; // kolom sempit: tanggal terpotong-potong
+    if (k === 'L') s = (Math.min(lo / u, 14) + Math.min(ukuranQr(v) * lo / u, 190) / 11);
     if (b.fsz && lo >= b.fsz) s += 1000;
     if (s > r.s + .15) r = { s, fs: Math.floor(lo * 4) / 4 * .985 * Math.min(1, g.ts / 100), v };
   }
@@ -2543,7 +2776,7 @@ function block(b, D, p, g, idx, bg, oy) {
   if (p.m === 'side') { o += `<div style="position: absolute; left: ${n1(l)}px; top: ${n1(t)}px; width: ${n1(p.lw - 18 * u)}px; height: ${n1(ch)}px; display: flex; align-items: center; ${hs}"><div>${H_}</div></div>`; x = l + p.lw; w = cw - p.lw; }
   else if (p.m === 'none' && p.lw) { x = l + p.lw; w = cw - p.lw; }
   else if (p.m !== 'none') { y = p.y; h = b.h - bt - p.y; }
-  o += `<div style="position: absolute; left: ${n1(x)}px; top: ${n1(y)}px; width: ${n1(w)}px; height: ${n1(h)}px; font-weight: 500; font-size: ${n1(p.b.fs)}px; line-height: 1.3; display: flex; flex-direction: column; justify-content: ${p.m === 'side' || p.m === 'none' ? 'center' : 'space-evenly'}; gap: .55em">${LAY[b.k](p.b.v, D, C, b)}</div></div>`;
+  o += `<div style="position: absolute; left: ${n1(x)}px; top: ${n1(y)}px; width: ${n1(w)}px; height: ${n1(h)}px; font-weight: 500; font-size: ${n1(p.b.fs)}px; line-height: 1.3; display: flex; flex-direction: column; justify-content: ${p.m === 'side' || p.m === 'none' ? 'center' : 'space-evenly'}; gap: .55em">${isiKotak(p.b.v, D, C, b)}</div></div>`;
   return o;
 }
 
@@ -2741,6 +2974,7 @@ const SAMPLE = {
   B4: 'Jenjang Guru\nIPA\nIPS\nBahasa Inggris\nMatematika\nLiterasi dan Numerasi',
   hH: 'Hadiah', H: 'Uang Pembinaan\nMedali\nPiagam Penghargaan\nE-Piagam Penghargaan\nPiala Juara Umum',
   hF: 'Benefit & Fasilitas', F: 'Sertifikat Peserta\nSertifikat Sekolah Peduli Prestasi\nSertifikat Guru Pendamping\nE-Sertifikat Peserta\nHard Copy Soal\nAkses Pembahasan Soal\nKoneksi Teman Berprestasi',
+  dsT: '', dsB: '', dsH: '', dsF: '', dsP: '', dsN: '', dsR: '', dsL: '', hN: 'Narahubung',
   hP: 'Tempat Pelaksanaan', P1: 'SMK Negeri 1 Balige', P2: 'Jl. Lintas Sumatera No. 16, Hinalang Bagasan, Kec. Balige, Kabupaten Toba, Sumatera Utara', P3: 'Admin 1 | 0822-7747-5033\nAdmin 2 | 0811-6326-878',
   hR: 'Biaya Pendaftaran', R: 'Early Bird | Rp100.000 | /Bidang | 28 Desember 2026 s.d. 30 Januari 2027 | Hingga Pukul 23:59 WIB\nNormal Price | Rp120.000 | /Bidang | 31 Januari 2027 s.d. 6 Februari 2027 | Hingga Pukul 23:59 WIB',
   L: 'Link Pendaftaran | posi.id/Reg-TSC2027\nLink Informasi/Juknis | posi.id/Info-TSC2027'
@@ -2754,7 +2988,7 @@ let D = { ...SAMPLE }, G = { ...SET0 }, E = {}, ver = 0; // D teks & warna, G uk
 /* Di dalam flyer: kertas A4, dan area headline (hlH) menjadi ruang kosong di atas kotak. RA = tinggi awalnya, dalam mm */
 const A4T = { pw: 1240, ph: 1754, hlOn: 1, hlPos: 'atas' }, RA = 107, mm = v => v * 1754 / 297;
 const keA4 = () => { if (!TANAM) return; const dulu = G.pw === A4T.pw && G.ph === A4T.ph && G.hlOn; G = { ...G, ...A4T, hlH: dulu ? G.hlH : mm(RA) }; for (const n in E) if (E[n].g) { const q = E[n].g; for (const k in A4T) delete q[k]; if (!dulu) delete q.hlH; } };
-const loadState = s => { D = { ...SAMPLE, ...s.D }; G = { ...SET0, ...s.G }; E = s.E || {}; keA4(); };
+const loadState = s => { D = { ...SAMPLE, ...s.D }; G = { ...SET0, ...s.G }; E = s.E || {}; if (!D.dr || typeof D.dr !== 'object') delete D.dr; else D.dr = { id: String(D.dr.id), nama: String(D.dr.nama || ''), g: Array.isArray(D.dr.g) ? D.dr.g : [] }; keA4(); };
 if (TANAM) keA4(); else try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) loadState(o); else D = { ...D, ...JSON.parse(localStorage.getItem('template-100-layout') || '{}') }; } catch {}
 let stopSave = 0;
 /* di dalam flyer disimpan di IndexedDB, karena gambar yang ditambahkan bisa besar */
@@ -2773,12 +3007,13 @@ const bakedFor = n => { let j = 0; return BASE[n].it.map(b => '#~'.includes(b.k)
 const FORM = [
   ['Headline', 'hl', [['hlT', 'Judul besar', 2], ['hlS', 'Tagline', 2]]],
   ['Warna', '', [['navy', 'Warna utama', 'color'], ['red', 'Warna aksen', 'color']]],
-  ['Bagian 1', 'T', [['hT', 'Judul'], ['T', 'Isi: nama | tanggal', 4]]],
-  ['Bagian 2', 'B', [['hB', 'Judul'], ['B1', 'Kelompok 1 (baris pertama jadi judul)', 8], ['B2', 'Kelompok 2', 5], ['B3', 'Kelompok 3', 9], ['B4', 'Kelompok 4', 6]]],
-  ['Bagian 3', 'H', [['hH', 'Judul'], ['H', 'Isi, satu per baris', 5]]],
-  ['Bagian 4', 'F', [['hF', 'Judul'], ['F', 'Isi, satu per baris', 7]]],
-  ['Bagian 5', 'P', [['hP', 'Judul'], ['P1', 'Nama tempat'], ['P2', 'Alamat', 3], ['P3', 'Kontak: nama | nomor', 2]]],
-  ['Bagian 6', 'R', [['hR', 'Judul'], ['R', 'Isi: label | harga | satuan | tanggal | catatan', 7]]],
+  ['Timeline', 'T', [['hT', 'Judul'], ['T', 'Isi: nama | tanggal', 4]]],
+  ['Bidang olimpiade', 'B', [['hB', 'Judul'], ['B1', 'Kelompok 1 (baris pertama jadi judul)', 8], ['B2', 'Kelompok 2', 5], ['B3', 'Kelompok 3', 9], ['B4', 'Kelompok 4', 6]]],
+  ['Hadiah', 'H', [['hH', 'Judul'], ['H', 'Isi, satu per baris', 5]]],
+  ['Benefit dan fasilitas', 'F', [['hF', 'Judul'], ['F', 'Isi, satu per baris', 7]]],
+  ['Tempat pelaksanaan', 'P', [['hP', 'Judul'], ['P1', 'Nama tempat'], ['P2', 'Alamat', 3]]],
+  ['Narahubung', 'N', [['hN', 'Judul, kalau dibuat kotak sendiri'], ['P3', 'Kontak: nama | nomor', 2]]],
+  ['Biaya pendaftaran', 'R', [['hR', 'Judul'], ['R', 'Isi: label | harga | satuan | tanggal | catatan', 7]]],
   ['Link dan QR', 'L', [['L', 'Isi: nama | alamat link (QR dibuat otomatis)', 3]]]
 ];
 const field = (id, k, l, r, val) => `<label for="${id}">${l}</label>` + (r === 'color' ? `<input type="color" id="${id}" data-k="${k}" value="${esc0(val)}">` : r ? `<textarea id="${id}" data-k="${k}" rows="${r}" spellcheck="false">${esc0(val)}</textarea>` : `<input type="text" id="${id}" data-k="${k}" value="${esc0(val)}">`);
@@ -2791,7 +3026,29 @@ const pitaDesain = akar => { const d = document.createElement('div'); d.innerHTM
 /* menggambar ulang formulir pita tanpa kehilangan fokus dan posisi gulir daftar desain */
 const pitaSegar = (akar, p, b) => { const f = $('.pita', akar); if (!f) return; const y = $('.desain', f)?.scrollTop, k = b && ['pt', 'ik', 'pg', 'pp'].find(k => b.dataset[k]); f.outerHTML = pitaForm(p); if ($('.desain', akar)) $('.desain', akar).scrollTop = y || 0; if (k) $(`[data-${k}="${b.dataset[k]}"]`, akar)?.focus({ preventScroll: true }); };
 const esc0 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fill = () => { $('#fields').innerHTML = pitaForm('f-') + FORM.filter(x => !TANAM || x[1] !== 'hl').map(([t, , f]) => `<fieldset><legend>${t}</legend>${f.map(([k, l, r]) => field('f-' + k, k, l, r, D[k])).join('')}</fieldset>`).join(''); $('#sets').innerHTML = setsHtml('g', G); };
+const fill = () => { $('#fields').innerHTML = pitaForm('f-') + FORM.filter(x => !TANAM || x[1] !== 'hl').map(([t, q, f]) => `<fieldset data-f="${q}"><legend>${t}</legend>${RANCANG[q] ? rancang('f', q, D['ds' + q]) : ''}${f.map(([k, l, r]) => field('f-' + k, k, l, r, D[k])).join('')}</fieldset>`).join(''); $('#sets').innerHTML = setsHtml('g', G); pulihD($('#fields')); };
+
+/* ---------- pemilih bentuk isi ----------
+   asal 'f' = semua layout (D.ds*), 'e' = kotak yang sedang diubah saja (b.ds, atau b.dn untuk narahubung di kotak tempat) */
+const bukaD = new Set(), gulirD = new Map();
+const contohDesain = (k, id) => { const h = { B: 300, N: 215, P: 200 }[k] || 240, q = { ...SET0, u: 1 }, b = { k, x: 0, y: 0, w: 400, h, t: 'w', hd: 0, rad: '0px', i: [16, 16, 16, 16], cen: 0, op: 0, ds: id, nk: 1, contoh: 1 };
+  return `<svg viewBox="0 0 400 ${h}" aria-hidden="true"><foreignObject width="400" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="position: relative; width: 400px; height: ${h}px; overflow: hidden; text-align: left; line-height: 1.35; font-family: 'Plus Jakarta Sans', sans-serif">${block(b, D, plan(b, D, q), q, 0, '#ffffff', 0).replace(/ data-[ip]="[^"]*"/g, '')}</div></foreignObject></svg>`; };
+const isiRancang = (asal, k, now) => [['', 'Asli'], ...RANCANG[k]].map(([id, n]) => `<button type="button" data-ds="${asal}:${k}:${id}" aria-pressed="${id === (now || '')}">${contohDesain(k, id)}<span>${n}</span></button>`).join('');
+const rancang = (asal, k, now, judul = 'Bentuk') => { const r = asal + ':' + k, on = bukaD.has(r); return `<details class="rancang" data-r="${r}" data-now="${now || ''}"${on ? ' open' : ''}><summary>${judul}: <b>${(RANCANG[k].find(x => x[0] === now) || ['', 'Asli'])[1]}</b><small>${RANCANG[k].length + 1} pilihan</small></summary><div class="dua">${on ? isiRancang(asal, k, now) : ''}</div></details>`; };
+const pulihD = akar => $$('.rancang', akar).forEach(d => { const y = gulirD.get(d.dataset.r); if (y) $('.dua', d).scrollTop = y; });
+document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('.rancang')) return; const r = d.dataset.r; if (d.open) { bukaD.add(r); if (!$('.dua', d).firstChild) { $('.dua', d).innerHTML = isiRancang(...r.split(':'), d.dataset.now); pulihD(d.parentNode); } } else bukaD.delete(r); }, true);
+document.addEventListener('scroll', e => { if (e.target.matches && e.target.matches('.rancang .dua')) gulirD.set(e.target.parentNode.dataset.r, e.target.scrollTop); }, true);
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-ds]'); if (!t) return; const [asal, k, id] = t.dataset.ds.split(':');
+  if (asal === 'f') { D['ds' + k] = id; const f = t.closest('.rancang'); f.outerHTML = rancang('f', k, id); pulihD($('#fields')); $(`#fields [data-ds="${t.dataset.ds}"]`).focus({ preventScroll: true }); refresh(); return; }
+  const b = L.it[sel], q = k === 'N' && b.k === 'P' ? 'dn' : 'ds'; push();
+  if (asal === 'a') { D['ds' + k] = b[q]; delete b[q]; for (const n in E) if (E[n].L) for (const o of E[n].L.it) { if (o.k === k) delete o.ds; if (k === 'N' && o.k === 'P') delete o.dn; } } else b[q] = id;
+  delete b.v; commit(); sync(); persist(); if (asal === 'e') $(`[data-ds="${t.dataset.ds}"]`, pan)?.focus({ preventScroll: true });
+});
+/* contoh bentuk digambar ulang sesudah teksnya diubah. Ditunda sebentar supaya klik yang sedang berlangsung tidak hilang */
+let tr = 0; document.addEventListener('change', e => { if (!e.target.dataset || !e.target.dataset.k) return; clearTimeout(tr); tr = setTimeout(() => $$('.rancang[open]').forEach(d => { $('.dua', d).innerHTML = isiRancang(...d.dataset.r.split(':'), d.dataset.now); pulihD(d.parentNode); }), 400); });
+/* bagian desain di panel kanan */
+const rancangKotak = b => { if (!RANCANG[b.k]) return ''; const nk = b.k === 'P' && !b.nk && D.P3.trim(), p = (k, q, j) => rancang('e', k, b[q] !== undefined ? b[q] : D['ds' + k], j) + (b[q] !== undefined && b[q] !== D['ds' + k] ? `<div class="seg"><button data-ds="a:${k}:">Pakai bentuk ini di semua layout</button></div>` : ''); return `<fieldset><legend>Bentuk isi</legend><p class="hint">Hanya untuk kotak ini.</p>${C_[sel] && C_[sel].b && C_[sel].b.ganti ? '<p class="warn">Bentuk pilihanmu tidak muat di kotak ini, jadi dipakai susunan asli. Perbesar kotaknya atau pilih bentuk lain.</p>' : ''}${p(b.k, 'ds', nk ? 'Tempat' : 'Bentuk')}${nk ? p('N', 'dn', 'Narahubung') : ''}</fieldset>`; };
 
 /* ---------- pengaturan ukuran (dipakai di samping dan di mode Ubah) ---------- */
 const SIZES = [['Asli', 1080, 884], ['Persegi 1:1', 1080, 1080], ['Feed 4:5', 1080, 1350], ['Story 9:16', 1080, 1920], ['A4 tegak', 1240, 1754], ['A4 mendatar', 1754, 1240], ['Lebar 16:9', 1600, 900]];
@@ -2840,16 +3097,91 @@ const seen = new Set();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); draw(e.target); } else seen.delete(e.target); }), { rootMargin: '250px' });
 const ro = new ResizeObserver(es => es.forEach(e => scale(e.target)));
 const arts = $$('article');
+/* ---------- isi otomatis dari draf FLYER di List Desain ----------
+   Membaca server yang sama dengan halaman Editor (aksi draf_list, hanya baca) dengan login Editor di browser ini.
+   Teks di draf adalah data: selalu ditulis lewat textContent atau esc. D.dr = {id,nama,g}: draf terakhir dan kelompok isi yang berasal dari sana. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyFKA1erX9fM1jVxmTdYVE3OitvcIipLVyrtDFiTKMiTfpgw7aB-cYLdTOv324sfc7d/exec'; // harus sama dengan API_URL di Editor
+const masukEditor = () => { try { const user = localStorage.getItem('cek-user-admin'), pass = localStorage.getItem('cek-pass-admin'); return user && pass ? { user, pass } : null; } catch { return null; } };
+const satu = x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim(), kol1 = x => satu(x).replace(/\|/g, '/');
+const barisDraf = v => String(v || '').split('\n').map(x => kol1(x.replace(/^\s*(?:[•\-–]|\d{1,2}[.)])\s+/, ''))).filter(Boolean);
+const NBULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'], NHARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+function tanggalDraf(a, b, hari) {
+  const p = v => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(v || '')); return m && { t: +m[1], b: +m[2] - 1, h: +m[3] }; }, x = p(a) || p(b), y = p(b); if (!x) return kol1(a || b);
+  const f = d => `${d.h} ${NBULAN[d.b]} ${d.t}`; if (!y || f(x) === f(y)) return (hari ? NHARI[new Date(x.t, x.b, x.h).getDay()] + ', ' : '') + f(x);
+  return (x.t !== y.t ? f(x) : x.b !== y.b ? `${x.h} ${NBULAN[x.b]}` : x.h) + ' s.d. ' + f(y);
+}
+/* bidang dipisah baris, koma, atau titik koma. Koma di dalam kurung dibiarkan */
+const pecahBidang = v => { const o = []; for (const l of barisDraf(v)) { let q = '', n = 0; for (const c of l) { if (c === '(') n++; if (c === ')') n--; if ((c === ',' || c === ';') && n <= 0) { o.push(q); q = ''; } else q += c; } o.push(q); } return o.map(satu).filter(Boolean); };
+const biayaDraf = v => { const s = kol1(v), m = /^(?:Rp\.?\s*)?(\d[\d.,]*)\s*(k|rb|ribu|jt|juta)?(?![\w])\s*(.*)$/i.exec(s) || /^(gratis)\s*(.*)$/i.exec(s); if (!m) return [s, '']; if (m.length === 3) return ['Gratis', m[2]];
+  const a = m[1].replace(/[.,]$/, ''), n = /^\d{4,}$/.test(a) ? a.replace(/\B(?=(\d{3})+$)/g, '.') : a; return ['Rp' + n + (m[2] ? (/^k$/i.test(m[2]) ? m[2] : ' ' + m[2]) : ''), m[3].replace(/^\/\s*/, '/').replace(/^[-,]\s*$/, '')]; };
+const kontakDraf = s => { const m = /^(.*?)[\s:\-–/(]*(\+?\d[\d\s.\-]{6,}\d)\)?\s*(.*)$/.exec(s); if (!m) return s; const l = satu(m[1] + ' ' + m[3].replace(/^[()\s:\-–/]+$/, '')).replace(/^\((.*)\)$/, '$1'); return (l || 'Admin') + ' | ' + satu(m[2]); };
+const linkDraf = v => { const m = /\S+\.\S+/.exec(kol1(v)); return m ? m[0].replace(/^https:\/\//i, '').replace(/\/$/, '') : ''; };
+const KELOMPOK = { T: ['Timeline', ['T']], B: ['Bidang olimpiade', ['B1', 'B2', 'B3', 'B4']], H: ['Hadiah', ['H']], F: ['Benefit dan fasilitas', ['F']], P: ['Tempat pelaksanaan', ['P1', 'P2']], N: ['Narahubung', ['P3']], R: ['Biaya pendaftaran', ['R']], L: ['Link pendaftaran dan juknis', ['L']] };
+function bacaDraf(x) {
+  let m = {}; try { m = JSON.parse(x.isi) || {}; } catch { } const f = m.f || {}, d = {}, info = [], T = [], jl = (n, v) => v && T.push(n + ' | ' + v);
+  if (f.daftar || f.daftar_2) jl('Masa Pendaftaran', tanggalDraf(f.daftar, f.daftar_2)); jl('Pendaftaran Kolektif', kol1(f.kolektif)); jl('Pendaftaran Mandiri', kol1(f.mandiri));
+  if (f.laksana || f.laksana_2) jl('Pelaksanaan', tanggalDraf(f.laksana, f.laksana_2, 1)); if (f.umum || satu(f.lok_umum)) jl('Pengumuman', [f.umum && tanggalDraf(f.umum, '', 1), kol1(f.lok_umum)].filter(Boolean).join(', '));
+  if (T.length) d.T = { T: T.join('\n') };
+  let jb = (Array.isArray(f.jb) ? f.jb.filter(Boolean) : []).map(r => [kol1(r.j), pecahBidang(r.b)]).filter(r => r[0] || r[1].length); if (!jb.length) jb = [['b_sd', 'SD/MI'], ['b_smp', 'SMP/MTs'], ['b_sma', 'SMA/MA/SMK'], ['b_guru', 'Guru / Lainnya']].filter(([k]) => satu(f[k])).map(([k, l]) => [l, pecahBidang(f[k])]);
+  if (jb.length > 4) { info.push(`Ada ${jb.length} jenjang, sedangkan layout punya 4 kelompok. Jenjang ke-4 dan seterusnya digabung.`); const s = jb.slice(3); jb = [...jb.slice(0, 3), ['Jenjang Lainnya', s.map(r => [r[0], r[1].join(', ')].filter(Boolean).join(': '))]]; }
+  if (jb.length) { d.B = {}; [0, 1, 2, 3].forEach(i => d.B['B' + (i + 1)] = jb[i] ? [jb[i][0] || 'Bidang', ...jb[i][1]].join('\n') : ''); }
+  const H = barisDraf(f.hadiah), F = barisDraf(f.fasilitas), cp = barisDraf(f.cp); if (H.length) d.H = { H: H.join('\n') }; if (F.length) d.F = { F: F.join('\n') }; if (cp.length) d.N = { P3: cp.map(kontakDraf).join('\n') };
+  const lk = kol1(f.lokasi), al = kol1(f.alamat); if (lk || al) d.P = { P1: lk || al, P2: lk ? al : '' };
+  const by = [['eb', 'Early Bird'], ['nm', 'Normal Price']].filter(([k]) => satu(f[k])).map(([k, n]) => { const [h, u] = biayaDraf(f[k]); return [n, h, u, f[k + '_p'] || f[k + '_p_2'] ? tanggalDraf(f[k + '_p'], f[k + '_p_2']) : '']; }); if (by.length === 1 && by[0][0] === 'Normal Price') by[0][0] = 'Biaya';
+  if (by.length) d.R = { R: by.map(r => r.join(' | ').replace(/[\s|]+$/, '')).join('\n') };
+  const a = linkDraf(f.l_daftar), b = linkDraf(f.l_info); if (a || b) d.L = { L: [a && 'Link Pendaftaran | ' + a, b && 'Link Informasi/Juknis | ' + b].filter(Boolean).join('\n') };
+  for (const [q, l, n] of [['qrd', a, 'pendaftaran'], ['qri', b, 'juknis']]) if (Number.isInteger(f[q]) && f[q] >= 0 && !l) info.push(`QR ${n} di draf berupa foto tanpa link. Isi linknya supaya QR bisa dibuat.`);
+  const cat = [['Catatan biaya', f.bcat], ['Batas pembayaran', f.bayar && tanggalDraf(f.bayar)], ['Info tambahan', f.info], ['Keterangan', f.ket], ['Informasi khusus', f.khusus], ['Wajib dicantumkan', f.wajib]].filter(r => satu(r[1])).map(r => r[0] + ': ' + satu(r[1]));
+  return { d, info, cat, st: ({ siap: 'Siap', batal: 'Cancel' })[m.s] || 'Proses', tgl: f.laksana || f.laksana_2 ? tanggalDraf(f.laksana, f.laksana_2, 1) : '' };
+}
+/* Isi draf langsung dipasang. Bagian yang tidak ada di draf tidak diubah, kecuali isinya berasal dari draf event lain: itu kembali ke contoh supaya data event lama tidak ikut tercetak */
+let sebelumDraf = null, hasilDraf = null, daftarDraf = [];
+function pasangDraf(x) {
+  const { d, info, cat } = bacaDraf(x), id = String(x.id), dulu = D.dr || {}, kosong = []; sebelumDraf = cp(D);
+  for (const k in KELOMPOK) { const [n, F] = KELOMPOK[k]; if (d[k]) { Object.assign(D, d[k]); continue; } const lama = (dulu.g || []).includes(k) && dulu.id !== id; if (lama) F.forEach(q => D[q] = SAMPLE[q]); kosong.push([n, F.every(q => D[q] === SAMPLE[q])]); }
+  D.dr = { id, nama: satu(x.event) || 'Tanpa nama', g: [...new Set([...Object.keys(d), ...(dulu.id === id ? dulu.g : [])])] };
+  hasilDraf = { info, cat, kosong, ada: Object.keys(d).length }; fill(); refresh(); gambarDraf(); $('#dl').close(); $('#draf').scrollIntoView({ block: 'nearest' });
+}
+const elm = (t, o = {}, ...isi) => { const e = Object.assign(document.createElement(t), o); e.append(...isi); return e; };
+function gambarDraf() {
+  const w = $('#draf'), r = D.dr, h = hasilDraf, X = [elm('legend', { textContent: 'Draf dari List Desain' })], P = (t, c = 'hint') => elm('p', { className: c, textContent: t }), T = (t, f, c = '') => elm('button', { type: 'button', textContent: t, onclick: f, className: c });
+  if (!r) X.push(P('Pilih draf flyer, lalu isinya langsung masuk ke semua layout.')); else X.push(elm('p', { className: 'drn' }, 'Isi dari: ', elm('b', { textContent: r.nama })));
+  if (r && h) {
+    X.push(P(h.ada ? 'Isi draf sudah masuk ke semua layout. Klik Pakai pada layout yang kamu pilih supaya flyernya ikut berubah.' : 'Draf ini belum punya isi yang bisa dipakai.', h.ada ? 'hint' : 'warn'));
+    const c = h.kosong.filter(q => q[1]).map(q => q[0]), t = h.kosong.filter(q => !q[1]).map(q => q[0]); if (c.length) X.push(P('Tidak ada di draf, jadi masih teks contoh: ' + c.join(', ') + '.', 'warn')); if (t.length) X.push(P('Tidak ada di draf, jadi isinya tetap seperti sebelumnya: ' + t.join(', ') + '.', 'warn'));
+    h.info.forEach(q => X.push(P(q, 'warn'))); if (h.cat.length) X.push(elm('details', { className: 'cat' }, elm('summary', { textContent: `Catatan Drafter (${h.cat.length}), tidak ikut dicetak` }), ...h.cat.map(q => P(q))));
+  }
+  const B = elm('div', { className: 'seg' }, T(r ? 'Ganti draf' : 'Pilih draf', () => bukaDraf(), 'main')); if (r) B.append(T('Perbarui isi', () => bukaDraf(r.id))); if (sebelumDraf) B.append(T('Urungkan', () => { D = sebelumDraf; sebelumDraf = hasilDraf = null; fill(); refresh(); gambarDraf(); }));
+  w.replaceChildren(...X, B);
+}
+async function bukaDraf(id) { // id = langsung ambil ulang draf itu
+  const dl = $('#dl'), isi = $('#dl-isi'), cari = $('#dl-cari'), ket = (t, ...x) => isi.replaceChildren(elm('p', { textContent: t }), ...x); cari.value = ''; cari.hidden = true; if (!dl.open) dl.showModal();
+  if (!masukEditor()) { ket('Masuk dulu lewat halaman Editor di browser ini, lalu buka lagi.', elm('a', { className: 'btn', href: '/editor/', target: '_top', textContent: 'Buka Editor' })); return; }
+  ket('Memuat List Desain...');
+  try {
+    let r; try { r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...masukEditor(), as: 'admin', action: 'draf_list' }) }).then(q => q.json()); } catch { throw new Error('Tidak bisa terhubung ke server. Cek koneksi internet.'); }
+    if (!r.ok || !Array.isArray(r.draf)) throw new Error(r.error === 'unauthorized' ? 'Login Editor sudah tidak berlaku. Masuk lagi lewat halaman Editor.' : 'Server menjawab: ' + (r.error || 'tanpa data draf') + '.');
+    daftarDraf = r.draf.filter(x => satu(x.jenis).toLowerCase() === 'flyer'); if (!dl.open) return;
+    if (id) { const x = daftarDraf.find(q => String(q.id) === id); if (x) return pasangDraf(x); isi.replaceChildren(); }
+    cari.hidden = false; gambarDaftar(id ? 'Draf itu sudah tidak ada di List Desain. Pilih draf lain.' : ''); if (matchMedia('(hover:hover)').matches) cari.focus();
+  } catch (e) { console.warn(e); ket('List Desain belum bisa dimuat. ' + e.message, elm('button', { type: 'button', textContent: 'Coba lagi', onclick: () => bukaDraf(id) })); }
+}
+function gambarDaftar(pesan = '') {
+  const q = satu($('#dl-cari').value).toLowerCase(), A = daftarDraf.filter(x => satu(x.event).toLowerCase().includes(q));
+  $('#dl-isi').replaceChildren(...(pesan ? [elm('p', { className: 'warn', textContent: pesan })] : []), ...(A.length ? A.map(x => { const b = bacaDraf(x), n = Object.keys(b.d).length; return elm('button', { type: 'button', className: 'dr', onclick: () => pasangDraf(x) }, elm('b', { textContent: satu(x.event) || 'Tanpa nama' }), elm('small', { textContent: [b.st, b.tgl, n === 8 ? 'isi lengkap' : `${n} dari 8 bagian terisi`, D.dr && D.dr.id === String(x.id) ? 'sedang dipakai' : ''].filter(Boolean).join(' · ') })); }) : [elm('p', { textContent: daftarDraf.length ? 'Tidak ada event yang cocok.' : 'Belum ada draf FLYER di List Desain.' })]));
+}
+$('#dl-cari').oninput = () => gambarDaftar(); $('#dl-tutup').onclick = () => $('#dl').close(); $('#dl').onclick = e => { if (e.target.id === 'dl') e.target.close(); };
+
 let tm; const refresh = (d = 0) => { clearTimeout(tm); tm = setTimeout(() => { ver++; arts.forEach(shape); seen.forEach(draw); persist(); }, d); };
-fill();
+fill(); gambarDraf();
 document.fonts.ready.then(() => Promise.all([...[500, 700, 800].map(w => document.fonts.load(w + " 16px 'Plus Jakarta Sans'")), ...[500, 700].map(w => document.fonts.load(w + ' 16px Poppins'))])).catch(e => console.error(e)).then(() => { SUSUN.clear(); fill(); }).then(() => arts.forEach(a => { shape(a); io.observe(a); ro.observe($('.frame', a)); }));
 $('#fields').addEventListener('input', e => { D[e.target.dataset.k] = e.target.value; refresh(350); });
-$('#fields').addEventListener('change', e => { if (PITA.includes(e.target.dataset.k)) pitaDesain($('#fields')); });
+$('#fields').addEventListener('change', e => { if (PITA.includes(e.target.dataset.k)) setTimeout(() => pitaDesain($('#fields')), 300); });
 $('#fields').addEventListener('click', e => { const b = e.target.closest('button'); if (!pitaKlik(b, () => {})) return; pitaSegar($('#fields'), 'f-', b); refresh(); });
 $$('form').forEach(f => f.addEventListener('submit', e => e.preventDefault()));
 wireSets($('#sets'), () => G, (o, live) => { G = { ...G, ...o }; refresh(live ? 200 : 0); if (!live) { $('#sets').innerHTML = setsHtml('g', G); } });
 const sure = (b, t, f) => { const l = b.textContent; if (b.dataset.y) { delete b.dataset.y; b.textContent = b.dataset.l; f(); } else { b.dataset.y = 1; b.dataset.l = l; b.textContent = t; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.textContent = b.dataset.l; } }, 4000); } };
-$('#reset').onclick = e => sure(e.target, 'Yakin? Semua perubahan hilang', () => { loadState({}); fill(); refresh(); });
+$('#reset').onclick = e => sure(e.target, 'Yakin? Semua perubahan hilang', () => { loadState({}); sebelumDraf = hasilDraf = null; gambarDraf(); fill(); refresh(); });
 
 /* ---------- unduh ---------- */
 const clean = n => { const d = document.createElement('div'); d.innerHTML = make(n).html; const c = d.firstElementChild; $$('[data-p]', c).forEach(x => x.removeAttribute('data-p')); $$('[data-i]', c).forEach(x => x.removeAttribute('data-i')); return c; };
@@ -2882,7 +3214,7 @@ $('#proj-open').onchange = async e => { try { loadState(JSON.parse(await e.targe
 /* ---------- mode Ubah ---------- */
 const ed = $('#ed'), stage = $('#stage'), post = $('#post'), ov = $('#ov'), pan = $('#pan');
 let N = -1, L, g, C_ = [], sel = null, k = 1, adapt = 1, hist = [], fut = [], editing = null, fresh = 1;
-const NAME = { T: 'Bagian 1', B: 'Bagian 2', H: 'Bagian 3', F: 'Bagian 4', P: 'Bagian 5', R: 'Bagian 6', L: 'Link dan QR', X: 'Teks', I: 'Gambar', '#': 'Hiasan', '~': 'Garis' };
+const NAME = { T: 'Timeline', B: 'Bidang olimpiade', H: 'Hadiah', F: 'Benefit dan fasilitas', P: 'Tempat pelaksanaan', N: 'Narahubung', R: 'Biaya pendaftaran', L: 'Link dan QR', X: 'Teks', I: 'Gambar', '#': 'Hiasan', '~': 'Garis' };
 const snap = () => JSON.stringify({ D, e: E[N] || null });
 const push = () => { const s = snap(); if (hist[hist.length - 1] !== s) { hist.push(s); if (hist.length > 80) hist.shift(); } fut = []; btns(); };
 const btns = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !fut.length; };
@@ -3021,7 +3353,7 @@ const TONES = [['w', 'Putih'], ['s', 'Muda'], ['n', 'Utama'], ['r', 'Aksen']];
 function panel() {
   const top = pan.scrollTop, same = pan.dataset.sel === String(sel); pan.dataset.sel = sel;
   if (sel === null) {
-    const miss = 'TBHFPRL'.split('').filter(q => !L.it.some(b => b.k === q));
+    const miss = 'TBHFPNRL'.split('').filter(q => !L.it.some(b => b.k === q));
     pan.innerHTML = `<p class="hint"><b>Ketuk sebuah kotak</b> untuk menggeser, mengubah ukuran, atau mengganti bentuknya. Ketuk sekali lagi pada tulisan untuk mengubah teksnya.</p>
 <label class="chk"><input type="checkbox" id="adapt" ${adapt ? 'checked' : ''}> Kotak lain ikut menyesuaikan</label><p class="hint">Menyala: kotak di sebelahnya ikut melebar atau menyempit, dan kotak bisa bertukar tempat. Mati: bebas ditumpuk.</p>
 <fieldset><legend>Tambah</legend><div class="seg"><button data-add="X">Teks</button><label class="btn">Gambar atau logo<input type="file" accept="image/*" id="img" hidden></label>${miss.map(q => `<button data-add="${q}">${NAME[q]}</button>`).join('')}</div></fieldset><div id="esets">${setsHtml('e', g)}</div>${pitaForm('e-')}<button data-do="all">Pakai ukuran ini di semua layout</button>`;
@@ -3034,12 +3366,12 @@ function panel() {
 <div class="seg"><button data-do="up">Ke depan</button><button data-do="down">Ke belakang</button>${line ? '' : '<button data-do="dup">Gandakan</button>'}<button data-do="del">Hapus</button></div>
 ${line || b.k === 'I' ? '' : `<fieldset><legend>Warna</legend><div class="row">${dec ? '' : TONES.map(([t, l]) => `<button class="sw" data-tone="${t}" aria-label="${l}" aria-pressed="${!b.cb && b.t === t}" style="background:${colors(t, D).bg}"></button>`).join('')}<input type="color" data-b="${dec ? 'c' : 'cb'}" aria-label="Warna sendiri" value="${dec ? pc(b.c) : b.cb || colors(b.t, D).bg}"></div></fieldset>`}${line ? `<label for="lc">Warna garis</label><input type="color" id="lc" data-b="c" value="${pc(b.c)}">` : ''}
 ${line ? '' : `<fieldset><legend>Bentuk</legend><div class="shapes">${Object.entries(SHAPES).filter(([q]) => !(q === 'polos' && (dec || b.k === 'I'))).map(([q, [l, s]]) => `<button data-shape="${q}" aria-label="${l}" title="${l}" aria-pressed="${b.sh === q}"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">${s}</svg></button>`).join('')}</div>${b.cl || b.op ? '' : rng('b', 'r0', 'Kelengkungan', 0, 150, Math.min(150, parseFloat(b.rad) || 0), 1, ' px').replace('data-s', 'data-b')}</fieldset>`}
-${f || b.k === 'X' ? `<fieldset><legend>Ukuran huruf</legend>${headOf(b, D) ? rng('b', 'hsz', 'Judul', 10, 120, c.fs || 24, 1, ' px').replace('data-s', 'data-b') : ''}${rng('b', 'fsz', 'Isi', 7, 80, c.b ? c.b.fs : 14, .5, ' px').replace('data-s', 'data-b')}<div class="seg"><button data-do="auto" aria-pressed="${!b.hsz && !b.fsz}">Otomatis pas kotak</button></div></fieldset>
-<fieldset><legend>Susunan</legend><div class="seg">${VAR[b.k].length > 1 ? `<button data-do="var">Ganti susunan isi</button><button data-do="var0" aria-pressed="${b.v === undefined}">Otomatis</button>` : ''}</div>${b.k === 'L' ? '' : `<div class="seg">${[[0, 'Judul polos'], [1, 'Judul label'], [2, 'Judul pita']].map(([q, l]) => `<button data-hd="${q}" aria-pressed="${b.hd === q}">${l}</button>`).join('')}</div><div class="seg"><button data-al="left" aria-pressed="${!(b.cen || b.al === 'center')}">Rata kiri</button><button data-al="center" aria-pressed="${!!(b.cen || b.al === 'center')}">Rata tengah</button></div>`}</fieldset>
-<fieldset><legend>Teks</legend><p class="hint">${b.k === 'X' ? 'Hanya untuk layout ini.' : 'Berlaku di semua layout.'}</p><div id="etext">${b.k === 'X' ? field('e-tt', '@tt', 'Judul', 0, b.tt) + field('e-tx', '@tx', 'Isi', 4, b.tx) : f[2].map(([q, l, r]) => field('e-' + q, q, l, r, D[q])).join('')}</div></fieldset>` : ''}
+${rancangKotak(b)}${f || b.k === 'X' ? `<fieldset><legend>Ukuran huruf</legend>${headOf(b, D) ? rng('b', 'hsz', 'Judul', 10, 120, c.fs || 24, 1, ' px').replace('data-s', 'data-b') : ''}${rng('b', 'fsz', 'Isi', 7, 80, c.b ? c.b.fs : 14, .5, ' px').replace('data-s', 'data-b')}<div class="seg"><button data-do="auto" aria-pressed="${!b.hsz && !b.fsz}">Otomatis pas kotak</button></div></fieldset>
+<fieldset><legend>Susunan</legend><div class="seg">${(susunanKotak(b, D) || VAR[b.k]).length > 1 ? `<button data-do="var">Ganti susunan isi</button><button data-do="var0" aria-pressed="${b.v === undefined}">Otomatis</button>` : ''}</div>${b.k === 'L' ? '' : `<div class="seg">${[[0, 'Judul polos'], [1, 'Judul label'], [2, 'Judul pita']].map(([q, l]) => `<button data-hd="${q}" aria-pressed="${b.hd === q}">${l}</button>`).join('')}</div><div class="seg"><button data-al="left" aria-pressed="${!(b.cen || b.al === 'center')}">Rata kiri</button><button data-al="center" aria-pressed="${!!(b.cen || b.al === 'center')}">Rata tengah</button></div>`}</fieldset>
+<fieldset><legend>Teks</legend><p class="hint">${b.k === 'X' ? 'Hanya untuk layout ini.' : 'Berlaku di semua layout.'}</p><div id="etext">${b.k === 'X' ? field('e-tt', '@tt', 'Judul', 0, b.tt) + field('e-tx', '@tx', 'Isi', 4, b.tx) : (b.k === 'P' && !b.nk ? [...f[2], FORM.find(x => x[1] === 'N')[2][1]] : f[2]).map(([q, l, r]) => field('e-' + q, q, l, r, D[q])).join('')}</div></fieldset>` : ''}
 ${line ? '' : `<fieldset><legend>Posisi dan ukuran</legend><div class="two">${[['x', 'Kiri'], ['y', 'Atas'], ['w', 'Lebar'], ['h', 'Tinggi']].map(([q, l]) => `<div><label for="b-${q}">${l}</label><input type="number" id="b-${q}" data-geo="${q}" value="${Math.round(b[q] + (q === 'y' ? oy() : 0))}"></div>`).join('')}</div></fieldset>`}`;
   }
-  pan.scrollTop = same ? top : 0;
+  pulihD(pan); pan.scrollTop = same ? top : 0;
 }
 const setG = o => { E[N] = { ...(E[N] || {}), g: { ...(E[N] && E[N].g || {}), ...o } }; };
 let live = 0; const begin = () => { if (!live) { push(); live = 1; } };
@@ -3067,16 +3399,16 @@ function act(a) {
   const b = L.it[sel];
   if (a === 'all') { push(); const s = { ...g }; delete s.u; G = { ...G, ...s }; for (const n in E) delete E[n].g; sync(); persist(); return; }
   push();
-  if (a === 'del') { L.it.splice(sel, 1); sel = null; }
+  if (a === 'del') { L.it.splice(sel, 1); sel = null; if (b.k === 'N') L.it.forEach(o => delete o.nk); }
   if (a === 'dup') { const c = cp(b); c.x += 24 * g.u; c.y += 24 * g.u; L.it.push(c); sel = L.it.length - 1; }
   if (a === 'up' && sel < L.it.length - 1) { L.it.splice(sel, 1); L.it.push(b); sel = L.it.length - 1; }
   if (a === 'down') { L.it.splice(sel, 1); L.it.unshift(b); sel = 0; }
   if (a === 'auto') { delete b.hsz; delete b.fsz; }
   if (a === 'var0') delete b.v;
-  if (a === 'var') { const vs = VAR[b.k], P = plan(b, D, g), now = b.v !== undefined ? b.v : P.b.v; for (let i = 1; i <= vs.length; i++) { b.v = vs[(vs.indexOf(now) + i) % vs.length]; const q = plan(b, D, g); if (!q.b.over && q.b.fs > 8 * g.u) break; } }
+  if (a === 'var') { const vs = susunanKotak(b, D) || VAR[b.k], P = plan(b, D, g), now = b.v !== undefined ? b.v : P.b.v; for (let i = 1; i <= vs.length; i++) { b.v = vs[(vs.indexOf(now) + i) % vs.length]; const q = plan(b, D, g); if (!q.b.over && q.b.fs > 8 * g.u) break; } }
   commit(); sync(); btns(); persist();
 }
-function add(q, x = {}) { push(); const u = g.u, w = 320 * u, h = 200 * u; const b = { k: q, x: (g.pw - w) / 2, y: (L.H - h) / 2, w, h, t: 'w', hd: 0, rad: '24px', i: [18 * u, 18 * u, 18 * u, 18 * u], cen: 0, op: 0, ...x }; if (q === 'X') Object.assign(b, { tt: 'Judul baru', tx: 'Tulis teks di sini' }); setShape(b, x.sh || 'tumpul', u); L.it.push(b); sel = L.it.length - 1; commit(); sync(); persist(); }
+function add(q, x = {}) { push(); const u = g.u, w = 320 * u, h = 200 * u; const b = { k: q, x: (g.pw - w) / 2, y: (L.H - h) / 2, w, h, t: 'w', hd: 0, rad: '24px', i: [18 * u, 18 * u, 18 * u, 18 * u], cen: 0, op: 0, ...x }; if (q === 'X') Object.assign(b, { tt: 'Judul baru', tx: 'Tulis teks di sini' }); setShape(b, x.sh || 'tumpul', u); if (q === 'N') L.it.forEach(o => { if (o.k === 'P') o.nk = 1; }); L.it.push(b); sel = L.it.length - 1; commit(); sync(); persist(); }
 async function addImg(file) {
   if (!file) return; const im = new Image(), url = URL.createObjectURL(file); im.src = url;
   try { await im.decode(); } catch { return; } const s = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = im.naturalWidth * s; c.height = im.naturalHeight * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
@@ -3085,11 +3417,11 @@ async function addImg(file) {
 
 /* ---------- di dalam halaman Buat Flyer ----------
    Tombol "Pakai" mengirim {layout:'hasil',data:{svg,no,nama,warna,atas,pita,contoh}}, lihat penjelasan S.layout di flyer/index.html.
-   Flyer mengirim {layout:'pilih',id}: id = nomor layout yang sedang dipakai, 'u' di depannya = langsung buka mode Ubah, 'p' = langsung ke pengaturan pita bawah.
+   Flyer mengirim {layout:'pilih',id}: id = nomor layout yang sedang dipakai, 'u' di depannya = langsung buka mode Ubah, 'p' = langsung ke pengaturan pita bawah, 'pT' = ke bagian T (Timeline) dan seterusnya, lihat FORM, 'd' = langsung pilih draf dari List Desain.
    Lalu {layout:'gambar',latar,depan,polos} untuk contoh tampilan di kertas. */
 const TUJU = location.protocol === 'file:' ? '*' : location.origin, kirim = m => parent.postMessage(m, TUJU);
 const tanda = n => arts.forEach(a => a.classList.toggle('dipakai', +a.dataset.n === n));
-const masihContoh = n => { const g = eff(n), it = resolve(n, g).it; return FORM.filter(([, k, f]) => k && k !== 'hl' && it.some(b => b.k === k) && f.every(([q]) => q[0] === 'h' || D[q] === SAMPLE[q])).map(([t, k]) => D['h' + k] || t); };
+const masihContoh = n => { const g = eff(n), it = resolve(n, g).it; return FORM.filter(([, k, f]) => k && k !== 'hl' && it.some(b => b.k === k || k === 'N' && b.k === 'P') && f.every(([q]) => q[0] === 'h' || D[q] === SAMPLE[q])).map(([t, k]) => D['h' + k] || t); };
 async function pakai(n) {
   if (N >= 0) closeEd(); tanda(n); const g = eff(n); persist(); await simpanke;
   kirim({ layout: 'hasil', data: { svg: svgOf(n, 2, 1), no: n + 1, nama: FAM[Math.floor(n / 10)], warna: g.bg || BASE[n].bg, atas: Math.round(g.hlH * 2), pita: 1, contoh: masihContoh(n) } });
@@ -3102,9 +3434,9 @@ if (TANAM) {
     const m = e.data; if (e.source !== parent || TUJU !== '*' && e.origin !== TUJU || !m) return;
     if (m.layout === 'gambar') { pasangUrl('latar', m.latar); pasangUrl('depan', m.depan); document.documentElement.classList.toggle('adadepan', !!m.depan); m.polos ? document.documentElement.style.setProperty('--dasar', '#fff') : document.documentElement.style.removeProperty('--dasar'); return; }
     if (m.layout !== 'pilih') return;
-    const q = /^([up]?)(\d*)$/.exec(m.id || ''), n = +q[2] - 1; tanda(n); if (N >= 0 && !(q[1] === 'u' && N === n)) closeEd(); if (q[1] === 'p') { $('.tab [data-t="1"]').click(); $('#fields .pita').scrollIntoView({ block: 'start', behavior: 'instant' }); } if (!BASE[n]) return;
+    const q = /^([upd]?)([A-Z]?)(\d*)$/.exec(m.id || ''), n = +q[3] - 1; tanda(n); if (N >= 0 && !(q[1] === 'u' && N === n)) closeEd(); if (q[1] === 'p') { $('.tab [data-t="1"]').click(); if (q[2]) { bukaD.add('f:' + q[2]); fill(); } $(q[2] ? `#fields [data-f="${q[2]}"]` : '#fields .pita').scrollIntoView({ block: 'start', behavior: 'instant' }); } if (q[1] === 'd') { $('.tab [data-t="1"]').click(); bukaDraf(); } if (!BASE[n]) return;
     $('#layout-' + (n + 1)).scrollIntoView({ block: 'center', behavior: 'instant' }); if (q[1] === 'u' && N < 0) openEd(n);
   });
-  gudang('readonly', s => s.get('proyek')).then(s => { if (s) { loadState(JSON.parse(s)); fill(); refresh(); } }).catch(e => console.error(e)).then(() => document.fonts.ready).then(() => kirim({ layout: 'siap' }));
+  gudang('readonly', s => s.get('proyek')).then(s => { if (s) { loadState(JSON.parse(s)); gambarDraf(); fill(); refresh(); } }).catch(e => console.error(e)).then(() => document.fonts.ready).then(() => kirim({ layout: 'siap' }));
 }
 </script></body></html>
