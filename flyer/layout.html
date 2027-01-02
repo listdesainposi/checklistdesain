@@ -2388,6 +2388,15 @@ const tx = (p, s) => {
 const adaUkuran = (g, b) => [g.gy, b.gy].some(m => m && Object.keys(m).some(k => m[k].s));
 
 const cells = s => lines(s).map(l => l.split('|').map(x => x.trim()));
+/* Biaya: [label, harga, satuan, tanggal, catatan]. Label boleh kosong (satu harga). Baris yang langsung diawali nominal dianggap tanpa label.
+   Catatan yang tidak ditulis di barisnya diisi otomatis dari D.kR kalau ada tanggalnya; catatan yang sengaja dikosongkan ("... |") tetap kosong. */
+const nominal = x => /^(?:rp\.?\s*\d|\d[\d.,]*\s*(?:k|rb|ribu|jt|juta)?$|gratis\b)/i.test(x || '');
+const isiR = c => nominal(c[0]) && !nominal(c[1]) ? ['', ...c] : c;
+const barisR = D => cells(D.R).map(isiR).map(([t = '', p = '', u = '', d = '', n], i, a) => [a.length === 1 && /^biaya$/i.test(t) ? '' : t, p, u, d, n === undefined ? d ? D.kR || '' : '' : n]);
+/* Link: [nama, alamat, keterangan]. Keterangan link pendaftaran diisi otomatis dari D.kL */
+const linkDaftar = l => /daftar/i.test(l) && !/juknis|info/i.test(l);
+const barisL = D => cells(D.L).map(([l = '', u = '', n]) => [l, u, n === undefined ? linkDaftar(l) ? D.kL || '' : '' : n]);
+const ketL = (i, n) => n ? `<div style="font-size: .84em; font-weight: 500; line-height: 1.25">${tx('L|' + i + '|2', n)}</div>` : '';
 
 const ICON = {
   cal: '<rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"></path>',
@@ -2486,9 +2495,9 @@ const LAY = {
     return v % 2 ? `<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2em; align-items: center">${a}${b}</div>` : a + b;
   },
   R(v, D, C) {
-    const it = cells(D.R), side = v < 2 || v === 5, st = v % 2 || v > 3, ps = v > 3 ? 1.35 : 1.75;
+    const it = barisR(D), side = v < 2 || v === 5, st = v % 2 || v > 3, ps = v > 3 ? 1.35 : 1.75;
     const f = ([t, p, u, d, n], i) => {
-      const tag = `<span style="align-self: ${st ? 'flex-start' : 'center'}; background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1em; padding: .22em .8em; white-space: nowrap">${tx('R|' + i + '|0', t)}</span>`;
+      const tag = !t ? '' : `<span style="align-self: ${st ? 'flex-start' : 'center'}; background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1em; padding: .22em .8em; white-space: nowrap">${tx('R|' + i + '|0', t)}</span>`;
       const pr = `<span><b style="white-space: nowrap; font-size: ${ps}em; line-height: 1.1; font-weight: 800">${tx('R|' + i + '|1', p)}</b> <span style="font-size: .8em">${tx('R|' + i + '|2', u)}</span></span>`;
       return `<div style="${col(.35)}">${st ? tag + pr : `<div style="display: flex; gap: .7em; align-items: center">${tag}${pr}</div>`}${d ? `<div style="font-weight: 700">${tx('R|' + i + '|3', d)}</div>` : ''}${n ? `<div style="font-size: .86em">${tx('R|' + i + '|4', n)}</div>` : ''}</div>`;
     };
@@ -2496,11 +2505,11 @@ const LAY = {
     return `<div style="display: grid; grid-template-columns: repeat(${side ? it.length || 1 : 1}, 1fr); gap: ${side ? '1.2em' : '.7em'}">${it.map((x, i) => i ? `<div style="${rule}">${f(x, i)}</div>` : f(x, i)).join('')}</div>`;
   },
   L(v, D, C) {
-    const it = cells(D.L), q = +v.slice(1), side = 'vh'.includes(v[0]), up = 'vV'.includes(v[0]);
-    const f = ([l, u = ''], i) => {
-      const t = `<div style="font-weight: 700; ${up ? 'text-align: center' : ''}">${tx('L|' + i + '|0', l)}</div>`;
+    const it = barisL(D), q = +v.slice(1), side = 'vh'.includes(v[0]), up = 'vV'.includes(v[0]);
+    const f = ([l, u = '', k], i) => {
+      const t = `<div style="font-weight: 700; ${up ? 'text-align: center' : ''}">${tx('L|' + i + '|0', l)}${ketL(i, k)}</div>`;
       const b = `<div style="background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.1em; padding: .32em .9em; text-align: center"><span data-p="L|${i}|1"${gayaAtr(`L|${i}|1`)}>${urlPotong(u)}</span></div>`;
-      return up ? `<div style="${col(.5, 'align-items: center; justify-content: center')}">${t}${qrSvg(u, q)}${b}</div>`
+      return up ? `<div style="${col(.5, 'align-items: center; justify-content: flex-end')}">${t}${qrSvg(u, q)}${b}</div>`
         : `<div style="display: flex; gap: .9em; align-items: center; justify-content: center">${qrSvg(u, q)}<div style="${col(.5, 'align-items: flex-start')}">${t}${b}</div></div>`;
     };
     return `<div style="display: grid; grid-template-columns: repeat(${side ? it.length || 1 : 1}, 1fr); gap: 1em 1.4em">${it.map(f).join('')}</div>`;
@@ -2636,32 +2645,32 @@ const DSN = {
     return arr[0] === 'b' ? dd('display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.1em; align-items: center', dd('', a) + dd('', k)) : a + k;
   },
   R([, s, arr], D, C) {
-    const it = cells(D.R).map(([t, p, u, d, n], i) => { const q = j => tx('R|' + i + '|' + j, [t, p, u, d, n][j] || ''); return { i, t: q(0), u: u ? ds2('font-size: .8em; font-weight: 500', q(2)) : '', d: d ? dd('font-weight: 700', q(3)) : '', n: n ? dd('font-size: .86em', q(4)) : '', p: q(1) }; }), n = it.length || 1, k = arr === 'h' ? n : 1;
-    const harga = (a, z = 1.75, c = '') => dd('', `<b style="white-space: nowrap; font-size: ${z}em; line-height: 1.12; font-weight: 800; ${c ? 'color: ' + c : ''}">${a.p}</b> ${a.u}`), G = (f, g = '.65em .8em', x = '') => dd(kol(k, g, x), it.map(f).join('')), kiri = (h, x = '') => dd('display: flex; ' + x, h), tag = a => pil(C, a.t, 'white-space: nowrap');
+    const it = barisR(D).map(([t, p, u, d, n], i) => { const q = j => tx('R|' + i + '|' + j, [t, p, u, d, n][j] || ''); return { i, t: t ? q(0) : '', u: u ? ds2('font-size: .8em; font-weight: 500', q(2)) : '', d: d ? dd('font-weight: 700', q(3)) : '', n: n ? dd('font-size: .86em', q(4)) : '', p: q(1) }; }), n = it.length || 1, k = arr === 'h' ? n : 1;
+    const harga = (a, z = 1.75, c = '') => dd('', `<b style="white-space: nowrap; font-size: ${z}em; line-height: 1.12; font-weight: 800; ${c ? 'color: ' + c : ''}">${a.p}</b> ${a.u}`), G = (f, g = '.65em .8em', x = '') => dd(kol(k, g, x), it.map(f).join('')), kiri = (h, x = '') => dd('display: flex; ' + x, h), tag = a => a.t ? pil(C, a.t, 'white-space: nowrap') : '', nama = (a, x = 'font-weight: 700') => a.t ? dd(x, a.t) : '';
     const tgh = 'align-items: center; text-align: center';
-    if (s === 'kartu') return G(a => dd(lembut(C) + '; ' + col(.3), kiri(tag(a)) + harga(a) + a.d + a.n));
-    if (s === 'kepala') return G(a => dd(`background: ${C.soft}; border-radius: .9em; text-align: center`, dd(`border-radius: .9em .9em 0 0; background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .3em .7em`, a.t) + dd('padding: .45em .7em .6em', harga(a, 1.85) + a.d + a.n)));
-    if (s === 'labelharga') return G(a => dd(col(.35), dd(`background: ${C.ac}; color: ${C.on}; clip-path: polygon(1.3em 0, 100% 0, 100% 100%, 1.3em 100%, 0 50%); padding: .4em .8em .45em 1.7em; border-radius: .3em`, dd('font-weight: 700; font-size: .86em', a.t) + harga(a, 1.6)) + a.d + a.n));
-    if (s === 'tiket') return G(a => dd(`background: ${C.soft}; display: flex; align-items: stretch; border-radius: .7em`, dd(`border-radius: .7em 0 0 .7em; flex: none; background: ${C.ac}; color: ${C.on}; padding: .55em .8em; display: flex; flex-direction: column; justify-content: center`, dd('font-weight: 700; font-size: .86em', a.t) + harga(a, 1.45)) + dd(`border-left: .16em dashed ${C.bg}; padding: .55em .8em; align-self: stretch; display: flex; flex-direction: column; justify-content: center`, a.d + a.n)));
+    if (s === 'kartu') return G(a => dd(lembut(C) + '; ' + col(.3), (a.t ? kiri(tag(a)) : '') + harga(a) + a.d + a.n));
+    if (s === 'kepala') return G(a => dd(`background: ${C.soft}; border-radius: .9em; text-align: center`, dd(`border-radius: ${a.t || a.d || a.n ? '.9em .9em 0 0' : '.9em'}; background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .3em .7em`, a.t || harga(a, 1.85)) + (a.t || a.d || a.n ? dd('padding: .45em .7em .6em', (a.t ? harga(a, 1.85) : '') + a.d + a.n) : '')));
+    if (s === 'labelharga') return G(a => dd(col(.35), dd(`background: ${C.ac}; color: ${C.on}; clip-path: polygon(1.3em 0, 100% 0, 100% 100%, 1.3em 100%, 0 50%); padding: .4em .8em .45em 1.7em; border-radius: .3em`, nama(a, 'font-weight: 700; font-size: .86em') + harga(a, 1.6)) + a.d + a.n));
+    if (s === 'tiket') return G(a => dd(`background: ${C.soft}; display: flex; align-items: stretch; border-radius: .7em`, dd(`${a.d || a.n ? 'border-radius: .7em 0 0 .7em; flex: none' : 'border-radius: .7em; flex: 1; text-align: center'}; background: ${C.ac}; color: ${C.on}; padding: .55em .8em; display: flex; flex-direction: column; justify-content: center`, nama(a, 'font-weight: 700; font-size: .86em') + (a.t ? harga(a, 1.45) : harga({ ...a, u: '' }, 1.45) + (a.u ? dd('', a.u) : ''))) + (a.d || a.n ? dd(`border-left: .16em dashed ${C.bg}; padding: .55em .8em; align-self: stretch; display: flex; flex-direction: column; justify-content: center`, a.d + a.n) : '')));
     if (s === 'kupon') return G(a => dd(`border: .14em dashed ${C.hi}; border-radius: .8em; padding: .5em .8em; ${col(.25, tgh)}`, tag(a) + harga(a, 1.75, C.hi) + a.d + a.n));
-    if (s === 'unggulan') return G(a => dd((a.i ? `border: .1em solid ${C.line}; border-radius: .9em; padding: .55em .8em; ` : isiAc(C) + '; ') + col(.2), dd('font-weight: 700', a.t) + harga(a, a.i ? 1.55 : 1.9) + a.d + a.n));
-    if (s === 'tabel') return dd('', it.map(a => dd(`display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: .45em 0; ${a.i ? `border-top: .09em solid ${C.line}` : ''}`, dd('', dd(`font-weight: 800; color: ${C.hi}`, a.t) + a.d + a.n) + dd('text-align: right; flex: none', harga(a, 1.55)))).join(''));
-    if (s === 'kiri') return G(a => dd(`border-left: .28em solid ${C.hi}; padding-left: .8em; ${col(.15)}`, dd('font-weight: 700', a.t) + harga(a, 1.8, C.hi) + a.d + a.n));
-    if (s === 'pita') return G(a => dd(col(.35), kiri(dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; font-weight: 700; padding: .28em 1.5em .28em .8em; white-space: nowrap`, a.t)) + harga(a) + a.d + a.n));
-    if (s === 'tengah') return G(a => dd(col(.2, tgh), dd(`font-weight: 700; border-bottom: .16em solid ${C.hi}; padding: 0 .4em .1em`, a.t) + harga(a, 1.9) + a.d + a.n));
-    if (s === 'kapsul') return G(a => dd(col(.3, tgh), dd('font-weight: 700', a.t) + dd(`background: ${C.ac}; color: ${C.on}; border-radius: 2em; padding: .2em 1.1em .3em`, harga(a, 1.55)) + a.d + a.n));
-    return G(a => dd(isiAc(C) + '; ' + col(.25), dd('font-weight: 700', a.t) + harga(a, 1.8) + a.d + a.n));
+    if (s === 'unggulan') return G(a => dd((a.i ? `border: .1em solid ${C.line}; border-radius: .9em; padding: .55em .8em; ` : isiAc(C) + '; ') + col(.2), nama(a) + harga(a, a.i ? 1.55 : 1.9) + a.d + a.n));
+    if (s === 'tabel') return dd('', it.map(a => !a.t ? dd(`padding: .45em 0; ${a.i ? `border-top: .09em solid ${C.line}` : ''}`, harga(a, 1.55) + a.d + a.n) : dd(`display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: .45em 0; ${a.i ? `border-top: .09em solid ${C.line}` : ''}`, (a.t || a.d || a.n ? dd('', nama(a, `font-weight: 800; color: ${C.hi}`) + a.d + a.n) : '') + dd('text-align: right; flex: none', harga(a, 1.55)))).join(''));
+    if (s === 'kiri') return G(a => dd(`border-left: .28em solid ${C.hi}; padding-left: .8em; ${col(.15)}`, nama(a) + harga(a, 1.8, C.hi) + a.d + a.n));
+    if (s === 'pita') return G(a => dd(col(.35), (a.t ? kiri(dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; font-weight: 700; padding: .28em 1.5em .28em .8em; white-space: nowrap`, a.t)) : '') + harga(a) + a.d + a.n));
+    if (s === 'tengah') return G(a => dd(col(.2, tgh), nama(a, `font-weight: 700; border-bottom: .16em solid ${C.hi}; padding: 0 .4em .1em`) + harga(a, 1.9) + a.d + a.n));
+    if (s === 'kapsul') return G(a => dd(col(.3, tgh), nama(a) + dd(`background: ${C.ac}; color: ${C.on}; border-radius: 2em; padding: .2em 1.1em .3em`, harga(a, 1.55)) + a.d + a.n));
+    return G(a => dd(isiAc(C) + '; ' + col(.25), nama(a) + harga(a, 1.8) + a.d + a.n));
   },
   L([, s, arr], D, C) {
-    const it = cells(D.L), rapat = arr[0] === 'a', tegak = arr[1] === 'v', q = +arr.slice(2), n = rapat ? it.length || 1 : 1;
+    const it = barisL(D), rapat = arr[0] === 'a', tegak = arr[1] === 'v', q = +arr.slice(2), n = rapat ? it.length || 1 : 1;
     const url = i => `<span data-p="L|${i}|1"${gayaAtr(`L|${i}|1`)}>${urlPotong(it[i][1])}</span>`;
-    const f = ([l, u = ''], i) => {
-      const t = dd('font-weight: 700', tx('L|' + i + '|0', l)), qr = qrSvg(u, q), alamat = pil(C, url(i), 'text-align: center'), S = (isi, x = '', g = .5) => dd((tegak ? col(g, 'align-items: center; justify-content: center; text-align: center') : brs('.9em', 'justify-content: center')) + '; ' + x, isi), T = h => dd(col(.4, tegak ? 'align-items: center' : 'align-items: flex-start'), h);
+    const f = ([l, u = '', k], i) => {
+      const t = dd('font-weight: 700', tx('L|' + i + '|0', l) + ketL(i, k)), qr = qrSvg(u, q), alamat = pil(C, url(i), 'text-align: center'), S = (isi, x = '', g = .5) => dd((tegak ? col(g, 'align-items: center; justify-content: flex-start; text-align: center') : brs('.9em', 'justify-content: center')) + '; ' + x, isi), T = h => dd(col(.4, tegak ? 'align-items: center' : 'align-items: flex-start'), h);
       if (s === 'kartu') return S(qr + T(t + alamat), lembut(C));
       if (s === 'bingkai') { const p = (x, y) => dd(`position: absolute; ${x}: 0; ${y}: 0; width: 1.1em; height: 1.1em; border-${x}: .22em solid ${C.hi}; border-${y}: .22em solid ${C.hi}; box-sizing: border-box`); return S(dd('position: relative; padding: .4em; flex: none', qr + p('left', 'top') + p('right', 'top') + p('left', 'bottom') + p('right', 'bottom')) + T(t + dd('', url(i)))); }
-      if (s === 'kepala') return dd(`background: ${C.soft}; border-radius: .9em; text-align: center`, dd(`border-radius: .9em .9em 0 0; background: ${C.ac}; color: ${C.on}; padding: .3em .7em`, t) + S(qr + dd('font-weight: 700', url(i)), 'padding: .5em .7em .55em', .35));
+      if (s === 'kepala') return dd(`background: ${C.soft}; border-radius: .9em; text-align: center`, dd(`border-radius: .9em .9em 0 0; background: ${C.ac}; color: ${C.on}; padding: ${n > 1 && !k && it.some(x => x[2]) ? '.82em' : '.3em'} .7em`, t) + S(qr + dd('font-weight: 700', url(i)), 'padding: .5em .7em .55em', .35));
       if (s === 'hp') return S(dd(`flex: none; background: ${C.ac}; border-radius: .9em; padding: .75em .45em .85em; position: relative`, dd(`position: absolute; left: 50%; top: .3em; width: 1.6em; height: .16em; margin-left: -.8em; border-radius: .1em; background: ${C.on}`) + qr + dd(`position: absolute; left: 50%; bottom: .22em; width: .4em; height: .4em; margin-left: -.2em; border-radius: 50%; background: ${C.on}`)) + T(t + dd('', url(i))));
-      if (s === 'balon') { const bl = dd(`background: ${C.ac}; color: ${C.on}; border-radius: .8em; padding: .35em .8em; position: relative; text-align: center`, t + dd(tegak ? `position: absolute; left: 50%; bottom: -.35em; width: .8em; height: .8em; margin-left: -.4em; background: ${C.ac}; transform: rotate(45deg)` : `position: absolute; left: -.35em; top: 50%; width: .8em; height: .8em; margin-top: -.4em; background: ${C.ac}; transform: rotate(45deg)`)); return tegak ? S(bl + qr + dd('font-weight: 700', url(i)), '', .6) : S(qr + T(bl + dd('font-weight: 700', url(i)))); }
+      if (s === 'balon') { const bl = dd(`background: ${C.ac}; color: ${C.on}; border-radius: .8em; padding: .35em .8em; position: relative; text-align: center`, t + dd(tegak ? `position: absolute; left: 50%; bottom: -.35em; width: .8em; height: .8em; margin-left: -.4em; background: ${C.ac}; transform: rotate(45deg)` : `position: absolute; left: -.35em; top: 50%; width: .8em; height: .8em; margin-top: -.4em; background: ${C.ac}; transform: rotate(45deg)`)); return tegak ? S(bl + qr + dd('font-weight: 700', url(i)), 'justify-content: flex-end', .6) : S(qr + T(bl + dd('font-weight: 700', url(i)))); }
       if (s === 'kupon') return S(qr + T(t + dd(`font-weight: 700; color: ${C.hi}`, url(i))), `border: .14em dashed ${C.hi}; border-radius: .8em; padding: .5em .8em`);
       if (s === 'pita') return S(qr + T(t + dd(`background: ${C.ac}; color: ${C.on}; clip-path: polygon(0 0, 100% 0, calc(100% - .6em) 50%, 100% 100%, 0 100%, .6em 50%); font-weight: 700; padding: .28em 1.3em; text-align: center`, url(i))));
       if (s === 'warna') return S(qr + T(t + dd('', url(i))), isiAc(C));
@@ -2925,10 +2934,11 @@ const DSB = {
     return dd(kol(Math.min(n, it.length) || 1, rapat ? '.3em .5em' : '.45em .65em'), it.map((a, i) => itemG(w, t, l, C, i, ik, () => g === 's' ? dd('', a.l + ': ' + a.no) : dd('line-height: 1.22', g === 'b' ? a.no + dd('font-size: .84em', a.l) : dd('font-size: .84em', a.l) + a.no))).join(''));
   },
   R([w, tg, hr, rt], arr, D, C) {
-    const it = cells(D.R).map(([t, p, u, d, n], i) => { const q = j => tx('R|' + i + '|' + j, [t, p, u, d, n][j] || ''); return { i, t: q(0), p: q(1), u: u ? ds2('font-size: .8em; font-weight: 500', q(2)) : '', d: d ? dd('font-weight: 700', q(3)) : '', n: n ? dd('font-size: .86em', q(4)) : '' }; }), tgh = rt === 't';
+    const it = barisR(D).map(([t, p, u, d, n], i) => { const q = j => tx('R|' + i + '|' + j, [t, p, u, d, n][j] || ''); return { i, t: t ? q(0) : '', p: q(1), u: u ? ds2('font-size: .8em; font-weight: 500', q(2)) : '', d: d ? dd('font-weight: 700', q(3)) : '', n: n ? dd('font-size: .86em', q(4)) : '' }; }), tgh = rt === 't';
     return dd(kol(arr[0] === 'h' ? it.length || 1 : 1, rapat ? '.35em .6em' : '.65em .8em'), it.map(a => {
       const K = wadahG(w, C), c = K.c, x = K.lain || '', b = `<b style="white-space: nowrap; font-size: 1.65em; line-height: 1.14; font-weight: 800; ${hr === 'aksen' ? 'color: ' + c.hi : ''}">${a.p}</b> ${a.u}`, F = h => dd('display: flex; ' + (tgh ? 'justify-content: center' : ''), h);
       const H = hr === 'pil' ? F(dd(`background: ${c.ac}; color: ${c.on}; border-radius: 1.6em; padding: .1em .9em .2em`, b)) : hr === 'garis' ? F(dd(`border-top: .1em solid ${c.hi}; border-bottom: .1em solid ${c.hi}; padding: .08em .2em .16em`, b)) : dd('', b), isi = H + dd('', a.d + a.n), rata = tgh ? '; text-align: center' : '';
+      if (!a.t) return dd(K.css + '; ' + col(.3) + rata, isi + x);
       if (tg === 'band') return dd(K.css + '; padding: 0' + rata, dd(`background: ${c.ac}; color: ${c.on}; font-weight: 700; padding: .28em .7em; border-radius: ${K.r} ${K.r} 0 0`, a.t) + dd('padding: .4em .75em .55em; ' + col(.25), isi) + x);
       if (tg === 'blok') return dd(K.css + '; padding: 0; display: flex', dd(`background: ${c.ac}; color: ${c.on}; font-weight: 700; flex: none; width: 4.400em; box-sizing: border-box; padding: .4em .5em; text-align: center; display: flex; align-items: center; justify-content: center; border-radius: ${K.r} 0 0 ${K.r}`, dd('', a.t)) + dd('padding: .45em .75em; flex: 1; align-self: center; ' + col(.2), isi) + x);
       if (tg === 'tab') return dd('display: flex; flex-direction: column', dd('margin-bottom: -.72em; display: flex; justify-content: center; position: relative; z-index: 1', dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.2em; padding: .16em .95em; line-height: 1.2; white-space: nowrap`, a.t)) + dd(K.css + '; padding-top: 1.05em; flex: 1; ' + col(.2) + rata, isi + x));
@@ -2936,11 +2946,11 @@ const DSB = {
     }).join(''));
   },
   L([w, jd, al, bq], arr, D, C) {
-    const it = cells(D.L), jejer = arr[0] === 'a', tegak = arr[1] === 'v', q = +arr.slice(2);
-    return dd(kol(jejer ? it.length || 1 : 1, '.7em .9em'), it.map(([l, u = ''], i) => {
-      const K = wadahG(w, C), c = K.c, url = `<span data-p="L|${i}|1"${gayaAtr(`L|${i}|1`)}>${urlPotong(u)}</span>`, qr = bingkaiQr(bq, qrSvg(u, q), c), J = labelG(jd, tx('L|' + i + '|0', l), c, i, tegak);
+    const it = barisL(D), jejer = arr[0] === 'a', tegak = arr[1] === 'v', q = +arr.slice(2);
+    return dd(kol(jejer ? it.length || 1 : 1, '.7em .9em'), it.map(([l, u = '', k], i) => {
+      const K = wadahG(w, C), c = K.c, url = `<span data-p="L|${i}|1"${gayaAtr(`L|${i}|1`)}>${urlPotong(u)}</span>`, qr = bingkaiQr(bq, qrSvg(u, q), c), J = labelG(jd, tx('L|' + i + '|0', l), c, i, tegak) + ketL(i, k);
       const A = al === 'kotak' ? dd(`background: ${c.soft}; border-radius: .25em; padding: .2em .6em; font-weight: 700`, url) : al === 'teks' ? dd('', url) : labelG(al, url, c, i, tegak);
-      return dd(K.css + '; ' + (tegak ? col(.45, 'align-items: center; justify-content: center; text-align: center') : brs('.8em', 'justify-content: center')), qr + dd(col(.35), J + A) + (K.lain || ''));
+      return dd(K.css + '; ' + (tegak ? col(.45, 'align-items: center; justify-content: flex-start; text-align: center') : brs('.8em', 'justify-content: center')), qr + dd(col(.35), J + A) + (K.lain || ''));
     }).join(''));
   }
 };
@@ -3240,8 +3250,8 @@ const SAMPLE = {
   hF: 'Benefit & Fasilitas', F: 'Sertifikat Peserta\nSertifikat Sekolah Peduli Prestasi\nSertifikat Guru Pendamping\nE-Sertifikat Peserta\nHard Copy Soal\nAkses Pembahasan Soal\nKoneksi Teman Berprestasi',
   dsT: '', dsB: '', dsH: '', dsF: '', dsP: '', dsN: '', dsR: '', dsL: '', hN: 'Narahubung',
   hP: 'Tempat Pelaksanaan', P1: 'SMK Negeri 1 Balige', P2: 'Jl. Lintas Sumatera No. 16, Hinalang Bagasan, Kec. Balige, Kabupaten Toba, Sumatera Utara', P3: 'Admin 1 | 0822-7747-5033\nAdmin 2 | 0811-6326-878',
-  hR: 'Biaya Pendaftaran', R: 'Early Bird | Rp100.000 | /Bidang | 28 Desember 2026 s.d. 30 Januari 2027 | Hingga Pukul 23:59 WIB\nNormal Price | Rp120.000 | /Bidang | 31 Januari 2027 s.d. 6 Februari 2027 | Hingga Pukul 23:59 WIB',
-  L: 'Link Pendaftaran | posi.id/Reg-TSC2027\nLink Informasi/Juknis | posi.id/Info-TSC2027'
+  hR: 'Biaya Pendaftaran', R: 'Early Bird | Rp100.000 | /Bidang | 28 Desember 2026 s.d. 30 Januari 2027\nNormal Price | Rp120.000 | /Bidang | 31 Januari 2027 s.d. 6 Februari 2027', kR: 'Hingga Pukul 23:59 WIB',
+  L: 'Link Pendaftaran | posi.id/Reg-TSC2027\nLink Informasi/Juknis | posi.id/Info-TSC2027', kL: 'Melalui web POSI'
 };
 
 const FAM=["Bento", "Fokus tengah", "Sidebar", "Kolom vertikal", "Pita horizontal", "Lingkaran dan kapsul", "Diagonal", "Alur dan koneksi", "Bertumpuk", "Bentuk dan editorial"];
@@ -3253,7 +3263,8 @@ let D = { ...SAMPLE }, G = { ...SET0 }, E = {}, ver = 0; // D teks & warna, G uk
 const A4T = { pw: 1240, ph: 1754, hlOn: 1, hlPos: 'atas' }, RA = 107, mm = v => v * 1754 / 297;
 const keA4 = () => { if (!TANAM) return; const dulu = G.pw === A4T.pw && G.ph === A4T.ph && G.hlOn; G = { ...G, ...A4T, hlH: dulu ? G.hlH : mm(RA) }; for (const n in E) if (E[n].g) { const q = E[n].g; for (const k in A4T) delete q[k]; if (!dulu) delete q.hlH; } };
 const bersihGaya = w => { const m = w.gy; if (!m) { delete w.gy; return; } const r = {}; for (const k in m) { const q = m[k] || {}, o = {}; if (q.s > 0) o.s = Math.min(200, +q.s); if (HURUF[q.f]) o.f = q.f; if (q.w === 500 || q.w === 800) o.w = q.w; if (/^#[0-9a-f]{6}$/i.test(q.c || '')) o.c = q.c; if (Object.keys(o).length) r[k] = o; } if (Object.keys(r).length) w.gy = r; else delete w.gy; };
-const loadState = s => { D = { ...SAMPLE, ...s.D }; G = { ...SET0, ...s.G }; E = s.E || {}; bersihGaya(D); for (const n in E) { bersihGaya(E[n]); if (E[n].L) E[n].L.it.forEach(bersihGaya); } if (!D.dr || typeof D.dr !== 'object') delete D.dr; else D.dr = { id: String(D.dr.id), nama: String(D.dr.nama || ''), g: Array.isArray(D.dr.g) ? D.dr.g : [] }; keA4(); };
+const loadState = s => { D = { ...SAMPLE, ...s.D }; if (s.D && s.D.kR === undefined) D.R = String(D.R).replace(/[ \t]*\|[ \t]*Hingga Pukul 23:59 WIB[ \t]*$/gmi, ''); // dulu ditulis di setiap baris, sekarang dari kR
+  G = { ...SET0, ...s.G }; E = s.E || {}; bersihGaya(D); for (const n in E) { bersihGaya(E[n]); if (E[n].L) E[n].L.it.forEach(bersihGaya); } if (!D.dr || typeof D.dr !== 'object') delete D.dr; else D.dr = { id: String(D.dr.id), nama: String(D.dr.nama || ''), g: Array.isArray(D.dr.g) ? D.dr.g : [] }; keA4(); };
 if (TANAM) keA4(); else try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) loadState(o); else D = { ...D, ...JSON.parse(localStorage.getItem('template-100-layout') || '{}') }; } catch {}
 let stopSave = 0;
 /* di dalam flyer disimpan di IndexedDB, karena gambar yang ditambahkan bisa besar */
@@ -3265,7 +3276,7 @@ probe = $('#probe');
 const eff = n => { const q = { ...G, ...(E[n] && E[n].g || {}) }, y = gabungGaya(D.gy, E[n] && E[n].gy); if (y) q.gy = y; else delete q.gy; return q; };
 const areaH = g => g.ph - (g.hlOn ? g.hlH : 0) - pitaH(D);
 const resolve = (n, g) => fitTo(E[n] && E[n].L || BASE[n], g.pw, areaH(g), E[n] && E[n].L ? g.rs / (E[n].rs || 100) : g.rs / 100);
-const plain = (n, g) => !E[n] && !D.gy && Object.keys(SAMPLE).every(k => k[1] === 'l' && k[0] === 'h' || D[k] === SAMPLE[k]) && g.pw === 1080 && areaH(g) === 884 && g.hs === 100 && g.ts === 100 && g.rs === 100;
+const plain = (n, g) => !E[n] && !D.gy && !D.kL && Object.keys(SAMPLE).every(k => k[1] === 'l' && k[0] === 'h' || D[k] === SAMPLE[k]) && g.pw === 1080 && areaH(g) === 884 && g.hs === 100 && g.ts === 100 && g.rs === 100;
 const bakedFor = n => { let j = 0; return BASE[n].it.map(b => '#~'.includes(b.k) ? {} : BAKED[n][j++]); };
 
 /* ---------- formulir teks ---------- */
@@ -3278,10 +3289,18 @@ const FORM = [
   ['Benefit dan fasilitas', 'F', [['hF', 'Judul'], ['F', 'Isi, satu per baris', 7]]],
   ['Tempat pelaksanaan', 'P', [['hP', 'Judul'], ['P1', 'Nama tempat'], ['P2', 'Alamat', 3]]],
   ['Narahubung', 'N', [['hN', 'Judul, kalau dibuat kotak sendiri'], ['P3', 'Kontak: nama | nomor', 2]]],
-  ['Biaya pendaftaran', 'R', [['hR', 'Judul'], ['R', 'Isi: label | harga | satuan | tanggal | catatan', 7]]],
-  ['Link dan QR', 'L', [['L', 'Isi: nama | alamat link (QR dibuat otomatis)', 3]]]
+  ['Biaya pendaftaran', 'R', [['hR', 'Judul'], ['R', 'Isi: label | harga | satuan | tanggal', 6], ['kR', 'Keterangan jam di bawah tanggal']]],
+  ['Link dan QR', 'L', [['L', 'Isi: nama | alamat link (QR dibuat otomatis)', 3], ['kL', 'Keterangan di bawah Link Pendaftaran']]]
 ];
 const field = (id, k, l, r, val) => `<label for="${id}">${l}</label>` + (r === 'color' ? `<input type="color" id="${id}" data-k="${k}" value="${esc0(val)}">` : r ? `<textarea id="${id}" data-k="${k}" rows="${r}" spellcheck="false">${esc0(val)}</textarea>` : `<input type="text" id="${id}" data-k="${k}" value="${esc0(val)}">`);
+const caraR = () => { const a = barisR(D); return a.length === 1 && !a[0][0] ? 1 : a.length > 1 ? 2 : 0; };
+const biayaForm = q => q !== 'R' ? '' : `<div class="seg">${[[2, 'Early Bird dan Normal'], [1, 'Satu harga']].map(([v, l]) => `<button type="button" data-hr="${v}" aria-pressed="${caraR() === v}">${l}</button>`).join('')}</div><p class="hint">Satu harga = langsung nominalnya, tanpa tulisan Early Bird atau Normal.</p>`;
+/* D.Rx = isi Early Bird dan Normal sebelum diganti ke satu harga, supaya bisa dikembalikan */
+const gantiR = v => { if (caraR() === v) return false; const a = cells(D.R).map(isiR), g = c => c.join(' | ').trim();
+  if (v === 1) { if (a.length > 1) D.Rx = D.R; const [, ...c] = a.find(c => /normal/i.test(c[0])) || a[a.length - 1] || ['', 'Rp0']; D.R = '| ' + g(c); }
+  else { const [, ...c] = a[0] || ['', 'Rp0']; D.R = D.Rx || g(['Early Bird', ...c]) + '\n' + g(['Normal Price', ...c]); delete D.Rx; } return true; };
+const tandaR = () => $$('[data-hr]').forEach(b => b.setAttribute('aria-pressed', caraR() === +b.dataset.hr));
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.k === 'R') tandaR(); });
 const PITA = ['pita', 'pgy', 'iks1', 'sos1', 'iks2', 'sos2', 'csos', 'leg', 'cleg'];
 const pitaForm = p => !TANAM ? '' : `<fieldset class="pita"><legend>Medsos dan keterangan terdaftar</legend><p class="hint">Pita di paling bawah kertas, sama di semua layout. Kosongkan teksnya untuk menghilangkan salah satunya.</p><div class="seg">${[[1, 'Tampilkan'], [0, 'Tanpa pita']].map(([v, l]) => `<button type="button" data-pt="${v}" aria-pressed="${+D.pita === v}">${l}</button>`).join('')}</div>${+D.pita ? `<label>Desain pita, ${PITAS.length} pilihan</label><div class="desain">${PITAS.map(([n], i) => { const q = susunPita({ ...D, pgy: String(i) }); return `<button type="button" data-pg="${i}" aria-label="${n}" title="${n}" aria-pressed="${+D.pgy === i}"><svg viewBox="0 0 1240 ${n1(q.h + 16)}" aria-hidden="true"><foreignObject width="1240" height="${n1(q.h + 16)}"><div xmlns="http://www.w3.org/1999/xhtml" style="position: relative; width: 1240px; height: ${n1(q.h + 16)}px; overflow: hidden">${q.html(16).replace(/ data-p="[^"]*"/g, '')}</div></foreignObject></svg></button>`; }).join('')}</div>` + [1, 2].map(i => field(p + 'sos' + i, 'sos' + i, 'Akun ' + i, 0, D['sos' + i]) + `<div class="seg" role="group" aria-label="Ikon akun ${i}">${Object.entries(IKON).map(([q, l]) => `<button type="button" class="ik" data-ik="${i} ${q}" aria-label="${l}, akun ${i}" title="${l}" aria-pressed="${D['iks' + i].split(' ').includes(q)}"><svg width="24" height="25" viewBox="0 6.5 61 63.5" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${kotak(0, 6.5, 61, 63.5, 8) + LAMBANG[q]}"></path></svg></button>`).join('')}</div>`).join('') + field(p + 'leg', 'leg', 'Keterangan terdaftar', 3, D.leg) + `<label>Warna</label><div class="seg">${PPAL.map(([a, b], i) => `<button type="button" class="pal" data-pp="${i}" aria-label="Paduan warna ${i + 1}" aria-pressed="${a === D.csos && b === D.cleg}" style="background: linear-gradient(120deg, ${a} 50%, ${b} 50%)"></button>`).join('')}</div><div class="two"><div>${field(p + 'csos', 'csos', 'Warna medsos', 'color', D.csos)}</div><div>${field(p + 'cleg', 'cleg', 'Warna keterangan', 'color', D.cleg)}</div></div>` : ''}</fieldset>`;
 /* tombol di formulir pita. Mengembalikan true kalau ada yang berubah */
@@ -3291,7 +3310,7 @@ const pitaDesain = akar => { const d = document.createElement('div'); d.innerHTM
 /* menggambar ulang formulir pita tanpa kehilangan fokus dan posisi gulir daftar desain */
 const pitaSegar = (akar, p, b) => { const f = $('.pita', akar); if (!f) return; const y = $('.desain', f)?.scrollTop, k = b && ['pt', 'ik', 'pg', 'pp'].find(k => b.dataset[k]); f.outerHTML = pitaForm(p); if ($('.desain', akar)) $('.desain', akar).scrollTop = y || 0; if (k) $(`[data-${k}="${b.dataset[k]}"]`, akar)?.focus({ preventScroll: true }); };
 const esc0 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fill = () => { $('#fields').innerHTML = pitaForm('f-') + FORM.filter(x => !TANAM || x[1] !== 'hl').map(([t, q, f]) => `<fieldset data-f="${q}"><legend>${t}</legend>${RANCANG[q] ? rancang('f', q, D['ds' + q]) : ''}${f.map(([k, l, r]) => field('f-' + k, k, l, r, D[k])).join('')}</fieldset>`).join(''); $('#sets').innerHTML = setsHtml('g', G); pulihD($('#fields')); };
+const fill = () => { $('#fields').innerHTML = pitaForm('f-') + FORM.filter(x => !TANAM || x[1] !== 'hl').map(([t, q, f]) => `<fieldset data-f="${q}"><legend>${t}</legend>${RANCANG[q] ? rancang('f', q, D['ds' + q]) : ''}${biayaForm(q)}${f.map(([k, l, r]) => field('f-' + k, k, l, r, D[k])).join('')}</fieldset>`).join(''); $('#sets').innerHTML = setsHtml('g', G); pulihD($('#fields')); };
 
 /* ---------- pemilih bentuk isi ----------
    asal 'f' = semua layout (D.ds*), 'e' = kotak yang sedang diubah saja (b.ds, atau b.dn untuk narahubung di kotak tempat) */
@@ -3393,8 +3412,8 @@ function bacaDraf(x) {
   if (jb.length) { d.B = {}; [0, 1, 2, 3].forEach(i => d.B['B' + (i + 1)] = jb[i] ? [jb[i][0] || 'Bidang', ...jb[i][1]].join('\n') : ''); }
   const H = barisDraf(f.hadiah), F = barisDraf(f.fasilitas), cp = barisDraf(f.cp); if (H.length) d.H = { H: H.join('\n') }; if (F.length) d.F = { F: F.join('\n') }; if (cp.length) d.N = { P3: cp.map(kontakDraf).join('\n') };
   const lk = kol1(f.lokasi), al = kol1(f.alamat); if (lk || al) d.P = { P1: lk || al, P2: lk ? al : '' };
-  const by = [['eb', 'Early Bird'], ['nm', 'Normal Price']].filter(([k]) => satu(f[k])).map(([k, n]) => { const [h, u] = biayaDraf(f[k]); return [n, h, u, f[k + '_p'] || f[k + '_p_2'] ? tanggalDraf(f[k + '_p'], f[k + '_p_2']) : '']; }); if (by.length === 1 && by[0][0] === 'Normal Price') by[0][0] = 'Biaya';
-  if (by.length) d.R = { R: by.map(r => r.join(' | ').replace(/[\s|]+$/, '')).join('\n') };
+  const by = [['eb', 'Early Bird'], ['nm', 'Normal Price']].filter(([k]) => satu(f[k])).map(([k, n]) => { const [h, u] = biayaDraf(f[k]); return [n, h, u, f[k + '_p'] || f[k + '_p_2'] ? tanggalDraf(f[k + '_p'], f[k + '_p_2']) : '']; }); if (by.length === 1 && by[0][0] === 'Normal Price') by[0][0] = ''; // satu harga: langsung nominalnya
+  if (by.length) d.R = { R: by.map(r => r.join(' | ').replace(/[\s|]+$/, '').trim()).join('\n') };
   const a = linkDraf(f.l_daftar), b = linkDraf(f.l_info); if (a || b) d.L = { L: [a && 'Link Pendaftaran | ' + a, b && 'Link Informasi/Juknis | ' + b].filter(Boolean).join('\n') };
   for (const [q, l, n] of [['qrd', a, 'pendaftaran'], ['qri', b, 'juknis']]) if (Number.isInteger(f[q]) && f[q] >= 0 && !l) info.push(`QR ${n} di draf berupa foto tanpa link. Isi linknya supaya QR bisa dibuat.`);
   const cat = [['Catatan biaya', f.bcat], ['Batas pembayaran', f.bayar && tanggalDraf(f.bayar)], ['Info tambahan', f.info], ['Keterangan', f.ket], ['Informasi khusus', f.khusus], ['Wajib dicantumkan', f.wajib]].filter(r => satu(r[1])).map(r => r[0] + ': ' + satu(r[1]));
@@ -3406,6 +3425,7 @@ function pasangDraf(x) {
   const { d, info, cat } = bacaDraf(x), id = String(x.id), dulu = D.dr || {}, kosong = []; sebelumDraf = cp(D);
   for (const k in KELOMPOK) { const [n, F] = KELOMPOK[k]; if (d[k]) { Object.assign(D, d[k]); continue; } const lama = (dulu.g || []).includes(k) && dulu.id !== id; if (lama) F.forEach(q => D[q] = SAMPLE[q]); kosong.push([n, F.every(q => D[q] === SAMPLE[q])]); }
   for (const w of [D, ...Object.values(E)]) if (w.gy) { w.gy = { ...w.gy }; for (const q in w.gy) if (q.includes('#') && Object.values(d).some(o => q.split('|')[0] in o)) delete w.gy[q]; if (!Object.keys(w.gy).length) delete w.gy; } // gaya per kata tidak berlaku lagi untuk teks baru
+  if (d.R || D.R === SAMPLE.R) delete D.Rx;
   D.dr = { id, nama: satu(x.event) || 'Tanpa nama', g: [...new Set([...Object.keys(d), ...(dulu.id === id ? dulu.g : [])])] };
   hasilDraf = { info, cat, kosong, ada: Object.keys(d).length }; fill(); refresh(); gambarDraf(); $('#dl').close(); $('#draf').scrollIntoView({ block: 'nearest' });
 }
@@ -3444,7 +3464,7 @@ fill(); gambarDraf();
 document.fonts.ready.then(() => Promise.all([...[500, 700, 800].map(w => document.fonts.load(w + " 16px 'Plus Jakarta Sans'")), ...[500, 700].map(w => document.fonts.load(w + ' 16px Poppins'))])).catch(e => console.error(e)).then(() => { SUSUN.clear(); fill(); }).then(() => arts.forEach(a => { shape(a); io.observe(a); ro.observe($('.frame', a)); }));
 $('#fields').addEventListener('input', e => { D[e.target.dataset.k] = e.target.value; refresh(350); });
 $('#fields').addEventListener('change', e => { if (PITA.includes(e.target.dataset.k)) setTimeout(() => pitaDesain($('#fields')), 300); });
-$('#fields').addEventListener('click', e => { const b = e.target.closest('button'); if (!pitaKlik(b, () => {})) return; pitaSegar($('#fields'), 'f-', b); refresh(); });
+$('#fields').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.hr) { if (gantiR(+b.dataset.hr)) { const t = $('#f-R'); t.value = D.R; for (const n of ['input', 'change']) t.dispatchEvent(new Event(n, { bubbles: true })); } return; } if (!pitaKlik(b, () => {})) return; pitaSegar($('#fields'), 'f-', b); refresh(); });
 $$('form').forEach(f => f.addEventListener('submit', e => e.preventDefault()));
 wireSets($('#sets'), () => G, (o, live) => { G = { ...G, ...o }; refresh(live ? 200 : 0); if (!live) { $('#sets').innerHTML = setsHtml('g', G); } });
 const sure = (b, t, f) => { const l = b.textContent; if (b.dataset.y) { delete b.dataset.y; b.textContent = b.dataset.l; f(); } else { b.dataset.y = 1; b.dataset.l = l; b.textContent = t; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.textContent = b.dataset.l; } }, 4000); } };
@@ -3516,7 +3536,8 @@ function setText(p, v) {
   const [f, i, c] = p.split('|');
   if (i === undefined) { D[f] = v; return; }
   const a = lines(D[f]); v = v.replace(/\n+/g, ' ');
-  if (c === undefined) a[i] = v; else { const q = a[i].split('|').map(x => x.trim()); if ('TPL'.includes(f[0]) && c === '1') q.length = 1; q[c] = v.replace(/\|/g, '/'); a[i] = [...q].map(x => x || '').join(' | '); }
+  if (f === 'R' && c === '4' && cells(D.R).map(isiR)[i].length < 5) { D.kR = v; return; } if (f === 'L' && c === '2' && cells(D.L)[i].length < 3) { D.kL = v; return; } // keterangan otomatis
+  if (c === undefined) a[i] = v; else { let q = a[i].split('|').map(x => x.trim()); if (f === 'R') q = isiR(q); if ('TP'.includes(f[0]) && c === '1') q.length = 1; q[c] = v.replace(/\|/g, '/'); a[i] = [...q].map(x => x || '').join(' | '); }
   D[f] = a.filter(Boolean).join('\n');
 }
 function startText(el) {
@@ -3641,7 +3662,7 @@ ${line || b.k === 'I' ? '' : `<fieldset><legend>Warna</legend><div class="row">$
 ${line ? '' : `<fieldset><legend>Bentuk</legend><div class="shapes">${Object.entries(SHAPES).filter(([q]) => !(q === 'polos' && (dec || b.k === 'I'))).map(([q, [l, s]]) => `<button data-shape="${q}" aria-label="${l}" title="${l}" aria-pressed="${b.sh === q}"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">${s}</svg></button>`).join('')}</div>${b.cl || b.op ? '' : rng('b', 'r0', 'Kelengkungan', 0, 150, Math.min(150, parseFloat(b.rad) || 0), 1, ' px').replace('data-s', 'data-b')}</fieldset>`}
 ${rancangKotak(b)}${f || b.k === 'X' ? `<fieldset><legend>Ukuran judul dan isi di layout ini</legend>${headOf(b, D) ? rng('b', 'hsz', 'Judul', 10, 120, c.fs || 24, 1, ' px').replace('data-s', 'data-b') : ''}${rng('b', 'fsz', 'Isi', 7, 80, c.b ? c.b.fs : 14, .5, ' px').replace('data-s', 'data-b')}<div class="seg"><button data-do="auto" aria-pressed="${!b.hsz && !b.fsz}">Otomatis pas kotak</button></div></fieldset>
 <fieldset><legend>Susunan</legend><div class="seg">${(susunanKotak(b, D) || VAR[b.k]).length > 1 ? `<button data-do="var">Ganti susunan isi</button><button data-do="var0" aria-pressed="${b.v === undefined}">Otomatis</button>` : ''}</div>${b.k === 'L' ? '' : `<div class="seg">${[[0, 'Judul polos'], [1, 'Judul label'], [2, 'Judul pita']].map(([q, l]) => `<button data-hd="${q}" aria-pressed="${b.hd === q}">${l}</button>`).join('')}</div><div class="seg"><button data-al="left" aria-pressed="${!(b.cen || b.al === 'center')}">Rata kiri</button><button data-al="center" aria-pressed="${!!(b.cen || b.al === 'center')}">Rata tengah</button></div>`}</fieldset>
-<fieldset><legend>Teks</legend><p class="hint">${b.k === 'X' ? 'Hanya untuk layout ini.' : 'Berlaku di semua layout.'}</p><div id="etext">${b.k === 'X' ? field('e-tt', '@tt', 'Judul', 0, b.tt) + field('e-tx', '@tx', 'Isi', 4, b.tx) : (b.k === 'P' && !b.nk ? [...f[2], FORM.find(x => x[1] === 'N')[2][1]] : f[2]).map(([q, l, r]) => field('e-' + q, q, l, r, D[q])).join('')}</div></fieldset>` : ''}
+<fieldset><legend>Teks</legend><p class="hint">${b.k === 'X' ? 'Hanya untuk layout ini.' : 'Berlaku di semua layout.'}</p><div id="etext">${biayaForm(b.k)}${b.k === 'X' ? field('e-tt', '@tt', 'Judul', 0, b.tt) + field('e-tx', '@tx', 'Isi', 4, b.tx) : (b.k === 'P' && !b.nk ? [...f[2], FORM.find(x => x[1] === 'N')[2][1]] : f[2]).map(([q, l, r]) => field('e-' + q, q, l, r, D[q])).join('')}</div></fieldset>` : ''}
 ${line ? '' : `<fieldset><legend>Posisi dan ukuran</legend><div class="two">${[['x', 'Kiri'], ['y', 'Atas'], ['w', 'Lebar'], ['h', 'Tinggi']].map(([q, l]) => `<div><label for="b-${q}">${l}</label><input type="number" id="b-${q}" data-geo="${q}" value="${Math.round(b[q] + (q === 'y' ? oy() : 0))}"></div>`).join('')}</div><div class="seg" style="margin-top:8px">${[['kr', 'Rata kiri'], ['tx', 'Tengah'], ['kn', 'Rata kanan'], ['at', 'Rata atas'], ['ty', 'Tengah tegak'], ['bw', 'Rata bawah']].map(([q, l]) => `<button type="button" data-rata="${q}">${l}</button>`).join('')}</div><p class="hint">Rata terhadap tepi luar semua kotak di layout ini.</p></fieldset>`}`;
   }
   pulihD(pan); pan.scrollTop = same ? top : 0;
@@ -3666,6 +3687,7 @@ pan.addEventListener('change', e => {
 pan.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const b = L.it[sel], d = t.dataset;
   if (pitaKlik(t, push)) { g = eff(N); L = resolve(N, g); g.u = unit(g); paint(); pitaSegar(pan, 'e-', t); btns(); persist(); return; }
+  if (d.hr) { if (caraR() !== +d.hr) { push(); gantiR(+d.hr); sync(); persist(); } return; }
   if (d.add) return add(d.add); if (d.do) return act(d.do);
   if (d.shape || d.tone || d.hd || d.al) { push(); for (const b of kotakPil()) { const isi = !banyak() || teksDi(b); if (d.shape) { delete b.r0; setShape(b, d.shape, g.u); } if (d.tone && isi) { b.t = d.tone; delete b.cb; } if (d.hd && isi) { b.hd = +d.hd; if (b.hd) b.cen = 0; delete b.sd; } if (d.al && isi) { b.al = d.al; b.cen = d.al === 'center' ? 1 : 0; } } commit(); sync(); persist(); }
 });
@@ -3873,7 +3895,7 @@ if (TANAM) { new ResizeObserver(() => { if (lebarL()) pasangLajur(lajur, 0); }).
    Lalu {layout:'gambar',latar,depan,polos} untuk contoh tampilan di kertas. */
 const TUJU = location.protocol === 'file:' ? '*' : location.origin, kirim = m => parent.postMessage(m, TUJU);
 const tanda = n => arts.forEach(a => a.classList.toggle('dipakai', +a.dataset.n === n));
-const masihContoh = n => { const g = eff(n), it = resolve(n, g).it; return FORM.filter(([, k, f]) => k && k !== 'hl' && it.some(b => b.k === k || k === 'N' && b.k === 'P') && f.every(([q]) => q[0] === 'h' || D[q] === SAMPLE[q])).map(([t, k]) => D['h' + k] || t); };
+const masihContoh = n => { const g = eff(n), it = resolve(n, g).it; return FORM.filter(([, k, f]) => k && k !== 'hl' && it.some(b => b.k === k || k === 'N' && b.k === 'P') && f.every(([q]) => 'hk'.includes(q[0]) || D[q] === SAMPLE[q])).map(([t, k]) => D['h' + k] || t); };
 async function pakai(n) {
   if (N >= 0) closeEd(); tanda(n); const g = eff(n); persist(); await simpanke;
   kirim({ layout: 'hasil', data: { svg: svgOf(n, 2, 1), no: n + 1, nama: FAM[Math.floor(n / 10)], warna: g.bg || BASE[n].bg, atas: Math.round(g.hlH * 2), pita: 1, contoh: masihContoh(n) } });
