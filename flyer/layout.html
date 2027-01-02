@@ -2476,13 +2476,13 @@ const LAY = {
     const gs = ['B1', 'B2', 'B3', 'B4'].map(k => Object.assign(lines(D[k]), { k })).filter(g => g.length), inline = [7, 8, 9].includes(v);
     const main = gs.slice(0, 3), foot = gs[3];
     const sub = (g, i) => v === 0 ? (g.length > 8 ? 2 : 1) : [3, 5, 6, 10].includes(v) ? 2 : 1;
-    const li = x => `<div style="display: flex; gap: .45em"><span aria-hidden="true" style="flex: none; width: .32em; height: .32em; margin-top: .5em; border-radius: 50%; background: ${C.hi}"></span>${x}</div>`;
+    const li = x => poin(x, .34, .34, ds2(`width: 100%; height: 100%; border-radius: 50%; background: ${C.hi}`));
     const its = g => g.slice(1).map((x, j) => tx(g.k + '|' + (j + 1), x));
     const grp = (g, i) => {
       const t = g[0], x = its(g), c = sub(g, i);
       const body = inline ? `<div>${x.join(', ')}</div>`
-        : `<div style="display: grid; grid-template-columns: repeat(${c}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(x.length / c) || 1}, auto); gap: .22em .9em; justify-content: start">${x.map(li).join('')}</div>`;
-      return `<div style="${col(.5)}"><div style="background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1em; padding: .28em .8em; text-align: center">${tx(g.k + '|0', t)}</div>${body}</div>`;
+        : `<div style="display: grid; grid-template-columns: repeat(${c}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(x.length / c) || 1}, auto); gap: .22em .9em; align-content: start; justify-content: start">${x.map(li).join('')}</div>`;
+      return `<div style="${SUB(.5).slice(2)}"><div style="${TGH}background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1em; padding: .28em .8em; text-align: center">${tx(g.k + '|0', t)}</div>${body}</div>`;
     };
     const cols = { 0: 3, 1: 3, 2: 4, 3: 4, 4: 2, 5: 2, 6: 1, 7: 1, 8: 3, 9: 2, 10: 3, 11: 1 }[v];
     const row = [0, 1, 8, 10].includes(v);
@@ -2564,29 +2564,38 @@ let rapat = 0; const pad = () => rapat ? '.24em .55em' : '.55em .75em';
 const lembut = C => `background: ${C.soft}; border-radius: .9em; padding: ${pad()}; box-sizing: border-box`, isiAc = C => `background: ${C.ac}; color: ${C.on}; border-radius: .9em; padding: ${pad()}; box-sizing: border-box`;
 const pil = (C, h, x = '') => dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.2em; padding: .24em .85em; ${x}`, h);
 const EKOR = 'polygon(0 0, 100% 0, calc(100% - .75em) 50%, 100% 100%, 0 100%)';
+/* Judul kolom yang bersebelahan dibuat sama tinggi, supaya daftar di bawahnya mulai dari garis yang sama walau ada judul yang turun baris.
+   Setiap kelompok terdiri dari dua anak (judul, isi) yang memakai baris milik grid luarnya */
+const SUB = gap => `; display: grid; grid-template-columns: 1fr; grid-row: span 2; grid-template-rows: subgrid; row-gap: ${gap}em`, TGH = 'display: grid; align-content: center; ';
+/* Tulisan dari tx() dibungkus dengan ukuran dan huruf yang sama, supaya tinggi barisnya mengikuti tulisannya, bukan huruf dasar kotak */
+const hurufX = x => { const m = /^<span data-p="[^"]*" style="([^"]*)"/.exec(x); return m ? (m[1].match(/(?:font-size|line-height|font-family): [^;]*; /g) || []).join('') : ''; };
+const bt = (x, css = '') => dd(hurufX(x) + css, x);
+/* Tanda di depan tulisan (titik, centang, nomor): garis dasarnya disamakan dengan baris pertama tulisan dan pusatnya di tengah huruf besar,
+   jadi tetap sejajar di semua jenis dan ukuran huruf. w, h = ukuran tanda dalam em */
+const poin = (x, w, h, isi, gap = '.45em') => dd(`display: flex; align-items: baseline; gap: ${gap}`, dd(hurufX(x) + 'line-height: 1; flex: none; white-space: nowrap', ds2(`display: inline-block; position: relative; width: ${w}em; height: ${h}em; vertical-align: calc(.64ex - ${+(h / 2).toFixed(3)}em)`, ds2('position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center', isi))) + bt(x, 'min-width: 0'));
 /* ikon yang cocok dengan kata di dalam teks */
 const ikonKata = (s, i, asal) => { const t = String(s).toLowerCase(); for (const [r, n] of [[/uang|tunai|rupiah|beasiswa/, 'money'], [/medali/, 'medal'], [/piala|trofi|juara/, 'cup'], [/^e-|digital|online|akses|website/, 'screen'], [/piagam|sertifikat/, 'cert'], [/soal|buku|modul|copy|pembahasan/, 'book'], [/teman|koneksi|relasi|komunitas/, 'people'], [/sekolah/, 'school']]) if (r.test(t)) return n; return asal || 'star'; };
 
 /* satu butir daftar, dipakai Hadiah dan Benefit */
 function butir(s, x, i, C, n, jml, tot) {
-  if (s === 'kartu') return dd(lembut(C) + '; ' + brs(), ico(n, 1.8, C) + dd('', x));
-  if (s === 'kapsul') return dd(`background: ${C.soft}; border-radius: 2em; padding: .3em 1em .3em .35em; ` + brs(), ico(n, 1.7, C) + dd('', x));
-  if (s === 'nomor') return dd(brs(), bulatan(i + 1, 1.7, C) + dd('', x));
-  if (s === 'angka') return dd(brs('.6em', `border-bottom: .08em solid ${C.line}; padding-bottom: .2em`), ds2(`flex: none; min-width: 1em; font-size: 1.9em; line-height: 1; font-weight: 800; color: ${C.hi}`, i + 1) + dd('', x));
-  if (s === 'garis') return dd(brs('.6em', `border-bottom: .08em solid ${C.line}; padding: .1em 0 .45em`), garisSvg(n, 1.5, C.hi) + dd('', x));
-  if (s === 'chip') return dd(`background: ${C.ac}; color: ${C.on}; border-radius: 1.4em; padding: .32em .95em; font-weight: 700; text-align: center`, x);
-  if (s === 'chipgaris') return dd(`border: .11em solid ${C.hi}; border-radius: 1.4em; padding: .28em .9em; text-align: center`, x);
-  if (s === 'kotak') return dd(brs(), ds2(`flex: none; width: 1.25em; height: 1.25em; border: .13em solid ${C.hi}; border-radius: .3em; box-sizing: border-box; display: flex; align-items: center; justify-content: center`, garisSvg('check', 1.2, C.hi, 3.6)) + dd('', x));
-  if (s === 'bintang') return dd(brs('.5em'), garisSvg('star', 1.5, C.hi, 1.5, C.hi) + dd('', x));
-  if (s === 'ikon') return dd(brs(), ico(n, 1.8, C) + dd('', x));
-  if (s === 'panah') return dd(brs('.4em'), garisSvg('next', 1.1, C.hi, 4) + dd('', x));
-  if (s === 'kiri') return dd(`border-left: .28em solid ${C.hi}; background: ${C.soft}; border-radius: 0 .6em .6em 0; padding: .4em .7em`, x);
-  if (s === 'kartuatas') return dd(lembut(C) + `; ${col(rapat ? .15 : .4, 'align-items: center; text-align: center; justify-content: center')}`, ico(n, rapat ? 1.7 : 2.4, C) + dd('', x));
-  if (s === 'hexa') return dd(col(.4, 'align-items: center; text-align: center'), hexaIkon(n, 2.9, C) + dd('', x));
-  if (s === 'pita') return dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; padding: .36em 1.5em .36em .7em; font-weight: 700; ` + brs('.5em'), garisSvg(n, 1.4, C.on) + dd('', x));
-  if (s === 'medali') return dd(brs('.55em'), `<svg aria-hidden="true" viewBox="0 0 24 30" style="flex: none; display: block; width: 2em; height: 2.5em"><path d="M6.500 15L3.500 29l5-2 3.500 2.500 3.500-2.500 5 2-3-14z" fill="${C.hi}" opacity=".55"></path><circle cx="12" cy="11" r="10.500" fill="${C.ac}"></circle><circle cx="12" cy="11" r="8" fill="none" stroke="${C.on}" stroke-width="1"></circle><text x="12" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="${C.on}">${i + 1}</text></svg>` + dd('', x));
-  if (s === 'rel') return dd('display: flex; gap: .6em; align-items: stretch', dd('flex: none; width: .8em; display: flex; flex-direction: column; align-items: center', dd(`flex: none; width: .8em; height: .8em; margin-top: .25em; border-radius: 50%; background: ${C.hi}`) + ((i + 1) % jml && i < tot - 1 ? dd(`flex: 1; width: .14em; background: ${C.line}; margin-bottom: -.25em`) : '')) + dd('padding-bottom: .5em', x));
-  return dd(isiAc(C) + '; ' + brs('.55em'), garisSvg(n, 1.5, C.on) + dd('font-weight: 700', x)); // warna
+  if (s === 'kartu') return dd(lembut(C) + '; ' + brs(), ico(n, 1.8, C) + bt(x));
+  if (s === 'kapsul') return dd(`background: ${C.soft}; border-radius: 2em; padding: .3em 1em .3em .35em; ` + brs(), ico(n, 1.7, C) + bt(x));
+  if (s === 'nomor') return dd(brs(), bulatan(i + 1, 1.7, C) + bt(x));
+  if (s === 'angka') return dd(brs('.6em', `border-bottom: .08em solid ${C.line}; padding-bottom: .2em`), ds2(`flex: none; min-width: 1em; font-size: 1.9em; line-height: 1; font-weight: 800; color: ${C.hi}`, i + 1) + bt(x));
+  if (s === 'garis') return dd(brs('.6em', `border-bottom: .08em solid ${C.line}; padding: .1em 0 .45em`), garisSvg(n, 1.5, C.hi) + bt(x));
+  if (s === 'chip') return dd(`background: ${C.ac}; color: ${C.on}; border-radius: 1.4em; padding: .32em .95em; font-weight: 700; text-align: center`, bt(x));
+  if (s === 'chipgaris') return dd(`border: .11em solid ${C.hi}; border-radius: 1.4em; padding: .28em .9em; text-align: center`, bt(x));
+  if (s === 'kotak') return dd(brs(), ds2(`flex: none; width: 1.25em; height: 1.25em; border: .13em solid ${C.hi}; border-radius: .3em; box-sizing: border-box; display: flex; align-items: center; justify-content: center`, garisSvg('check', 1.2, C.hi, 3.6)) + bt(x));
+  if (s === 'bintang') return dd(brs('.5em'), garisSvg('star', 1.5, C.hi, 1.5, C.hi) + bt(x));
+  if (s === 'ikon') return dd(brs(), ico(n, 1.8, C) + bt(x));
+  if (s === 'panah') return dd(brs('.4em'), garisSvg('next', 1.1, C.hi, 4) + bt(x));
+  if (s === 'kiri') return dd(`border-left: .28em solid ${C.hi}; background: ${C.soft}; border-radius: 0 .6em .6em 0; padding: .4em .7em`, bt(x));
+  if (s === 'kartuatas') return dd(lembut(C) + `; ${col(rapat ? .15 : .4, 'align-items: center; text-align: center; justify-content: center')}`, ico(n, rapat ? 1.7 : 2.4, C) + bt(x));
+  if (s === 'hexa') return dd(col(.4, 'align-items: center; text-align: center'), hexaIkon(n, 2.9, C) + bt(x));
+  if (s === 'pita') return dd(`background: ${C.ac}; color: ${C.on}; clip-path: ${EKOR}; padding: .36em 1.5em .36em .7em; font-weight: 700; ` + brs('.5em'), garisSvg(n, 1.4, C.on) + bt(x));
+  if (s === 'medali') return dd(brs('.55em'), `<svg aria-hidden="true" viewBox="0 0 24 30" style="flex: none; display: block; width: 2em; height: 2.5em"><path d="M6.500 15L3.500 29l5-2 3.500 2.500 3.500-2.500 5 2-3-14z" fill="${C.hi}" opacity=".55"></path><circle cx="12" cy="11" r="10.500" fill="${C.ac}"></circle><circle cx="12" cy="11" r="8" fill="none" stroke="${C.on}" stroke-width="1"></circle><text x="12" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="${C.on}">${i + 1}</text></svg>` + bt(x));
+  if (s === 'rel') return dd('display: flex; gap: .6em; align-items: stretch', dd('flex: none; width: .8em; display: flex; flex-direction: column; align-items: center', dd(`${hurufX(x)}flex: none; height: ${/line-height/.test(hurufX(x)) ? 1.2 : 1.3}em; display: flex; align-items: center`, dd(`width: .8em; height: .8em; border-radius: 50%; background: ${C.hi}`)) + ((i + 1) % jml && i < tot - 1 ? dd(`flex: 1; width: .14em; background: ${C.line}; margin-bottom: -.25em`) : '')) + dd('padding-bottom: .5em', bt(x)));
+  return dd(isiAc(C) + '; ' + brs('.55em'), garisSvg(n, 1.5, C.on) + bt(x, 'font-weight: 700')); // warna
 }
 const daftarIsi = (s, arr, it, p, C, ikon) => {
   const B = it.map((x, i) => butir(s, tx(p + '|' + i, x), i, C, ikon(x, i), Math.ceil(it.length / (+arr || 1)), it.length));
@@ -2623,25 +2632,25 @@ const DSN = {
   B([, s, arr], D, C) {
     const gs = ['B1', 'B2', 'B3', 'B4'].map(k => ({ k, a: lines(D[k]) })).filter(g => g.a.length), c = +arr[0], sub = +arr[1], w = s === 'warna', hi = w ? C.on : C.hi;
     const jd = g => tx(g.k + '|0', g.a[0]), X = g => g.a.slice(1).map((x, j) => tx(g.k + '|' + (j + 1), x));
-    const kisi = (L, f) => dd(`display: grid; grid-template-columns: repeat(${sub}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(L.length / sub) || 1}, auto); gap: .22em .9em; justify-content: start`, L.map((x, i) => dd('display: flex; gap: .45em', f(i) + dd('', x))).join(''));
-    const titik = () => ds2(`flex: none; width: .34em; height: .34em; margin-top: .48em; border-radius: 50%; background: ${hi}`), wrap = (L, css, x = '') => dd(`display: flex; flex-wrap: wrap; gap: .32em; ${x}`, L.map(q => ds2(css, q)).join(''));
+    const kisi = (L, f) => dd(`display: grid; grid-template-columns: repeat(${sub}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(L.length / sub) || 1}, auto); gap: .22em .9em; align-content: start; justify-content: start`, L.map((x, i) => poin(x, ...f(i))).join(''));
+    const titik = () => [.34, .34, ds2(`width: 100%; height: 100%; border-radius: 50%; background: ${hi}`)], wrap = (L, css, x = '') => dd(`display: flex; flex-wrap: wrap; align-content: flex-start; gap: .32em; ${x}`, L.map(q => dd(css, bt(q))).join(''));
     const sambung = L => L.map((q, i) => (i ? ds2(`color: ${hi}; font-weight: 800`, ' &bull; ') : '') + q).join('');
-    const band = (g, x) => dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .32em .8em; text-align: center; ${x}`, jd(g)), tebal = (g, x = '') => dd(`font-weight: 800; color: ${hi}; ${x}`, jd(g));
+    const band = (g, x) => dd(`${TGH}background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .32em .8em; text-align: center; ${x}`, jd(g)), tebal = (g, x = '') => dd(`font-weight: 800; color: ${hi}; ${x}`, jd(g));
     const f = {
-      kepala: g => dd(`background: ${C.soft}; border-radius: .8em`, band(g, 'border-radius: .8em .8em 0 0') + dd('padding: .5em .8em .6em', kisi(X(g), titik))),
-      chip: g => dd(col(.35), tebal(g) + wrap(X(g), `background: ${C.soft}; border-radius: 1em; padding: .14em .7em`)),
-      chipgaris: g => dd(col(.4), dd('display: flex', pil(C, jd(g))) + wrap(X(g), `border: .09em solid ${C.hi}; border-radius: 1em; padding: .1em .65em`)),
-      centang: g => dd(col(.4), pil(C, jd(g), 'text-align: center') + kisi(X(g), () => dd('margin-top: .1em', garisSvg('check', 1.15, C.hi, 3.6)))),
-      nomor: g => dd(col(.35), tebal(g, `border-bottom: .1em solid ${C.hi}; padding-bottom: .15em`) + kisi(X(g), i => ds2(`flex: none; width: 1.35em; height: 1.35em; border-radius: 50%; background: ${C.ac}; color: ${C.on}; display: flex; align-items: center; justify-content: center`, ds2('font-size: .72em; line-height: 1; font-weight: 800', i + 1)))),
-      kiri: g => dd(`border-left: .26em solid ${C.hi}; padding-left: .75em; ${col(.25)}`, tebal(g) + kisi(X(g), titik)),
+      kepala: g => dd(`background: ${C.soft}; border-radius: .8em${SUB(0)}`, band(g, 'border-radius: .8em .8em 0 0') + dd('padding: .5em .8em .6em', kisi(X(g), titik))),
+      chip: g => dd(SUB(.35).slice(2), tebal(g) + wrap(X(g), `background: ${C.soft}; border-radius: 1em; padding: .14em .7em`)),
+      chipgaris: g => dd(SUB(.4).slice(2), dd('display: flex', pil(C, jd(g), TGH)) + wrap(X(g), `border: .09em solid ${C.hi}; border-radius: 1em; padding: .1em .65em`)),
+      centang: g => dd(SUB(.4).slice(2), pil(C, jd(g), TGH + 'text-align: center') + kisi(X(g), () => [1.15, 1.15, garisSvg('check', 1.15, C.hi, 3.6)])),
+      nomor: g => dd(SUB(.35).slice(2), tebal(g, `border-bottom: .1em solid ${C.hi}; padding-bottom: .15em`) + kisi(X(g), i => [1.35, 1.35, ds2(`width: 100%; height: 100%; border-radius: 50%; background: ${C.ac}; color: ${C.on}; display: flex; align-items: center; justify-content: center`, ds2('font-size: .72em; line-height: 1; font-weight: 800', i + 1))])),
+      kiri: g => dd(`border-left: .26em solid ${C.hi}; padding-left: .75em${SUB(.25)}`, tebal(g) + kisi(X(g), titik)),
       tabel: (g, i) => dd(`display: grid; grid-template-columns: 9em 1fr; gap: 0 1em; padding: .4em 0; ${i ? `border-top: .09em solid ${C.line}` : ''}`, tebal(g) + dd('', X(g).join(', '))),
-      garisbawah: g => dd(col(.35), dd(`font-weight: 800; border-bottom: .16em solid ${C.hi}; padding-bottom: .2em`, jd(g)) + kisi(X(g), titik)),
-      bingkai: g => dd(`border: .1em solid ${C.hi}; border-radius: .9em; padding: 0 .8em .6em; ${col(.45, 'align-items: center')}`, band(g, 'border-radius: 0 0 .7em .7em; padding: .2em .9em') + dd('align-self: stretch', kisi(X(g), titik))),
-      tengah: g => dd('text-align: center; ' + col(.2), tebal(g) + dd('', sambung(X(g)))),
+      garisbawah: g => dd(SUB(.35).slice(2), dd(`${TGH}font-weight: 800; border-bottom: .16em solid ${C.hi}; padding-bottom: .2em`, jd(g)) + kisi(X(g), titik)),
+      bingkai: g => dd(`border: .1em solid ${C.hi}; border-radius: .9em; padding: 0 .8em .6em${SUB(.45)}`, dd('display: flex; justify-content: center', band(g, 'border-radius: 0 0 .7em .7em; padding: .2em .9em')) + dd('align-self: stretch', kisi(X(g), titik))),
+      tengah: g => dd('text-align: center' + SUB(.2), tebal(g) + dd('', sambung(X(g)))),
       samping: g => dd(`display: flex; background: ${C.soft}; border-radius: .8em`, dd(`border-radius: .8em 0 0 .8em; flex: none; width: 8.200em; box-sizing: border-box; background: ${C.ac}; color: ${C.on}; font-weight: 700; padding: .45em .6em; display: flex; align-items: center`, dd('', jd(g))) + dd('padding: .45em .75em; align-self: center', X(g).join(', '))),
-      warna: g => dd(isiAc(C) + '; ' + col(.3), dd('font-weight: 800', jd(g)) + kisi(X(g), titik)),
-      kartu: g => dd(lembut(C) + '; ' + col(.3), tebal(g) + kisi(X(g), titik)),
-      panah: g => dd(col(.4), dd(`background: ${C.ac}; color: ${C.on}; font-weight: 700; clip-path: polygon(0 0, calc(100% - .8em) 0, 100% 50%, calc(100% - .8em) 100%, 0 100%); padding: .3em 1.3em .3em .7em`, jd(g)) + kisi(X(g), () => dd('margin-top: .22em', garisSvg('next', .85, C.hi, 4))))
+      warna: g => dd(isiAc(C) + SUB(.3), dd('font-weight: 800', jd(g)) + kisi(X(g), titik)),
+      kartu: g => dd(lembut(C) + SUB(.3), tebal(g) + kisi(X(g), titik)),
+      panah: g => dd(SUB(.4).slice(2), dd(`${TGH}background: ${C.ac}; color: ${C.on}; font-weight: 700; clip-path: polygon(0 0, calc(100% - .8em) 0, 100% 50%, calc(100% - .8em) 100%, 0 100%); padding: .3em 1.3em .3em .7em`, jd(g)) + kisi(X(g), () => [.85, .85, garisSvg('next', .85, C.hi, 4)]))
     }[s];
     return dd(kol(Math.min(c, gs.length) || 1, s === 'tabel' ? '0 1.4em' : '.7em .9em'), gs.map(f).join(''));
   },
@@ -2893,7 +2902,7 @@ for (const k in SPEK) SPEK[k].forEach((s, i) => {
 const spek = (k, s) => /^b\d\d$/.test(s) ? SPEK[k][+s.slice(1) - 1] : null;
 /* kepala atau label dalam beberapa gaya */
 function labelG(g, h, C, i = 0, tgh = 0) {
-  const F = x => dd(`display: flex; ${tgh ? 'justify-content: center' : ''}`, x), a = `background: ${C.ac}; color: ${C.on}; font-weight: 700; `;
+  const F = x => dd(`display: flex; ${tgh ? 'justify-content: center' : ''}`, x), a = `${TGH}background: ${C.ac}; color: ${C.on}; font-weight: 700; `;
   if (g === 'pil') return F(dd(a + 'border-radius: 1.2em; padding: .2em .85em', h));
   if (g === 'pita') return F(dd(a + (tgh ? 'clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%, .55em 50%); padding: .24em 1.3em' : `clip-path: ${EKOR}; padding: .24em 1.5em .24em .7em`), h));
   if (g === 'miring') return F(dd(a + 'clip-path: polygon(.55em 0, 100% 0, calc(100% - .55em) 100%, 0 100%); padding: .24em 1.2em', h));
@@ -2905,18 +2914,19 @@ function labelG(g, h, C, i = 0, tgh = 0) {
   if (g === 'angka') return dd(brs('.5em', tgh ? 'justify-content: center' : ''), tandaG('angka', i, '', C, .85) + dd('font-weight: 800', h));
   return dd('font-weight: 800', h);
 }
+const KISI = (sub, n) => `display: grid; grid-template-columns: repeat(${sub}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(n / sub) || 1}, auto); gap: .22em .9em; align-content: start; justify-content: start`;
 function daftarB(g, X, C, sub) { // daftar bidang
-  const kisi = f => dd(`display: grid; grid-template-columns: repeat(${sub}, auto); grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(X.length / sub) || 1}, auto); gap: .22em .9em; justify-content: start`, X.map((x, i) => dd('display: flex; gap: .42em', f(i) + dd('', x))).join('')), W = css => dd('display: flex; flex-wrap: wrap; gap: .32em', X.map(q => ds2(css, q)).join('')), up = (h, t = '.12em') => dd('flex: none; margin-top: ' + t, h);
+  const kisi = f => dd(KISI(sub, X.length), X.map((x, i) => poin(x, ...f(i), '.42em')).join('')), W = css => dd('display: flex; flex-wrap: wrap; align-content: flex-start; gap: .32em', X.map(q => dd(css, bt(q))).join(''));
   if (g === 'koma') return dd('', X.join(', '));
   if (g === 'chip') return W(`background: ${C.ac}; color: ${C.on}; border-radius: 1em; padding: .1em .65em`);
   if (g === 'chipgaris') return W(`border: .09em solid ${C.hi}; border-radius: .35em; padding: .08em .55em`);
-  if (g === 'garis') return dd('', X.map((x, i) => dd(`padding: .2em 0; ${i ? `border-top: .07em solid ${C.line}` : ''}`, x)).join(''));
-  if (g === 'cek') return kisi(() => up(garisSvg('check', 1.1, C.hi, 3.6)));
-  if (g === 'kotakcek') return kisi(() => up(ds2(`width: 1.05em; height: 1.05em; border: .11em solid ${C.hi}; border-radius: .22em; box-sizing: border-box; display: flex; align-items: center; justify-content: center`, garisSvg('check', .95, C.hi, 4)), '.14em'));
-  if (g === 'bintang') return kisi(() => up(garisSvg('star', 1, C.hi, 1.5, C.hi), '.14em'));
-  if (g === 'panah') return kisi(() => up(garisSvg('next', .85, C.hi, 4), '.22em'));
-  if (g === 'nomor') return kisi(i => ds2(`flex: none; min-width: 1.1em; font-weight: 800; color: ${C.hi}`, i + 1 + '.'));
-  return kisi(() => ds2(`flex: none; width: .34em; height: .34em; margin-top: .48em; border-radius: 50%; background: ${C.hi}`));
+  if (g === 'garis') return dd('', X.map((x, i) => dd(`padding: .2em 0; ${i ? `border-top: .07em solid ${C.line}` : ''}`, bt(x))).join(''));
+  if (g === 'cek') return kisi(() => [1.1, 1.1, garisSvg('check', 1.1, C.hi, 3.6)]);
+  if (g === 'kotakcek') return kisi(() => [1.05, 1.05, ds2(`width: 1.05em; height: 1.05em; border: .11em solid ${C.hi}; border-radius: .22em; box-sizing: border-box; display: flex; align-items: center; justify-content: center`, garisSvg('check', .95, C.hi, 4))]);
+  if (g === 'bintang') return kisi(() => [1, 1, garisSvg('star', 1, C.hi, 1.5, C.hi)]);
+  if (g === 'panah') return kisi(() => [.85, .85, garisSvg('next', .85, C.hi, 4)]);
+  if (g === 'nomor') return dd(KISI(sub, X.length), X.map((x, i) => dd('display: flex; align-items: baseline; gap: .42em', dd(`${hurufX(x)}flex: none; min-width: 1.1em; font-weight: 800; color: ${C.hi}`, i + 1 + '.') + bt(x, 'min-width: 0'))).join(''));
+  return kisi(() => [.34, .34, ds2(`width: 100%; height: 100%; border-radius: 50%; background: ${C.hi}`)]);
 }
 const bingkaiQr = (g, qr, C) => { const w = s => dd('flex: none; ' + s, qr); return g === 'tebal' ? w(`background: ${C.ac}; padding: .4em; border-radius: .8em`) : g === 'bulat' ? w(`border: .13em solid ${C.hi}; padding: .4em; border-radius: 1.3em; background: #ffffff`) : g === 'ganda' ? w(`border: .32em double ${C.hi}; padding: .3em`) : g === 'putus' ? w(`border: .14em dashed ${C.hi}; padding: .35em; border-radius: .6em`)
   : g === 'siku' ? dd('flex: none; position: relative; padding: .45em', qr + ['left:top', 'right:bottom'].map(z => { const [x, y] = z.split(':'); return dd(`position: absolute; ${x}: 0; ${y}: 0; width: 2em; height: 2em; box-sizing: border-box; border-${x}: .22em solid ${C.hi}; border-${y}: .22em solid ${C.hi}`); }).join('')) : qr; };
@@ -2929,15 +2939,15 @@ const DSB = {
     if (h) return dd(kol(n, '0'), it.map((a, i) => dd('display: flex; flex-direction: column', dd(`display: flex; align-items: center; height: ${w}em; margin-bottom: .4em`, dd(`flex: 1; border-top: ${tb}em ${i ? gr : 'none'} ${C.hi}`) + tandaG(s[2], i, a.ik, C) + dd(`flex: 1; border-top: ${tb}em ${i < n - 1 ? gr : 'none'} ${C.hi}`)) + dd('padding: 0 .3em; flex: 1; display: flex; flex-direction: column', itemG(s[1], '-', 'a', C, i, '', isi(a))))).join(''));
     return dd('', it.map((a, i) => dd('display: flex; gap: .7em; align-items: stretch', dd(`flex: none; width: ${w}em; display: flex; flex-direction: column; align-items: center`, dd(`flex: 1; border-left: ${tb}em ${i ? gr : 'none'} ${C.hi}`) + tandaG(s[2], i, a.ik, C) + dd(`flex: 1; border-left: ${tb}em ${i < n - 1 ? gr : 'none'} ${C.hi}`)) + dd(`flex: 1; min-width: 0; padding: ${rapat ? '.12em' : '.28em'} 0`, itemG(s[1], '-', 'k', C, i, '', isi(a))))).join(''));
   },
-  daftar: (s, arr, it, p, C, ikon) => { const n = +arr; return dd(kol(n, rapat ? '.28em .45em' : ['garis', 'lembut'].includes(s[0]) && s[2] === 't' ? '.4em .6em' : '.5em .7em'), it.map((x, i) => itemG(s[0], s[1], rapat && n === 1 && 'atu'.includes(s[2]) ? 'k' : s[2], C, i, ikon(x, i), c => dd(c.on === C.ac && c.ac === C.on ? 'font-weight: 700' : '', tx(p + '|' + i, x)))).join('')); },
+  daftar: (s, arr, it, p, C, ikon) => { const n = +arr; return dd(kol(n, rapat ? '.28em .45em' : ['garis', 'lembut'].includes(s[0]) && s[2] === 't' ? '.4em .6em' : '.5em .7em'), it.map((x, i) => itemG(s[0], s[1], rapat && n === 1 && 'atu'.includes(s[2]) ? 'k' : s[2], C, i, ikon(x, i), c => bt(tx(p + '|' + i, x), c.on === C.ac && c.ac === C.on ? 'font-weight: 700' : ''))).join('')); },
   B([kp, df, w], arr, D, C) {
     const gs = ['B1', 'B2', 'B3', 'B4'].map(k => ({ k, a: lines(D[k]) })).filter(g => g.a.length), c = Math.min(+arr[0], gs.length) || 1, sub = +arr[1];
     return dd(kol(c, rapat ? '.4em .6em' : '.7em .9em'), gs.map((g, i) => {
       const K = wadahG(w, C), q = K.c, j = tx(g.k + '|0', g.a[0]), X = daftarB(df, g.a.slice(1).map((x, m) => tx(g.k + '|' + (m + 1), x)), q, sub), a = `background: ${q.ac}; color: ${q.on}; font-weight: 700; `, x = K.lain || '';
-      if (kp === 'band') return dd(K.css + '; padding: 0', dd(a + `padding: .3em .7em; text-align: center; border-radius: ${K.r} ${K.r} 0 0`, j) + dd('padding: .45em .75em .55em', X) + x);
+      if (kp === 'band') return dd(K.css + '; padding: 0' + SUB(0), dd(TGH + a + `padding: .3em .7em; text-align: center; border-radius: ${K.r} ${K.r} 0 0`, j) + dd('padding: .45em .75em .55em', X) + x);
       if (kp === 'blok') return dd(K.css + '; padding: 0; display: flex', dd(a + `flex: none; width: 8.200em; box-sizing: border-box; padding: .4em .6em; border-radius: ${K.r} 0 0 ${K.r}; display: flex; align-items: center`, dd('', j)) + dd('padding: .45em .75em; align-self: center; flex: 1; min-width: 0', X) + x);
-      if (kp === 'tab') return dd('display: flex; flex-direction: column', dd('margin-bottom: -.72em; display: flex; justify-content: center; position: relative; z-index: 1', dd(`text-align: center; ` + `background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.2em; padding: .16em .9em; line-height: 1.2`, j)) + dd(K.css + '; padding-top: 1.05em; flex: 1', X + x));
-      return dd(K.css + '; ' + col(.35), labelG(kp, j, q, i) + X + x);
+      if (kp === 'tab') return dd(SUB(0).slice(2), dd('margin-bottom: -.72em; display: flex; justify-content: center; position: relative; z-index: 1', dd(TGH + `text-align: center; ` + `background: ${C.ac}; color: ${C.on}; font-weight: 700; border-radius: 1.2em; padding: .16em .9em; line-height: 1.2`, j)) + dd(K.css + '; padding-top: 1.05em; flex: 1', X + x));
+      return dd(K.css + SUB(.35), labelG(kp, j, q, i) + X + x);
     }).join(''));
   },
   P([w, t, l, nm], D, C, kecil) {
@@ -3788,7 +3798,7 @@ function hurufBanyak() {
 <label for="hf-s">Ukuran${P.length > 1 ? ' (sekarang berbeda-beda)' : ''}</label><div class="row ukur"><button type="button" data-hf="kecil" aria-label="Kecilkan huruf">−</button><input type="number" id="hf-s" min="4" max="200" step="0.5" value="${P.length > 1 ? '' : P[0]}" placeholder="${Math.min(...P)}-${Math.max(...P)}"><span>pt</span><button type="button" data-hf="besar" aria-label="Besarkan huruf">+</button>${B('auto', 'Otomatis', sama(['s', undefined]))}</div>
 ${pilB.some(i => C_[i] && (C_[i].gz < 1 || C_[i].b && C_[i].b.kecil)) ? '<p class="warn">Ada ukuran yang tidak muat di kotaknya, jadi dikecilkan sampai muat. Perbesar kotaknya kalau mau lebih besar.</p>' : ''}
 <label for="hf-f">Jenis huruf</label><select id="hf-f"><option value="">Ikut pengaturan umum</option>${Object.keys(HURUF).map(n => `<option${sama(['f', n]) ? ' selected' : ''}>${n}</option>`).join('')}</select>
-<div class="seg">${B('w', 'Tebal', sama(['w', 800]))}${B('n', 'Biasa', sama(['w', 500]))}<label class="btn wrn">Warna<input type="color" id="hf-c" value="${r.c || '#0b2468'}"></label>${B('hapus', 'Hapus gaya', 0)}</div>
+<div class="seg">${B('w', 'Tebal', sama(['w', 800]))}${B('n', 'Biasa', sama(['w', 500]))}<label class="btn wrn">Warna<input type="color" id="hf-c" value="${r.c || '#0b2468'}"></label>${B('hapus', 'Hapus gaya', 0)}</div>${tombolSama()}
 ${pilB.every(i => 'X#~I'.includes(L.it[i].k)) ? '' : `<label class="chk"><input type="checkbox" id="hf-l" ${diLayout ? '' : 'checked'}> Berlaku di semua layout</label>`}</fieldset>`;
 }
 const tombolPil = () => `<div class="seg"><button type="button" data-pil="mode" aria-pressed="${!!tambahPil}">Pilih beberapa</button>${banyak() ? '<button type="button" data-pil="lepas">Lepas pilihan</button>' : ''}</div>`;
@@ -3827,7 +3837,7 @@ ${luas === 't' ? `<div class="kata" role="group" aria-label="Pilih kata"><button
 ${luas === 's' ? '' : `<label for="hf-s">Ukuran</label><div class="row ukur"><button type="button" data-hf="kecil" aria-label="Kecilkan huruf">−</button><input type="number" id="hf-s" min="4" max="200" step="0.5" value="${pt}"><span>pt</span><button type="button" data-hf="besar" aria-label="Besarkan huruf">+</button>${B('auto', 'Otomatis', !adaS)}</div>`}
 ${adaS && luas !== 's' && C_[sel] && C_[sel].gz < 1 || luas === 'b' && C_[sel] && C_[sel].b && C_[sel].b.kecil ? '<p class="warn">Ukuran itu tidak muat di kotak ini, jadi dikecilkan sampai muat. Perbesar kotaknya kalau mau lebih besar.</p>' : ''}
 <label for="hf-f">Jenis huruf</label><select id="hf-f"><option value="">${luas === 's' ? 'Asli (Plus Jakarta Sans)' : 'Ikut pengaturan umum'}</option>${Object.keys(HURUF).map(n => `<option${r.f === n ? ' selected' : ''}>${n}</option>`).join('')}</select>
-<div class="seg">${B('w', 'Tebal', r.w === 800)}${B('n', 'Biasa', r.w === 500)}<label class="btn wrn">Warna<input type="color" id="hf-c" value="${r.c || '#0b2468'}"></label>${B('hapus', 'Hapus gaya', 0)}</div>
+<div class="seg">${B('w', 'Tebal', r.w === 800)}${B('n', 'Biasa', r.w === 500)}<label class="btn wrn">Warna<input type="color" id="hf-c" value="${r.c || '#0b2468'}"></label>${B('hapus', 'Hapus gaya', 0)}</div>${tombolSama()}
 ${b.k === 'X' ? '' : `<label class="chk"><input type="checkbox" id="hf-l" ${diLayout ? '' : 'checked'}> Berlaku di semua layout</label>`}</fieldset>`;
 }
 /* menyimpan perubahan gaya. nilai undefined = kembali ke asli */
@@ -3841,6 +3851,16 @@ function ubahGaya(o) {
     if ('s' in o && k === '@' + b.k && b.fsz) { delete b.fsz; K.ubahKotak = 1; } if (sendiri) K.ubahKotak = 1; });
   if (K.ubahKotak) commit(); o = O[0];
   muatHuruf(o.f ? [o.f] : []).then(() => { if (N >= 0) { sync(); btns(); persist(); } });
+}
+/* menyamakan ukuran dan jenis huruf satu bagian: gaya tulisan yang dipilih menjadi gaya bagian, gaya per tulisan dan per kata dilepas (tebal dan warna tetap) */
+const gayaSendiri = f => [D.gy, E[N] && E[N].gy].flatMap(m => Object.entries(m || {})).filter(([k, v]) => k[0] !== '@' && seksi(k) === f && (v.s || v.f));
+const tombolSama = () => { const b = L.it[sel]; if (!b || !teksDi(b) || b.k === 'X') return ''; const f = bagianKotak(); return gayaSendiri(f).length ? `<button type="button" class="lebar" data-hf="samakan">Samakan semua tulisan ${esc0((NAME[f] || 'ini').toLowerCase())}</button>` : ''; };
+function samakanHuruf() {
+  const f = bagianKotak(), r = gayaKini(), s = luas === 't' ? r.s : ((D.gy || {})['@' + f] || {}).s || (gayaSendiri(f).find(x => x[1].s) || [0, {}])[1].s, h = r.f || (gayaSendiri(f).find(x => x[1].f) || [0, {}])[1].f; push();
+  const lepas = m => { const o = {}; for (const [k, v] of Object.entries(m || {})) { const q = { ...v }; if (seksi(k.replace(/^@/, '')) === f && k !== '@') { delete q.s; delete q.f; } if (Object.keys(q).length) o[k] = q; } return o; };
+  const taruh = (w, m) => { if (Object.keys(m).length) w.gy = m; else delete w.gy; }, baru = lepas(D.gy), u = { ...baru['@' + f] }; if (s) u.s = s; if (h) u.f = h; if (Object.keys(u).length) baru['@' + f] = u; taruh(D, baru);
+  if (E[N]) { E[N] = { ...E[N] }; taruh(E[N], lepas(E[N].gy)); if (!Object.keys(E[N]).length) delete E[N]; }
+  luas = 'b'; KT = null; lepasPil(); L.it.forEach(b => { if (b.k === f && b.fsz) delete b.fsz; }); commit(); muatHuruf(h ? [h] : []).then(() => { if (N >= 0) { sync(); btns(); persist(); panel(); } });
 }
 /* kata yang diblok langsung di kertas */
 function kataBlok(el) {
@@ -3867,6 +3887,7 @@ pan.addEventListener('click', e => {
   if (k === 'luas') { luas = v; gantiHuruf(); frame(); $(`[data-hf="${d.hf}"]`, pan).focus({ preventScroll: true }); return; }
   if (banyak() && (k === 'kecil' || k === 'besar')) { ubahGaya(q => ({ s: langkahPt(ptSasaran(q), k === 'besar' ? 1 : -1) })); return; }
   if (k === 'kecil' || k === 'besar') { const s = +$('#hf-s').value || ptKini(); ubahGaya({ s: Math.max(4, Math.min(200, s + (k === 'besar' ? 1 : -1) * (s >= 24 ? 2 : s >= 12 ? 1 : .5))) }); }
+  if (k === 'samakan') { samakanHuruf(); return; }
   if (k === 'auto') ubahGaya({ s: undefined }); if (banyak() && (k === 'w' || k === 'n')) { ubahGaya({ w: t.getAttribute('aria-pressed') === 'true' ? undefined : k === 'w' ? 800 : 500 }); return; } if (k === 'w') ubahGaya({ w: kini.w === 800 ? undefined : 800 }); if (k === 'n') ubahGaya({ w: kini.w === 500 ? undefined : 500 });
   if (k === 'hapus') ubahGaya({ s: undefined, f: undefined, w: undefined, c: undefined });
 });
