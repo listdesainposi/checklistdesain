@@ -460,7 +460,8 @@ const BAGIAN=[
   {id:"medsos",n:"Media sosial dan background",isi:isiMedsos},
   {id:"foto",n:"Foto",isi:isiFoto},
   {id:"bentuk",n:"Bentuk",isi:isiBentuk},
-  {id:"twibbon",n:"Twibbon",isi:isiTwibbon}
+  {id:"twibbon",n:"Twibbon",isi:isiTwibbon},
+  {id:"coverjuknis",n:"Cover juknis",isi:isiJuknis}
 ];
 const A4={W:2480,H:3508}; /* 210 x 297 mm pada 300 dpi */
 let bg=null; /* background: {blob,nama,img,url} */
@@ -559,7 +560,7 @@ const S={bg:{z:1,x:0,y:0},layout:null,dasar:true,tempel:{},foto:[],bentuk:[],log
   if(Array.isArray(o.bentuk))S.bentuk=o.bentuk.filter(x=>x&&typeof x.id==="string"&&Object.hasOwn(BENTUK,x.j)&&n(x.x,0,A4.W)&&n(x.y,0,A4.H)&&n(x.w,60,6000)&&n(x.r,-180,180)&&n(x.o,.05,1)&&[0,1,2].includes(x.l)&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(c=>/^#[0-9a-f]{6}$/i.test(c))).map(({id,j,x,y,w,r,o,f,l,c})=>({id,j,x,y,w,r,o,f:!!f,l,c}));
   if(["capsule","rect","squircle","none"].includes(q.shape))P.shape=q.shape;if(["tengah","pojok","sendiri"].includes(q.tata))P.tata=q.tata;if(q.dari==="pojok")P.dari="pojok";
   const jauh=x=>x&&n(x.x,-A4.W,2*A4.W)&&n(x.y,-A4.H,2*A4.H)&&n(x.w,20,2*A4.W),b=o.bg||{},h={headline:o.head,...o.tempel};
-  const y=o.layout;if(y&&y.isi&&n(y.no,1,100))S.layoutLama=y.no;else if(y&&n(y.no,1,100)&&n(y.atas,0,A4.H)&&/^#[0-9a-f]{6}$/i.test(y.warna)&&Array.isArray(y.contoh))S.layout=y;if(o.twibbon&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.twibbon.t||""))S.twibbon={t:o.twibbon.t};if(!y&&n(o.layoutLama,1,100))S.layoutLama=o.layoutLama;S.dasar=o.dasar!==false;
+  const y=o.layout;if(y&&y.isi&&n(y.no,1,100))S.layoutLama=y.no;else if(y&&n(y.no,1,100)&&n(y.atas,0,A4.H)&&/^#[0-9a-f]{6}$/i.test(y.warna)&&Array.isArray(y.contoh))S.layout=y;if(o.juknis&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.juknis.t||""))S.juknis={t:o.juknis.t};if(o.twibbon&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.twibbon.t||""))S.twibbon={t:o.twibbon.t};if(!y&&n(o.layoutLama,1,100))S.layoutLama=o.layoutLama;S.dasar=o.dasar!==false;
   if(n(b.z,.3,3)&&n(b.x,-9e4,9e4)&&n(b.y,-9e4,9e4))S.bg={z:b.z,x:b.x,y:b.y};for(const k of["headline","target"])if(jauh(h[k]))S.tempel[k]={x:h[k].x,y:h[k].y,w:h[k].w};
   if(o.atur&&o.atur.logo){S.atur={logo:{},kotak:null};for(const id of S.logos){const l=o.atur.logo[id];if(jauh(l))S.atur.logo[id]={x:l.x,y:l.y,w:l.w}}const k=o.atur.kotak;if(jauh(k)&&n(k.h,20,2*A4.H))S.atur.kotak={x:k.x,y:k.y,w:k.w,h:k.h}}
   if(P.tata==="sendiri"&&!S.atur)P.tata=P.dari;if([100,150,300,600].includes(o.res))S.res=o.res;if(typeof o.nama==="string"&&o.nama)S.nama=o.nama.slice(0,80);
@@ -915,13 +916,26 @@ async function hapusTwibbon(){const a=ALAT.twibbon;if(a.fr){a.fr.remove();a.fr=n
 /* kunci semua gambar unggahan di dalam twibbon. "posi" dan "gorga" sudah ada di twibbon.html */
 const gambarTwb=x=>{let o={};try{o=JSON.parse(x)||{}}catch(e){}const L=[o.bg,o.ph,o.tepi,...(o.logos||[]),...(o.gbr||[])].map(q=>q&&q.id);for(const t of o.teks||[])L.push(t.img);return[...new Set(L)].filter(i=>typeof i==="string"&&i&&i!=="posi"&&i!=="gorga")};
 
+/* ============ 18. COVER JUKNIS ============
+   Dua halaman A4 mendatar (depan dan isi) yang dibuat dan diunduh di juknis.html. Seperti twibbon: isinya disimpan alat itu sendiri
+   (localStorage "cover-juknis-1" dan IndexedDB dengan nama yang sama) dan ikut saat flyer disimpan. S.juknis = {t}: gambar kecil halaman depan. */
+const JUK="cover-juknis-1",G_JUK=[JUK,"i"];let juknisUi=()=>{};
+function isiJuknis(w){(juknisUi=()=>{const B=[tombol(S.juknis?"Ubah cover juknis":"Buat cover juknis",()=>bukaAlat("juknis")," p")];
+  if(!S.juknis){w.replaceChildren(baris(...B),p("Dua halaman A4 mendatar: halaman depan dengan judul, dan halaman isi tanpa judul. Terpisah dari kertas flyer, diunduh sebagai PDF atau PNG dari editornya."));return}
+  B.push(tombol("Hapus",()=>tanya("Hapus cover juknis?","Cover juknis dan gambar yang diunggah di dalamnya akan dihapus dari flyer ini.",[["Hapus cover juknis",()=>hapusJuknis().catch(e=>{console.error(e);pesan("Cover juknis belum bisa dihapus. Coba lagi.")}),1]])));
+  const i=document.createElement("img");i.src=S.juknis.t;i.alt="Cover juknis, halaman depan";i.style.cssText="display:block;width:220px;max-width:100%;height:auto;aspect-ratio:297/210;object-fit:contain;padding:0;margin:0 0 10px;border-radius:6px";
+  w.replaceChildren(i,baris(...B),p("Klik Ubah cover juknis untuk mengganti isinya atau mengunduh PDF dan PNG. Ikut tersimpan saat flyer disimpan."))})()}
+async function hapusJuknis(){const a=ALAT.juknis;if(a.fr){a.fr.remove();a.fr=null;a.siap=false}await new Promise(r=>setTimeout(r,60));localStorage.removeItem(JUK);await gudang(...G_JUK,"readwrite",s=>s.clear());delete S.juknis;simpan();juknisUi();statusUi();pesan("Cover juknis dihapus.")}
+const gambarJuk=x=>{const L=new Set;try{JSON.parse(x,(k,v)=>{if(k==="id"&&typeof v==="string"&&v)L.add(v);return v})}catch(e){}return[...L]};
+
 /* ============ JENDELA EDITOR FOTO, HEADLINE, DAN LABEL ============
    Tiap alat adalah halaman sendiri di dalam iframe. Pesannya {<alat>:"pasang"} dan dijawab {<alat>:"siap"|"gagal"|"hasil",...}. */
 const ALAT={layout:{n:"Pilih layout",langsung:true,terima:m=>terimaLayout(m.data),bawa:bawaLayout},
   foto:{n:"Editor foto",terima:async m=>{await terimaFoto(m.items);pesan(m.items.length+(m.items.length>1&&berjejer()?" foto terpasang berjejer sesuai urutan.":" foto terpasang di flyer.")+(m.lewat?" "+m.lewat+" orang tanpa foto dilewati.":""))}},
   headline:{n:"Editor headline",terima:m=>terimaT("headline",m)},
   target:{n:"Editor label peserta",terima:m=>terimaT("target",m)},
-  twibbon:{n:"Studio twibbon",langsung:true,bawa:async()=>({nama:S.nama==="Flyer"?"":S.nama}),berubah:m=>{if(!THT.test(m.t||""))return;S.twibbon={t:m.t};simpan();tandai();twibbonUi()}}};
+  twibbon:{n:"Studio twibbon",langsung:true,bawa:async()=>({nama:S.nama==="Flyer"?"":S.nama}),berubah:m=>{if(!THT.test(m.t||""))return;S.twibbon={t:m.t};simpan();tandai();twibbonUi()}},
+  juknis:{n:"Cover juknis",langsung:true,bawa:async()=>({nama:S.nama==="Flyer"?"":S.nama,logo:S.logos.map(i=>LOGO.get(i)).filter(Boolean).map(x=>x.blob),judul:adaT("headline")&&TEMPEL.headline.g.blob||null,latar:bg&&bg.blob||null}),berubah:m=>{if(!THT.test(m.t||""))return;S.juknis={t:m.t};simpan();tandai();juknisUi()}}};
 let alat="";
 /* id = yang sedang dipakai di flyer. bawa() = gambar flyer yang menyusul setiap kali alat dibuka */
 async function mintaAlat(k,id){const a=ALAT[k];if(k==="foto"&&S.foto.length)kirimAlat(k,{foto:"urut",ids:S.foto.map(o=>o.id)});if(id||a.bawa)kirimAlat(k,{[k]:"pilih",id});if(a.bawa)kirimAlat(k,{[k]:"gambar",...await a.bawa()})}
@@ -931,7 +945,7 @@ function bukaAlat(k,id=""){const a=ALAT[alat=k];a.minta=id;$("fjudul").textConte
   if(a.fr){if(a.siap)mintaAlat(k,id);return}
   bingkai(k,f=>{f.src=k+".html?v="+VERSI},()=>periksaAlat(k))}
 /* VERSI dinaikkan setiap kali halaman alat berubah, supaya browser tidak memakai salinan lama */
-const VERSI="20270102d",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
+const VERSI="20270102f",ketAlat=(k,x)=>{if(alat===k)$("fket").textContent=x};
 /* alat dianggap terbuka kalau sudah mengirim "siap". Kalau tidak juga datang, gagal() dijalankan */
 function bingkai(k,isi,gagal){const a=ALAT[k],f=a.fr=document.createElement("iframe");f.title=a.n;f.hidden=alat!==k;f.allow="clipboard-write";isi(f);let t=0;
   f.onload=()=>{clearTimeout(t);t=setTimeout(()=>{if(a.siap||a.fr!==f)return;f.remove();a.fr=null;gagal()},6000)};document.querySelector(".fi").append(f);return f}
@@ -1031,7 +1045,7 @@ async function api(body){const c=cred();if(!c)throw new Error("Masuk dulu lewat 
   throw new Error(r.error||"gagal")}
 const jam=t=>new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"});
 const simpanMeta=()=>{try{localStorage.setItem(LM,JSON.stringify(META))}catch(e){console.error(e)}};
-const adaIsi=()=>!!(bg||S.layout||S.foto.length||S.logos.length||S.bentuk.length||S.twibbon||Object.keys(S.tempel).length),kotor=()=>!!META.u&&(!!META.id||adaIsi());
+const adaIsi=()=>!!(bg||S.layout||S.foto.length||S.logos.length||S.bentuk.length||S.twibbon||S.juknis||Object.keys(S.tempel).length),kotor=()=>!!META.u&&(!!META.id||adaIsi());
 let sibuk="";
 statusUi=x=>{if(x!==undefined)sibuk=x;$("nmf").textContent=S.nama!=="Flyer"||META.id?S.nama:"Buat Flyer";
   $("stat").textContent=sibuk||(META.id?META.u?"Ada perubahan yang belum disimpan":`Tersimpan oleh ${META.oleh||"tim"}, ${jam(META.base)}`:adaIsi()?"Belum disimpan":"A4 tegak, 210 × 297 mm");
@@ -1056,6 +1070,7 @@ async function kumpulkan(){
   if(S.tempel.headline){isi.headline=ls("phf1");let o={};try{o=JSON.parse(isi.headline)||{}}catch(e){}if(o.src==="img"){const f=await gudang(...G_HEAD,"readonly",s=>s.get("desain"));if(f){file.set("a:headline",f);m["a:headline"]={nama:f.name||"desain.png",tipe:f.type}}}}
   if(S.tempel.target)isi.target=ls("label-peserta");
   if(S.twibbon&&(isi.twibbon=ls(TWB)))for(const id of gambarTwb(isi.twibbon)){const b=await gudang(...G_TWB,"readonly",s=>s.get(id));if(b)file.set("a:twibbon:"+id,await layakKirim(b))}
+  if(S.juknis&&(isi.juknis=ls(JUK)))for(const id of gambarJuk(isi.juknis)){const b=await gudang(...G_JUK,"readonly",s=>s.get(id));if(b)file.set("a:juknis:"+id,await layakKirim(b))}
   isi.layout=await gudang(...G_LAYOUT,"readonly",s=>s.get("proyek"))||null;
   if(S.foto.length){let F=null;try{F=JSON.parse(await gudang(...G_FOTO,"readonly",s=>s.get("S")))}catch(e){}
     if(F&&Array.isArray(F.ppl)){F.ppl=F.ppl.filter(p=>S.foto.some(o=>o.id===p.id));F.cur=0;
@@ -1071,7 +1086,7 @@ async function simpanFlyer(paksa){
   if(sibuk)return false;if(!cred()){perluMasuk("Flyer disimpan memakai akun Editor. Isi flyer ini tetap ada di browser, jadi tidak hilang.");return false}
   if(!adaIsi()){pesan("Flyernya masih kosong.");return false}
   if(!META.id&&!paksa||S.nama==="Flyer"){const n=await mintaNama();if(!n)return false;S.nama=n;simpan()}
-  try{statusUi("Menyiapkan...");if(ALAT.foto.fr||ALAT.twibbon.fr)await new Promise(r=>setTimeout(r,1000)); /* editor foto dan twibbon menyimpan dengan jeda */
+  try{statusUi("Menyiapkan...");if(ALAT.foto.fr||ALAT.twibbon.fr||ALAT.juknis.fr)await new Promise(r=>setTimeout(r,1000)); /* editor foto, twibbon, dan cover juknis menyimpan dengan jeda */
     const ke=simpanke,file=await kumpulkan(),H=new Map(),th=pratinjau(),nama=S.nama;for(const [k,b] of file)H.set(k,await sidik(b));
     for(let ulang=0;;ulang++){
       const perlu=[...new Set(H.values())].filter(h=>!META.f[h]).map(h=>[h,[...H].find(x=>x[1]===h)[0]]);let n=0;if(perlu.length)statusUi(`Mengunggah 0 dari ${perlu.length}...`);
@@ -1091,8 +1106,9 @@ async function isiMeja(isi,B,meta){
   const m=isi.m||{},setLs=(k,v)=>v?localStorage.setItem(k,v):localStorage.removeItem(k);
   await idb("readwrite",s=>{const q=s.clear();for(const [k,b] of B)if(k!=="isi"&&k!=="layout"&&!k.startsWith("a:"))s.put({blob:b,...m[k]},k);if(isi.svg)s.put(isi.svg,"layout");return q});
   await gudang(...G_LAYOUT,"readwrite",s=>isi.layout?s.put(isi.layout,"proyek"):s.delete("proyek"));
-  const hd=B.get("a:headline"),mh=m["a:headline"]||{};await gudang(...G_HEAD,"readwrite",s=>hd?s.put(new File([hd],mh.nama||"desain.png",{type:hd.type}),"desain"):s.delete("desain"));setLs("phf1",isi.headline);setLs("label-peserta",isi.target);setLs(TWB,isi.twibbon);
+  const hd=B.get("a:headline"),mh=m["a:headline"]||{};await gudang(...G_HEAD,"readwrite",s=>hd?s.put(new File([hd],mh.nama||"desain.png",{type:hd.type}),"desain"):s.delete("desain"));setLs("phf1",isi.headline);setLs("label-peserta",isi.target);setLs(TWB,isi.twibbon);setLs(JUK,isi.juknis);
   await gudang(...G_TWB,"readwrite",s=>{const q=s.clear();for(const [k,b] of B)if(k.startsWith("a:twibbon:"))s.put(b,k.slice(10));return q});
+  await gudang(...G_JUK,"readwrite",s=>{const q=s.clear();for(const [k,b] of B)if(k.startsWith("a:juknis:"))s.put(b,k.slice(9));return q});
   let F=null;try{F=JSON.parse(isi.foto||await gudang(...G_FOTO,"readonly",s=>s.get("S")))}catch(e){}if(F&&!isi.foto){F.ppl=[];F.cur=0}
   const P=F?await Promise.all(F.ppl.map(async p=>["p"+p.id,{src:B.get("a:foto:src:"+p.id)||null,clean:B.get("a:foto:clean:"+p.id)||null,mask:B.get("a:foto:mask:"+p.id)||null}])):[],Hr=await Promise.all([...B].filter(x=>x[0].startsWith("a:huruf:")).map(async([k,b])=>["f"+k.slice(8),await b.arrayBuffer()]));
   await gudang(...G_FOTO,"readwrite",s=>{const q=s.getAllKeys();q.onsuccess=()=>{for(const k of q.result)if(/^p/.test(k))s.delete(k);for(const [k,x] of P)if(x.src)s.put(x,k);for(const [k,x] of Hr)s.put(x,k);if(F){if(!F.ppl.length)delete F.ppl;s.put(JSON.stringify(F),"S")}};return q});
